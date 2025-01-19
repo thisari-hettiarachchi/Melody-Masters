@@ -5,8 +5,8 @@
 
     $conn = new PDO($db_name, $user_name, $user_password);
 
-    if ($conn) {
-        echo "connected";
+    if (!$conn) {
+        echo "not connected";
     }
 
     function unique_id(){
