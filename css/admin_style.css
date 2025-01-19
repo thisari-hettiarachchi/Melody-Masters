@@ -303,7 +303,7 @@ header {
     padding: 0.5rem;
     color: var(--red-color);
     cursor: pointer;
-    margin-left: 70rem;
+    margin-left: 40rem;
     transition: 0.6s;
 }
 
@@ -360,9 +360,10 @@ header {
 }
 
 .sidebar {
+    margin-top: 90px;
     background-color: var(--white-alpha-25);
     backdrop-filter: var(--backdrop-filter);
-    padding-top: 2rem;
+    padding-top: 3rem;
     width: 18vw;
     height: 100vh;
     position: sticky;
@@ -380,7 +381,7 @@ header {
 }
 
 .profile {
-    margin: 0.5rem auto;
+    margin: .5rem auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -401,7 +402,7 @@ header {
     margin-top: 0.5rem;
     text-transform: uppercase;
     font-weight: bolder;
-    color: gray;
+    color: #000;
     font-size: 1.3rem;
 }
 
@@ -461,9 +462,12 @@ header {
     line-height: 40px;
     text-align: center;
     font-size: 20px;
+    border-radius: 50%;
+    color: var(--main-color);
 }
 
 .social-links i:hover {
     background-color: var(--red-opacity);
     border: 2px solid var(--main-color);
+    color: #000;
 }
