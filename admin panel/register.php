@@ -39,8 +39,6 @@
 ?>
 
 
-
-
 <!DOCTYPE html>
 <html>
 
@@ -54,7 +52,6 @@
         <link rel="stylesheet" type="text/css" href="../css/admin_style.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-
         
     </head>
 
@@ -94,19 +91,12 @@
             </form>
         </div>
 
-
-
-
-
-
-
-
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
 
         <script src="../js/script.js"></script>
 
         <?php include '../components/alert.php'; ?>
+        
     </body>
     
 </html>
