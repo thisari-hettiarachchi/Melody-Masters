@@ -21,7 +21,6 @@
 
 body{
     background-image: url('../images/bg1.jpg');
-    background-repeat: no-repeat;
     background-position: center;
 }
 
@@ -360,7 +359,6 @@ header {
 }
 
 .sidebar {
-    margin-top: 90px;
     background-color: var(--white-alpha-25);
     backdrop-filter: var(--backdrop-filter);
     padding-top: 3rem;
@@ -470,4 +468,45 @@ header {
     background-color: var(--red-opacity);
     border: 2px solid var(--main-color);
     color: #000;
+}
+
+
+/*------------Dashboard---------*/
+.dashboard .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+    padding: 20px;
+}
+
+.dashboard .box-container .box{
+    text-align: center;
+    border-radius: .5rem;
+    padding: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+.dashboard .box-container .box h3{
+    font-size: 2.7rem;
+    margin-bottom: -1rem;
+}
+
+.dashboard .box-container .box p{
+    padding: 1rem;
+    font-size: 1.8rem;
+    text-transform: capitalize;
+    margin: 1rem 0;
+}
+
+.dashboard .box-container .box .btn:hover{
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    text-transform: capitalize;
+    color: var(--main-color);
+    padding: .8rem 2rem;
+    border-radius: 1.5rem;
+    font-size: 20px;
+    cursor: pointer;
+    position: relative;
 }

@@ -5,11 +5,11 @@
 
     $fetch_profile = null;
 
-    if (isset($_SESSION['seller_id'])) {
-        $seller_id = $_SESSION['seller_id']; 
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email']; 
 
-        $select_profile = $conn->prepare("SELECT * FROM `sellers` WHERE seller_id = ?");
-        $select_profile->execute([$seller_id]);
+        $select_profile = $conn->prepare("SELECT * FROM `sellers` WHERE email = ?");
+        $select_profile->execute([$email]);
 
         if ($select_profile->rowCount() > 0) {
             $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
@@ -27,13 +27,13 @@
     </div>
     <div class="profile-detail">
         <?php 
-            $select_profile = $conn->prepare("SELECT * FROM `sellers` WHERE seller_id = ?");
-            $select_profile->execute([$seller_id]);
+            $select_profile = $conn->prepare("SELECT * FROM `sellers` WHERE email = ?");
+            $select_profile->execute([$email]);
         
             if ($select_profile->rowCount() > 0) {
                 $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
         ?>
-            <div class="profile">
+            <div class="profile-detail">
                 <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
                 <p><?= $fetch_profile['name']; ?></p>
                 <div class="flex-btn">
