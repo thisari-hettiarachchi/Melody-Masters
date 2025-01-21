@@ -30,6 +30,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $warning_msg[] = "Email not found. Please register.";
         }
     }
+
+    if (isset($_COOKIE['email'])) {
+        echo "Cookie value: " . $_COOKIE['email']; 
+    } else {
+        echo "Cookie not set";
+    }
+    
 }
 ?>
 

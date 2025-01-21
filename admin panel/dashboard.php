@@ -38,7 +38,7 @@
                     <h1>Dashboard</h1>
                     <img src="../images/seperator-img.png">
                 </div>
-                <div class="box-container">
+                <div class="box_container">
                     <div class="box">
                     <h3>Welcome!</h3>
                         <p><?= $fetch_profile['name']; ?></p>
@@ -55,7 +55,7 @@
                         <a href="admin_message.php" class="btn">See Message</a>
                     </div>
                 </div>
-                <div class="box-container">
+                <div class="box_container">
                     <div class="box">
                         <?php 
                             $select_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ?");
@@ -77,7 +77,7 @@
                         <a href="view_product.php" class="btn">Active Products</a>
                     </div>
                 </div>
-                <div class="box-container">
+                <div class="box_container">
                     <div class="box">
                         <?php 
                             $select_deactive_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ? AND status = ? ");
@@ -99,7 +99,7 @@
                         <a href="user_accounts.php" class="btn">See Users</a>
                     </div>
                 </div>
-                <div class="box-container">
+                <div class="box_container">
                     <div class="box">
                         <?php 
                             $select_sellers = $conn->prepare("SELECT * FROM `sellers`");
@@ -121,7 +121,7 @@
                         <a href="admin_order.php" class="btn">Total Orders</a>
                     </div>
                 </div>
-                <div class="box-container">
+                <div class="box_container">
                     <div class="box">
                         <?php 
                             $select_confirm_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ? AND status = ?");
