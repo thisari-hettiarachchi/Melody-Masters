@@ -1,8 +1,10 @@
 <?php 
     include '../components/connect.php';
 
-    session_start();
+    session_write_close();
+session_start();
 
+    
     // Check if the user is logged in by checking the session
     if (!isset($_SESSION['email'])) {
         echo "Please log in to add products.";
@@ -70,7 +72,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="wdth=device-width, initial-scale=1">
         
-        <title>StepUpShoes - Admin dashboard page</title>
+        <title>StepUpShoes - Adin add products page</title>
 
         <link rel="stylesheet" type="text/css" href="../css/admin_style.css">
 
