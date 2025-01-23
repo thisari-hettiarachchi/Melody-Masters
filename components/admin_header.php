@@ -49,7 +49,14 @@
 
 <div class="sidebar-container">
     <div class="sidebar">
-        
+        <?php if ($fetch_profile): ?>
+            <div class="profile">
+                <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
+                <p><?= $fetch_profile['name']; ?></p>
+            </div>
+        <?php else: ?>
+            <p>Profile not found.</p>
+        <?php endif; ?>
         <h5>Menu</h5>
         <div class="navbar">
             <ul>
