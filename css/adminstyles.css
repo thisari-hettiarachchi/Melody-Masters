@@ -685,3 +685,92 @@ header {
 }
 
 
+
+/*------------Profile---------*/
+.seller-profile{ 
+    margin-bottom: 10px;
+}
+
+.seller-profile .heading{
+    margin-top: 100px;
+}
+
+.seller-profile .heading h1{
+    margin-left:20rem;
+}
+
+.seller-profile .heading img{
+    margin-left:20rem;
+}
+
+.seller-profile .details{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    border-radius: .5rem;
+    padding: 1rem;
+    margin-left: 12rem;
+    width: 100%;
+}
+
+.seller-profile .details .seller{
+    margin-bottom: 2rem;
+}
+
+.seller-profile .details .seller img{
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: .5rem;
+    padding: .5rem;
+    background-color: var(--main-color);
+}
+
+.seller-profile .details .seller h3{
+    font-size: 1.5rem;
+    margin: .5rem 0;
+    text-transform: capitalize;
+}
+
+.seller-profile .details .seller span{
+    font-size: 1.2rem;
+    color: gray;
+    display: block;
+    margin-bottom: 2rem;
+    text-transform: capitalize;
+}
+
+.seller-profile .details .flex {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap; 
+    margin: 4rem 0;
+}
+
+.seller-profile .details .flex .box {
+    flex: 1 1 26rem; 
+    border-radius: .5rem;
+    background-color: #cccccc33;
+    padding: 2rem;
+    text-align: center; 
+}
+
+.seller-profile .details .flex .box span {
+    color: var(--main-color);
+    display: block;
+    margin-bottom: .5rem;
+    font-size: 2.5rem;
+    text-transform: capitalize;
+}
+
+.seller-profile .details .flex .box p {
+    font-size: 2rem;
+    color: #ccc;
+    padding: .5rem 0;
+    margin-bottom: 1rem;
+}
