@@ -24,6 +24,26 @@
         exit();
     }
 
+    //delete product
+    if (isset($_POST['delete'])) {
+        $product_id = $_POST['product_id'];
+        $product_id = filter_var($product_id, FILTER_SANITIZE_NUMBER_INT);
+    
+        // Check if the product belongs to the logged-in seller
+        $check_product = $conn->prepare('SELECT * FROM product WHERE product_id = ? AND seller_id = ?');
+        $check_product->execute([$product_id, $seller_id]);
+        $product = $check_product->fetch(PDO::FETCH_ASSOC);
+    
+        if ($product) {
+            // If the product belongs to the seller, proceed to delete
+            $delete_product = $conn->prepare('DELETE FROM product WHERE product_id = ? AND seller_id = ?');
+            $delete_product->execute([$product_id, $seller_id]);
+    
+            $success_msg[] = 'Product Deleted Successfully';
+        } else {
+            $error_msg[] = 'You are not authorized to delete this product.';
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -35,7 +55,7 @@
         
         <title>StepUpShoes - Show Products Page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/admin_style.css">
+        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -76,7 +96,7 @@
                             <div class="flex-btn">
                                 <a href="edit_product.php?id=<?= $fetch_products['product_id']; ?>" class="btn">Edit</a>
                                 <button type="submit" name="delete" class="btn" onclick="return confirm('Delete this product?');">Delete</button>
-                                <a href="read_products.php?post_id=<?= $fetch_products['product_id']; ?>" class="btn">Read Product</a>
+                                <a href="read_product.php?post_id=<?= $fetch_products['product_id']; ?>" class="btn">Read</a>
                             </div>
                         </div>
                     </form>
