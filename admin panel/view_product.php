@@ -69,7 +69,7 @@
                         <div class="status" style="color: <?= $fetch_products['status'] == 'active' ? 'limegreen' : 'coral'; ?>">
                             <?= $fetch_products['status']; ?>
                         </div>
-                        <div class="price"><?= $fetch_products['price']; ?></div>
+                        <div class="price">Rs.<?= $fetch_products['price']; ?>/-</div>
                         <div class="content">
                             <img src="../images/shape-19.png" class="shape">
                             <div class="title"><?= $fetch_products['name']; ?></div>
