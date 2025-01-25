@@ -24,26 +24,37 @@
         exit();
     }
 
-    //delete product
+    // delete product
     if (isset($_POST['delete'])) {
         $product_id = $_POST['product_id'];
         $product_id = filter_var($product_id, FILTER_SANITIZE_NUMBER_INT);
-    
-        // Check if the product belongs to the logged-in seller
+
+        // Check if the product belongs to the seller
         $check_product = $conn->prepare('SELECT * FROM product WHERE product_id = ? AND seller_id = ?');
         $check_product->execute([$product_id, $seller_id]);
         $product = $check_product->fetch(PDO::FETCH_ASSOC);
-    
+
         if ($product) {
-            // If the product belongs to the seller, proceed to delete
+            // Check if the product has an associated image
+            if (!empty($product['image'])) {
+                $image_path = "../uploaded_files/" . $product['image'];
+                
+                // Delete the image file from the server
+                if (file_exists($image_path)) {
+                    unlink($image_path);
+                }
+            }
+
+            // Delete the product from the database
             $delete_product = $conn->prepare('DELETE FROM product WHERE product_id = ? AND seller_id = ?');
             $delete_product->execute([$product_id, $seller_id]);
-    
-            $success_msg[] = 'Product Deleted Successfully';
+
+            $success_msg[] = 'Product deleted successfully.';
         } else {
             $error_msg[] = 'You are not authorized to delete this product.';
         }
     }
+
 ?>
 
 <!DOCTYPE html>

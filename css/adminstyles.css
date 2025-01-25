@@ -538,7 +538,7 @@ header {
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.show-post .box-container .box:hover {
+.show-post .box-container .box:hover .image {
     transform: scale(1.1);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
@@ -642,8 +642,8 @@ header {
 
 .read-post form .price{
     position: absolute;
-    top: 5%;
     right: 5%;
+    top: 30px;
     font-weight: bolder;
     font-size: 2rem;
 }
