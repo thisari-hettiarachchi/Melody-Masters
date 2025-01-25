@@ -176,6 +176,7 @@ section,
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
     min-height: 100vh;
     padding: 4% 0;
     position: relative;
@@ -215,7 +216,7 @@ section,
 .form-container .register img{
     width: 180px;
     height: 180px;
-    border-radius: 50px;
+    border-radius: 50%;
     text-align: center;
     padding: 10px;
     background-color: var(--main-color);
@@ -692,7 +693,7 @@ header {
 }
 
 .seller-profile .heading{
-    margin-top: 100px;
+    margin-top: 80px;
 }
 
 .seller-profile .heading h1{
@@ -773,4 +774,25 @@ header {
     color: #ccc;
     padding: .5rem 0;
     margin-bottom: 1rem;
+}
+
+
+
+.form-container{ 
+    margin-bottom: 10px;
+}
+
+.form-container .heading{
+    margin-top: 40px;
+}
+
+.form-container .heading h1{
+    margin-left: 10rem;
+}
+
+.form-container .heading img{
+    margin-left:10rem;
+}
+.form-container .register{
+    margin-left: 5rem;   
 }
