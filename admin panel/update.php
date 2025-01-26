@@ -1,34 +1,48 @@
 <?php 
     include '../components/connect.php';
 
-    if (isset($_COOKIE['seller_id'])) {
-        $seller_id = $_COOKIE['seller_id'];
-    } else {
-        $seller_id = '';
-        header('location:login.php');
+    // Check if the user is logged in via session
+    session_start();
+    
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
+
+    if (!isset($_SESSION['email'])) {
+        header('location: login.php');
+        exit();
     }
 
-    if (isset($_POST['submit'])){
-        $select_seller = $conn->prepare("SELECT * FROM `sellers` WHERE seller_id = ? LIMIT 1");
-        $select_seller->execute([$seller_id]);
-        $fetch_seller = $select_seller->fetch(PDO::FETCH_ASSOC);
+    // Fetch seller details using email from the session
+    $email = $_SESSION['email'];
+    $select_seller = $conn->prepare("SELECT * FROM `sellers` WHERE email = ? LIMIT 1");
+    $select_seller->execute([$email]);
+    $fetch_seller = $select_seller->fetch(PDO::FETCH_ASSOC);
 
-        $prev_pass = $fetch_seller['password'];
-        $prev_image = $fetch_seller['image'];
+    if (!$fetch_seller) {
+        header('location: login.php');  // Redirect if no seller found
+        exit();
+    }
 
+    $seller_id = $fetch_seller['seller_id'];
+    $prev_pass = $fetch_seller['password'];
+    $prev_image = $fetch_seller['image'];
+
+    if (isset($_POST['submit'])) {
+        // Your existing code for profile update logic
         $name = $_POST['name'];
-        $name = filter_var($name);
+        $name = filter_var($name, FILTER_SANITIZE_STRING);
 
         $email = $_POST['email'];
-        $email = filter_var($email);
+        $email = filter_var($email, FILTER_SANITIZE_EMAIL);
 
+        // Check if the new name is provided and update
         if (!empty($name)) {
             $update_name = $conn->prepare("UPDATE `sellers` SET name = ? WHERE seller_id = ?");
             $update_name->execute([$name, $seller_id]);
-            
             $success_msg[] = 'Username Updated Successfully';
         }
 
+        // Check if the email is provided and not already in use
         if (!empty($email)) {
             $select_email = $conn->prepare("SELECT * FROM `sellers` WHERE email = ? AND seller_id != ?");
             $select_email->execute([$email, $seller_id]);
@@ -38,23 +52,23 @@
             } else {
                 $update_email = $conn->prepare("UPDATE `sellers` SET email = ? WHERE seller_id = ?");
                 $update_email->execute([$email, $seller_id]);
-
                 $success_msg[] = 'Email Updated Successfully';
             }
         }
 
-        $image = $_FILES['image']['name']; 
+        // Update image logic
+        $image = $_FILES['image']['name'];
         $image = filter_var($image, FILTER_SANITIZE_STRING);
-        $image_size = $_FILES['image']['size']; 
-        $image_tmp_name = $_FILES['image']['tmp_name']; 
-        $image_folder = '../uploaded_files/' . $image; 
+        $image_size = $_FILES['image']['size'];
+        $image_tmp_name = $_FILES['image']['tmp_name'];
+        $image_folder = '../uploaded_files/' . $image;
 
         if ($image) {
-            if ($image_size > 2000000) { 
+            if ($image_size > 2000000) {
                 $warning_msg[] = 'Image Size Is Too Large';
             } else {
                 $update_image = $conn->prepare("UPDATE `sellers` SET image = ? WHERE seller_id = ?");
-                $update_image->execute([$image, $seller_id]); 
+                $update_image->execute([$image, $seller_id]);
                 move_uploaded_file($image_tmp_name, $image_folder);
 
                 if ($prev_image != '' && $prev_image != $image) {
@@ -64,7 +78,7 @@
             }
         }
 
-
+        // Password update logic
         $old_pass = $_POST['old_pass'];
         $new_pass = $_POST['new_pass'];
         $cpass = $_POST['cpass'];
@@ -78,7 +92,6 @@
                 if (!empty($new_pass)) {
                     $update_pass = $conn->prepare("UPDATE `sellers` SET password = ? WHERE seller_id = ?");
                     $update_pass->execute([$new_pass, $seller_id]);
-
                     $success_msg[] = 'Password Updated Successfully';
                 } else {
                     $warning_msg[] = 'Please Enter A New Password';

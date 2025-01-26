@@ -333,6 +333,7 @@ header {
     text-align: center;
     overflow: hidden;
     display: none;
+    transition: .5s;
 }
 
 @keyframes fadeIn {

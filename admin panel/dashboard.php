@@ -1,13 +1,19 @@
-<?php 
+<?php
     include '../components/connect.php';
 
-    if (isset($_COOKIE['seller_id'])) {
-        $seller_id = $_COOKIE['seller_id'];
-    } else {
-        $seller_id = '';
-        header('location:login.php');
+    session_start();
+
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
+
+
+    if (!isset($_SESSION['email'])) {
+        header('location: login.php');
+        exit();
     }
 
+    $seller_id = $_SESSION['seller_id'];  
+    $seller_name = $_SESSION['name'];  
 ?>
 
 
