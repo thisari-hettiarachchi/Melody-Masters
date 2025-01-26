@@ -17,7 +17,7 @@
     <head>
 
         <meta charset="utf-8">
-        <meta name="viewport" content="wdth=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         
         <title>StepUpShoes - Admin dashboard page</title>
 
@@ -145,13 +145,6 @@
                 </div>
             </section>
         </div>
-
-
-
-
-
-
-
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 

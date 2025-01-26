@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <head>
 
         <meta charset="utf-8">
-        <meta name="viewport" content="wdth=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         
         <title>StepUpShoes - Seller login page</title>
 
@@ -77,7 +77,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
 
         <script src="../js/script.js"></script>
 

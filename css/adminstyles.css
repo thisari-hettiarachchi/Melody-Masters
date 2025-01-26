@@ -796,3 +796,79 @@ header {
 .form-container .register{
     margin-left: 5rem;   
 }
+
+
+
+.message-container .box-container .box{
+    line-height: 2;
+    padding: 2rem;
+}
+
+.message-container .box-container .box .name{
+    text-transform: capitalize;
+    font-size: 1.5rem;
+}
+
+.message-container .box-container .box h4{
+    text-transform: capitalize;
+    color: var(--main-color);
+}
+
+.message-container .box-container .box p{
+    margin-bottom: 1rem;
+}
+
+
+
+.order-container .box-container .box .status{
+    position: absolute;
+    left: -4%;
+    top: 1%;
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    border-radius: .5rem;
+    box-shadow: var(--box-shadow);
+    background-color: var(--white-alpha-40);
+    display: inline-block;
+    padding: .5rem;
+}
+
+.order-container .box-container .box .details{
+    margin-top: 3rem;
+    line-height: 2;
+    color: gray;
+    text-transform: capitalize;
+}
+
+.order-container .box-container.box span{
+    text-transform: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*--------------Media query-----------------*/
+@media screen and (max-width:991px) {
+    .toggle-btn{
+        display: block;
+    }
+
+    .sidebar{
+        padding-top: 4rem;
+        position: fixed;
+        width: 0;
+        transition: .5s;
+        z-index: 101;
+        top: 7%;
+    }
+}
