@@ -430,7 +430,7 @@ header .navbar a:hover{
     margin-bottom: 5rem;
 }
 
-.slider-container .slideBox{
+.slider-container .sliderBox{
     position: relative;
     top: 0;
     right: 0;
@@ -440,7 +440,7 @@ header .navbar a:hover{
     transition: .5s;
 }
 
-.slider-container .slideBox.active{
+.slider-container .sliderBox.active{
     opacity: 1;
 }
 
@@ -466,6 +466,32 @@ header .navbar a:hover{
 .slider-container .textBox p{
     font-size: 16px;
     margin-bottom: 2rem;
+}
+
+.slider-container .controls{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.slider-container .controls li{
+    width: 60px;
+    height: 60px;
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border-radius: 50%;
+}
+
+.slider-container .controls i{
+    font-size: 2rem;
 }
 
 

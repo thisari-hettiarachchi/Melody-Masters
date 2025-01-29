@@ -39,26 +39,29 @@
                         <a href="menu.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/loging_bg.png">
+                        <img src="images/Untitled design (2).png">
                     </div>
+                </div>
+                <div class="sliderBox">
                     <div class="textBox">
                         <h1>Where Quality <br> Meets Your Soul</h1>
                         <a href="menu.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/slider.png">
+                        <img src="images/loging_bg.png">
                     </div>
                 </div>
             </div>
             <ul class="controls">
-                <li onclick="nextprevSlide();" class="next">
-                    <i class="bx bxs-right-arrow-alt"></i>
+                <li onclick="prevSlide();" class="prev">
+                    <i class="bx bxs-left-arrow-alt"></i>
                 </li>
                 <li onclick="nextSlide();" class="next">
-                    <i class="bx bxs-left-arrow-alt"></i>
+                    <i class="bx bxs-right-arrow-alt"></i>
                 </li>
             </ul>
         </div>
+
 
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
