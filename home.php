@@ -1,4 +1,4 @@
-<p?php 
+<?php 
     include 'components/connect.php';
 
     if (isset($_COOKIE['user_id'])) {
@@ -19,7 +19,7 @@
 
         <title>StepUpShoes - Home Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/style.css">
+        <link rel="stylesheet" type="text/css" href="css/styles.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -39,7 +39,7 @@
                         <a href="menu.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/Untitled design (2).png">
+                        <img src="images/Untitled design.png">
                     </div>
                 </div>
                 <div class="sliderBox">
@@ -211,8 +211,7 @@
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/scripts.js"></script>
-        <script src="js/adminscript.js"></script>
+        <script src="js/user-script.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

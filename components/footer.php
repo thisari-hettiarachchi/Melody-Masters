@@ -33,7 +33,7 @@
 <footer>
     <div class="content">
         <div class="box">
-            <img src="images/logo.png">
+            <img src="images/logonew.png">
     
         </div>
         <div class="box">

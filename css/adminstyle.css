@@ -10,9 +10,9 @@
 
 :root{
     --space: 2rem;
-    --main-color: #A80038;
-    --red-color: #FD0054;
-    --red-opacity: #e45685;
+    --main-color: #7A1CAC;
+    --red-color: #AD49E1;
+    --red-opacity:#EBD3F8;
     --white-alpha-40: rgba(255, 255, 255, 0.40);
     --white-alpha-25: rgba(255, 255, 255, 0.25);   
     --backdrop-filter: blur(5px);

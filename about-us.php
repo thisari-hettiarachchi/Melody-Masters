@@ -7,7 +7,7 @@
 
         <title>StepUpShoes - About Us Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/style.css">
+        <link rel="stylesheet" type="text/css" href="css/styles.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -34,8 +34,130 @@
                 <h1>Our Story</h1>
                 <img src="images/seperator-img.png">
             </div>
-            <p></p>
+            <p>StepUp Shoes was born from a simple idea to create footware that doesn't just look good but feels great too.<br>
+            What started as a passion for high-quality, comfortable shoes has grown into a brand dedicated to bringing you the best 
+            design, durablity and comfort.<br> Every pair we create is crafted with care, ensuring that yur feet feel supported every sep of the way.
+            </p>
             <a href="menu.php" class="btn">Our Services</a>
+        </div>
+
+        <div class="standard">
+            <div class="heading">
+                <h1>Our Standards</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <p>At StepUp Shoes, we upload the highest standrad of quality, craftmanship, and comfort.<br>
+            Each pair is made with careflly selected materials and undergoes rigorous testing to ensure durablity and style.
+            </p>
+        </div>
+
+        <div class="testimonial">
+            <div class="heading">
+                <h1>Testimonial</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="testimonial-container">
+                <div class="slide-row" id="slide">
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>If you are looking for comfort and style, I highly recommend StepUp shoes! You won't regret it!</p>
+                            <h2>Olivia</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="images/testimonial (1).jpg">
+                        </div>
+                    </div>
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>I've been recommending StepUp to all my friends. The fit is perfect, and they're great for both everyday wear and active lifestyles.</p>
+                            <h2>Deniel</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="images/testimonial (2).jpg">
+                        </div>
+                    </div>
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>If you are looking for comfort and style, I highly recommend StepUp shoes! You won't regret it!</p>
+                            <h2>Sophia</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="images/testimonial (3).jpg">
+                        </div>
+                    </div>
+                    <div class="slide-col">
+                        <div class="user-text">
+                            <p>I've been recommending StepUp to all my friends. The fit is perfect, and they're great for both everyday wear and active lifestyles.</p>
+                            <h2>Alexa</h2>
+                            <p>Author</p>
+                        </div>
+                        <div class="user-img">
+                            <img src="images/testimonial (4).jpg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="indicator">
+                <span class="btn1 active"></span>
+                <span class="btn1"></span>
+                <span class="btn1"></span>
+                <span class="btn1"></span>
+            </div>
+        </div>
+
+
+        <div class="mission">
+            <div class="box-container">
+                <div class="box">
+                    <div class="heading">
+                        <h1>Our Mission</h1>
+                        <img src="images/seperator-img.png">
+                    </div>
+                    <div class="detail">
+                        <div class="img-box">
+                            <img src="images/">
+                        </div>
+                        <div>
+                            <h2>Men's Shoes</h2>
+                            <p>Combining modern design with lasting comfort, our men's 
+                            collection is made to suit both casual and active lifesyles, ensuring support and style with every step.</p>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <div class="img-box">
+                            <img src="images/">
+                        </div>
+                        <div>
+                            <h2>Women's Shoes</h2>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <div class="img-box">
+                            <img src="images/">
+                        </div>
+                        <div>
+                            <h2>Kids's Shoes</h2>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <div class="img-box">
+                            <img src="images/">
+                        </div>
+                        <div>
+                            <h2>Sport's Shoes</h2>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="box">
+                    <img src="images/">
+                </div>
+            </div>
         </div>
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

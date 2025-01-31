@@ -19,7 +19,7 @@
 
 <header>
     <div class="logo">
-        <img src="../images/logo.png" width="200">
+        <img src="../images/logonew.png" width="200">
     </div>
     <div class="right">
         <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>

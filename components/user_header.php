@@ -21,7 +21,7 @@
 <header>
     <section class="flex">
         <a href="home.php" class="logo">
-            <img src="images/logo.png" width="130px">
+            <img src="images/logonew.png" width="130px">
         </a>
         <nav class="navbar">
             <a href="home.php">Home</a>
@@ -41,17 +41,18 @@
             <a href="cart.php"><i class="bx bx-cart"></i><sup>0</sup></a>
             <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
         </div>
-        <div class="profile-detail">
+
+        <div class="profile-detail" id="profile-detail">
             <?php 
             if ($fetch_profile) { 
                 $user_id = $fetch_profile['user_id']; 
             ?>
-            <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-            <h3 style="margin-bottom: 1rem;"><?= $fetch_profile['name']; ?></h3>
-            <div class="flex-btn">
-                <a href="profile.php?user_id=<?= $user_id; ?>" class="btn">View Profile</a>
-                <a href="components.user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>
-            </div>
+                <img src="../uploaded_files/<?php echo htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
+                <h3 style="margin-bottom: 1rem;"><?php echo htmlspecialchars($fetch_profile['name']); ?></h3>
+                <div class="flex-btn">
+                    <a href="profile.php?user_id=<?php echo $user_id; ?>" class="btn">View Profile</a>
+                    <a href="components/user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>
+                </div>
             <?php } else { ?>
                 <h3 style="margin-bottom: 1rem;">Please Login or Register</h3>
                 <div class="flex-btn">
@@ -59,6 +60,8 @@
                     <a href="register.php" class="btn">Register</a>
                 </div>
             <?php } ?>
+        </div>
+
         </div>
 
     </section>
