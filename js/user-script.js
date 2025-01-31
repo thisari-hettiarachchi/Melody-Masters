@@ -1,79 +1,54 @@
-const imgBox = document.querySelector('.slider-container');
-const slides = document.querySelectorAll('.sliderBox'); // Use querySelectorAll
-let i = 0;
+document.addEventListener("DOMContentLoaded", function () {
+    // ----------- Image Slider --------------
+    const imgBox = document.querySelector('.slider-container');
+    const slides = document.querySelectorAll('.sliderBox');
+    let i = 0;
 
-// Ensure the first slide is active
-slides[i].classList.add('active');
-
-function nextSlide() {
-    slides[i].classList.remove('active');
-    i = (i + 1) % slides.length;  // Correct cycle logic
-    slides[i].classList.add('active');
-}
-
-function prevSlide() {
-    slides[i].classList.remove('active');
-    i = (i - 1 + slides.length) % slides.length;  // Prevent negative index
-    slides[i].classList.add('active');
-}
-
-
-
-
-
-/*----------Testimonial--------------*/
-const btn = document.getElementsByClassName('btn1');
-const slide = document.getElementById('slide');
-
-btn[0].onclick = function () {
-    slide.style.transform = "translateX(0px)";
-    for (var i = 0; i < 4; i++) {
-        btn[i].classList.remove("active");
+    if (slides.length > 0) {
+        slides[i].classList.add('active');
     }
-    this.classList.add("active");
-};
 
-btn[1].onclick = function () {
-    slide.style.transform = "translateX(-800px)";
-    for (var i = 0; i < 4; i++) {
-        btn[i].classList.remove("active");
+    function nextSlide() {
+        slides[i].classList.remove('active');
+        i = (i + 1) % slides.length;
+        slides[i].classList.add('active');
     }
-    this.classList.add("active");
-};
 
-btn[2].onclick = function () {
-    slide.style.transform = "translateX(-1600px)";
-    for (var i = 0; i < 4; i++) {
-        btn[i].classList.remove("active");
+    function prevSlide() {
+        slides[i].classList.remove('active');
+        i = (i - 1 + slides.length) % slides.length;
+        slides[i].classList.add('active');
     }
-    this.classList.add("active");
-};
 
-btn[3].onclick = function () {
-    slide.style.transform = "translateX(-2400px)";
-    for (var i = 0; i < 4; i++) {
-        btn[i].classList.remove("active");
+    // ----------- Testimonial Slider --------------
+    const btns = document.querySelectorAll('.btn1');
+    const slide = document.getElementById('slide');
+
+    if (btns.length > 0 && slide) {
+        btns.forEach((btn, index) => {
+            btn.addEventListener("click", function () {
+                slide.style.transform = `translateX(-${index * 800}px)`;
+
+                btns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+            });
+        });
     }
-    this.classList.add("active");
-};
 
-
-
-
-
-
-document.addEventListener("DOMContentLoaded", function() {
+    // ----------- User Button Toggle --------------
     let userBtn = document.getElementById("user-btn");
     let profileDetail = document.getElementById("profile-detail");
 
-    userBtn.addEventListener("click", function() {
-        profileDetail.classList.toggle("active");
-    });
+    if (userBtn && profileDetail) {
+        userBtn.addEventListener("click", function (event) {
+            event.stopPropagation(); // Prevent closing when clicking inside the button
+            profileDetail.classList.toggle("active");
+        });
 
-    // Close profile if clicked outside
-    document.addEventListener("click", function(event) {
-        if (!userBtn.contains(event.target) && !profileDetail.contains(event.target)) {
-            profileDetail.classList.remove("active");
-        }
-    });
+        document.addEventListener("click", function (event) {
+            if (!userBtn.contains(event.target) && !profileDetail.contains(event.target)) {
+                profileDetail.classList.remove("active");
+            }
+        });
+    }
 });

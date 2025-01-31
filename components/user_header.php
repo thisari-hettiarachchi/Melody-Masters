@@ -1,8 +1,6 @@
-
 <?php 
-    include 'components/connect.php';
-
     session_start();
+    include 'components/connect.php';
 
     $fetch_profile = null;
 
@@ -44,13 +42,12 @@
 
         <div class="profile-detail" id="profile-detail">
             <?php 
-            if ($fetch_profile) { 
-                $user_id = $fetch_profile['user_id']; 
+                if ($fetch_profile) { 
             ?>
-                <img src="../uploaded_files/<?php echo htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
-                <h3 style="margin-bottom: 1rem;"><?php echo htmlspecialchars($fetch_profile['name']); ?></h3>
+                <img src="uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
+                <h3 style="margin-bottom: 1rem;"><?= $fetch_profile['name']; ?></h3>
                 <div class="flex-btn">
-                    <a href="profile.php?user_id=<?php echo $user_id; ?>" class="btn">View Profile</a>
+                    <a href="profile.php?user_id=<?= $fetch_profile['user_id']; ?>" class="btn">View Profile</a>
                     <a href="components/user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>
                 </div>
             <?php } else { ?>
@@ -61,9 +58,5 @@
                 </div>
             <?php } ?>
         </div>
-
-        </div>
-
     </section>
 </header>
-
