@@ -20,24 +20,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
-const imgBox = document.querySelector('.slider-container');
-const slides = document.querySelectorAll('.sliderBox'); // Use querySelectorAll
-let i = 0;
 
-// Ensure the first slide is active
-slides[i].classList.add('active');
+// ----------- Manual Navigation for Testimonial Slider --------------
+let testimonialSlides = document.querySelectorAll(".slide-col");
+let indicators = document.querySelectorAll(".indicator .btn1");
+let index = 0;
 
-function nextSlide() {
-    slides[i].classList.remove('active');
-    i = (i + 1) % slides.length;  // Correct cycle logic
-    slides[i].classList.add('active');
+function showSlide() {
+    testimonialSlides.forEach((slide, i) => {
+        if (i === index) {
+            slide.style.opacity = "1";
+            slide.style.display = "flex";
+        } else {
+            slide.style.opacity = "0";
+            slide.style.display = "none";
+        }
+    });
+
+    indicators.forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+    });
 }
 
-function prevSlide() {
-    slides[i].classList.remove('active');
-    i = (i - 1 + slides.length) % slides.length;  // Prevent negative index
-    slides[i].classList.add('active');
+let autoSlide = setInterval(() => {
+    index = (index + 1) % testimonialSlides.length;
+    showSlide();
+}, 3000);
+
+function resetTimer() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => {
+        index = (index + 1) % testimonialSlides.length;
+        showSlide();
+    }, 3000);
 }
+
+// Initial Call to show the first slide
+showSlide();
 
 
 
