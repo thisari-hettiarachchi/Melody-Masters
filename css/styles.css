@@ -977,40 +977,51 @@ footer .bottom a{
 }
 
 
-
-.testimonial{
+.testimonial {
     width: 800px;
     margin: 2rem auto;
-}
-
-.slide-row{
-    display: flex;
-    flex-wrap: wrap;
-    width: 3200px;
-    transition: .5s;
-}
-
-.slide-col{
-    width: 800px;
-    height: 400px;
     position: relative;
 }
 
-.user-img{
+.slide-row {
+    position: relative;
+    width: 100%;
+}
+
+.slide-col {
+    width: 800px;
+    height: 400px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide-col:first-child {
+    display: flex;
+    opacity: 1;
+}
+
+.user-img {
     position: absolute;
     top: 0;
     right: 0;
     height: 100%;
 }
 
-.user-img img{
+.user-img img {
     height: 90%;
     border-radius: 10px;
     width: 320px;
     object-fit: cover;
 }
 
-.user-text{
+.user-text {
     background-color: var(--white-alpha-25);
     border: 2px solid var(--white-alpha-40);
     border-radius: 16px;
@@ -1022,39 +1033,38 @@ footer .bottom a{
     left: 0;
     top: 50%;
     transform: translateY(-50%);
-    border-radius: 10px;
     color: #4d4352;
     padding: 45px;
     z-index: 2;
 }
 
-.user-text p{
+.user-text p {
     font-size: 18px;
     line-height: 24px;
 }
 
-.user-text h2{
+.user-text h2 {
     margin: 35px 0 5px;
 }
 
-.indicator{
+.indicator {
     display: flex;
     justify-content: center;
-    margin-top: 4rem;
+    margin-top: 23rem;
 }
 
-.indicator .btn1{
+.indicator .btn1 {
     display: inline-block;
     height: 15px;
     width: 15px;
     margin: 4px;
     background-color: #000;
     cursor: pointer;
-    transition: all .5s ease-in-out;
+    transition: all 0.5s ease-in-out;
     border-radius: 15px;
 }
 
-.indicator .btn1.active{
+.indicator .btn1.active {
     width: 45px;
     background-color: var(--red-opacity);
 }

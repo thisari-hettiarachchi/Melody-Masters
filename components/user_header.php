@@ -1,6 +1,7 @@
 <?php 
+    include_once 'components/connect.php';
+
     session_start();
-    include 'components/connect.php';
 
     $fetch_profile = null;
 
@@ -45,7 +46,7 @@
                 if ($fetch_profile) { 
             ?>
                 <img src="uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-                <h3 style="margin-bottom: 1rem;"><?= $fetch_profile['name']; ?></h3>
+                <p><?= $fetch_profile['name']; ?></p>
                 <div class="flex-btn">
                     <a href="profile.php?user_id=<?= $fetch_profile['user_id']; ?>" class="btn">View Profile</a>
                     <a href="components/user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>

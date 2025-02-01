@@ -1,38 +1,23 @@
 document.addEventListener("DOMContentLoaded", function () {
     // ----------- Image Slider --------------
     const imgBox = document.querySelector('.slider-container');
-    const slides = document.querySelectorAll('.sliderBox');
+    const sliderSlides = document.querySelectorAll('.sliderBox'); // Renamed variable to avoid conflict
     let i = 0;
 
-    if (slides.length > 0) {
-        slides[i].classList.add('active');
+    if (sliderSlides.length > 0) {
+        sliderSlides[i].classList.add('active');
     }
 
     function nextSlide() {
-        slides[i].classList.remove('active');
-        i = (i + 1) % slides.length;
-        slides[i].classList.add('active');
+        sliderSlides[i].classList.remove('active');
+        i = (i + 1) % sliderSlides.length;
+        sliderSlides[i].classList.add('active');
     }
 
     function prevSlide() {
-        slides[i].classList.remove('active');
-        i = (i - 1 + slides.length) % slides.length;
-        slides[i].classList.add('active');
-    }
-
-    // ----------- Testimonial Slider --------------
-    const btns = document.querySelectorAll('.btn1');
-    const slide = document.getElementById('slide');
-
-    if (btns.length > 0 && slide) {
-        btns.forEach((btn, index) => {
-            btn.addEventListener("click", function () {
-                slide.style.transform = `translateX(-${index * 800}px)`;
-
-                btns.forEach(b => b.classList.remove("active"));
-                btn.classList.add("active");
-            });
-        });
+        sliderSlides[i].classList.remove('active');
+        i = (i - 1 + sliderSlides.length) % sliderSlides.length;
+        sliderSlides[i].classList.add('active');
     }
 
     // ----------- User Button Toggle --------------
@@ -51,4 +36,33 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    // ----------- Manual Navigation for Testimonial Slider --------------
+    let testimonialSlides = document.querySelectorAll(".slide-col");
+    let indicators = document.querySelectorAll(".indicator .btn1");
+    let index = 0;
+
+    function showSlide() {
+        testimonialSlides.forEach((slide, i) => {
+            if (i === index) {
+                slide.style.opacity = "1";
+                slide.style.display = "flex";
+            } else {
+                slide.style.opacity = "0";
+                slide.style.display = "none";
+            }
+        });
+
+        indicators.forEach((btn, i) => {
+            btn.classList.toggle("active", i === index);
+        });
+    }
+
+    let autoSlide = setInterval(() => {
+        index = (index + 1) % testimonialSlides.length;
+        showSlide();
+    }, 3000);
+
+    // Initial Call to show the first slide
+    showSlide();
 });
