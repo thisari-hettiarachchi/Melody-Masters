@@ -1,24 +1,32 @@
 document.addEventListener("DOMContentLoaded", function () {
     // ----------- Image Slider --------------
-    const imgBox = document.querySelector('.slider-container');
-    const sliderSlides = document.querySelectorAll('.sliderBox'); // Renamed variable to avoid conflict
+    const slides = document.querySelectorAll('.sliderBox');
     let i = 0;
 
-    if (sliderSlides.length > 0) {
-        sliderSlides[i].classList.add('active');
+    // Initially set the first slide as active
+    if (slides.length > 0) {
+        slides[i].classList.add('active');
     }
 
+    // Next slide function
     function nextSlide() {
-        sliderSlides[i].classList.remove('active');
-        i = (i + 1) % sliderSlides.length;
-        sliderSlides[i].classList.add('active');
+        slides[i].classList.remove('active');  // Remove the active class from current slide
+        i = (i + 1) % slides.length;  // Move to the next slide, loop back to 0 if at end
+        slides[i].classList.add('active');  // Add the active class to the next slide
     }
 
+    // Previous slide function
     function prevSlide() {
-        sliderSlides[i].classList.remove('active');
-        i = (i - 1 + sliderSlides.length) % sliderSlides.length;
-        sliderSlides[i].classList.add('active');
+        slides[i].classList.remove('active');  // Remove the active class from current slide
+        i = (i - 1 + slides.length) % slides.length;  // Move to the previous slide, loop back to last if at start
+        slides[i].classList.add('active');  // Add the active class to the previous slide
     }
+
+    // Bind next and prev buttons to the respective functions
+    document.querySelector('.next').addEventListener('click', nextSlide);
+    document.querySelector('.prev').addEventListener('click', prevSlide);
+
+
 
     // ----------- User Button Toggle --------------
     let userBtn = document.getElementById("user-btn");
@@ -37,13 +45,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ----------- Manual Navigation for Testimonial Slider --------------
-    let testimonialSlides = document.querySelectorAll(".slide-col");
+    // ----------- Testimonial Slide --------------
+    let slideCols = document.querySelectorAll(".slide-col");
     let indicators = document.querySelectorAll(".indicator .btn1");
     let index = 0;
 
     function showSlide() {
-        testimonialSlides.forEach((slide, i) => {
+        slideCols.forEach((slide, i) => {
             if (i === index) {
                 slide.style.opacity = "1";
                 slide.style.display = "flex";
@@ -59,10 +67,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     let autoSlide = setInterval(() => {
-        index = (index + 1) % testimonialSlides.length;
+        index = (index + 1) % slideCols.length;
         showSlide();
     }, 3000);
 
-    // Initial Call to show the first slide
+    function resetTimer() {
+        clearInterval(autoSlide);
+        autoSlide = setInterval(() => {
+            index = (index + 1) % slideCols.length;
+            showSlide();
+        }, 4000);
+    }
+
     showSlide();
 });

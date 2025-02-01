@@ -39,7 +39,7 @@
                         <a href="menu.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/Untitled design.png">
+                        <img src="images/Untitled design.png" alt="Slide 1">
                     </div>
                 </div>
                 <div class="sliderBox">
@@ -48,7 +48,7 @@
                         <a href="menu.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/Untitled design (2).png">
+                        <img src="images/Untitled design (2).png" alt="Slide 2">
                     </div>
                 </div>
             </div>
@@ -61,6 +61,8 @@
                 </li>
             </ul>
         </section>
+
+
 
 
         <div class="service">
