@@ -13,24 +13,25 @@
         exit;
     }
 
-    $fetch_seller = $conn->prepare("SELECT * FROM `users` WHERE email = ?");
-    $fetch_seller->execute([$seller_email]);
+    $fetch_user = $conn->prepare("SELECT * FROM `users` WHERE email = ?");
+    $fetch_user->execute([$seller_email]);
 
-    if ($fetch_seller->rowCount() > 0) {
-        $fetch_profile = $fetch_seller->fetch(PDO::FETCH_ASSOC);
-        $seller_id = $fetch_profile['id']; 
+    if ($fetch_user->rowCount() > 0) {
+        $fetch_profile = $fetch_user->fetch(PDO::FETCH_ASSOC);
+        $user_id = $fetch_profile['id']; 
     } else {
         header('location:login.php'); 
         exit;
     }
 
-    $select_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ?");
-    $select_products->execute([$seller_id]);
-    $total_products = $select_products->rowCount();
-
-    $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ?");
-    $select_orders->execute([$seller_id]);
+    $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ?");
+    $select_orders->execute([$user_id]);
     $total_orders = $select_orders->rowCount();
+
+    $select_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ?");
+    $select_message->execute([$seller_id]);
+    $total_message = $select_message->rowCount();
+
 ?>
 
 
@@ -42,7 +43,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - User Login Page</title>
+        <title>StepUpShoes - User Profile Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/styles.css">
 
@@ -66,25 +67,28 @@
                 </div>
                 <div class="details">
                     <div class="user">
-                        <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
+                        <img src="uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
                         <h3 class="name"><?= htmlspecialchars($fetch_profile['name']); ?></h3>
                         <span>User</span>
                         <a href="update.php" class="btn">Update Profile</a>
                     </div>
                     <div class="flex">
                         <div class="box">
+                            <div class="icon-text">
                                 <i class="bx bxs-folder-minus"></i>
                                 <span><?= $total_orders; ?></span>
-                                <p>Total Orders</p>
-                                <a href="order.php" class="btn">View Orders</a>
+                            </div>
+                            <a href="order.php" class="btn">View Orders</a>
                         </div>
                         <div class="box">
-                            <i class="bx bxs-chat"></i>
-                            <span><?= $total_message; ?></span>
-                            <p>Total Messages</p>
+                            <div class="icon-text">
+                                <i class="bx bxs-chat"></i>
+                                <span><?= $total_message; ?></span>
+                            </div>
                             <a href="message.php" class="btn">View Messages</a>
                         </div>
                     </div>
+
                 </div>
             </div>
 

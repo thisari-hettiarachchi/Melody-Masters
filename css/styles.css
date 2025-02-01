@@ -1122,14 +1122,13 @@ footer .bottom a{
 
 
 
-
 /*------------Profile---------*/
 .user-profile{ 
     margin-bottom: 10px;
 }
 
 .user-profile .heading{
-    margin-top: 80px;
+    margin-top: 30px;
 }
 
 .user-profile .details{
@@ -1162,9 +1161,10 @@ footer .bottom a{
 .user-profile .details .user h3{
     font-size: 1.5rem;
     margin: .5rem 0;
+    text-transform: capitalize;
 }
 
-.user-profile .details .useer span{
+.user-profile .details .user span{
     font-size: 1.2rem;
     color: gray;
     display: block;
@@ -1178,7 +1178,7 @@ footer .bottom a{
     align-items: center;
     justify-content: center;
     flex-wrap: nowrap; 
-    margin: 4rem 0;
+    margin: 2rem 0;
 }
 
 .user-profile .details .flex .box {
@@ -1197,10 +1197,17 @@ footer .bottom a{
     text-transform: capitalize;
 }
 
-.user-profile .details .flex .box p {
-    font-size: 2rem;
-    color: #ccc;
-    padding: .5rem 0;
-    margin-bottom: 1rem;
+.user-profile .details .flex .icon-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px; 
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.user-profile .details .flex i {
+    font-size: 30px;
+    margin-top: -10px;
 }
 

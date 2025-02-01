@@ -1,7 +1,6 @@
 <?php 
     include '../components/connect.php';
 
-    // Check if the user is logged in via session
     session_start();
     
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -12,14 +11,13 @@
         exit();
     }
 
-    // Fetch seller details using email from the session
     $email = $_SESSION['email'];
     $select_seller = $conn->prepare("SELECT * FROM `sellers` WHERE email = ? LIMIT 1");
     $select_seller->execute([$email]);
     $fetch_seller = $select_seller->fetch(PDO::FETCH_ASSOC);
 
     if (!$fetch_seller) {
-        header('location: login.php');  // Redirect if no seller found
+        header('location: login.php');  
         exit();
     }
 

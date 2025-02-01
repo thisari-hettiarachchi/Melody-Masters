@@ -1,6 +1,12 @@
 <?php 
 include 'components/connect.php';
 
+session_start();
+
+error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+ini_set('display_errors', '1');
+
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = isset($_POST['email']) ? trim($_POST['email']) : '';
     $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
@@ -37,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     
 }
 ?>
+
 
 
 <!DOCTYPE html>

@@ -1,7 +1,13 @@
 <?php
-    include 'connect.php';
+session_start();
 
-    setcookie('user_id', '', time() -1, '/');
-    header('location: ../home.php');
+$_SESSION = [];
 
+session_unset();
+session_destroy();
+
+setcookie('user_id', '', time() - 3600, '/');
+
+header('Location: ../home.php'); 
+exit();
 ?>

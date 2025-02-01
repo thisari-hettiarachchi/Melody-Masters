@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-// ----------- Manual Navigation for Testimonial Slider --------------
+// ----------- Testimonial Slider --------------
 let testimonialSlides = document.querySelectorAll(".slide-col");
 let indicators = document.querySelectorAll(".indicator .btn1");
 let index = 0;
