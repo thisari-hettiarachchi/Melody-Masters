@@ -36,7 +36,7 @@
                 <div class="sliderBox active">
                     <div class="textBox">
                         <h1>Step Into Style, <br> One Step at a Time</h1>
-                        <a href="menu.php" class="btn">Shop Now</a>
+                        <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
                         <img src="images/Untitled design.png" alt="Slide 1">
@@ -45,7 +45,7 @@
                 <div class="sliderBox">
                     <div class="textBox">
                         <h1>Where Quality <br> Meets Your Soul</h1>
-                        <a href="menu.php" class="btn">Shop Now</a>
+                        <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
                         <img src="images/Untitled design (2).png" alt="Slide 2">
@@ -145,19 +145,19 @@
             <div class="box-container">
                 <div class="box">
                     <img src="images/jodan 4.webp">
-                    <a href="menu.php" class="btn">Men</a>
+                    <a href="shop.php" class="btn">Men</a>
                 </div>
                 <div class="box">
                     <img src="images/120mm Women's  Heels.jpg">
-                    <a href="menu.php" class="btn">Women</a>
+                    <a href="shop.php" class="btn">Women</a>
                 </div>
                 <div class="box">
                     <img src="images/kids.jpg">
-                    <a href="menu.php" class="btn">Kids</a>
+                    <a href="shop.php" class="btn">Kids</a>
                 </div>
                 <div class="box">
                     <img src="images/spikes.jpg">
-                    <a href="menu.php" class="btn">Sports</a>
+                    <a href="shop.php" class="btn">Sports</a>
                 </div>
             </div>
         </div>
@@ -172,7 +172,7 @@
                     <p>Step into style with out versatile shoe collection, designed for every occasion. <br>
                     Find the perfect pair for any occation, from everyday casuals to elegand formals. <br>  At StepUp,
                     we blend style, comfort, and quality to keep you looking and feeling your best with every step.</p>
-                    <a href="menu.php" class="btn">Shop Now</a>
+                    <a href="shop.php" class="btn">Shop Now</a>
                 </div>
             </div>
         </div>
@@ -185,27 +185,27 @@
             <div class="box-container">
                 <div class="box">
                     <img src="images/jodan 4.webp">
-                    <a href="menu.php" class="btn">Nike</a>
+                    <a href="shop.php" class="btn">Nike</a>
                 </div>
                 <div class="box">
                     <img src="images/120mm Women's  Heels.jpg">
-                    <a href="menu.php" class="btn">Adidas</a>
+                    <a href="shop.php" class="btn">Adidas</a>
                 </div>
                 <div class="box">
                     <img src="images/kids.jpg">
-                    <a href="menu.php" class="btn">Puma</a>
+                    <a href="shop.php" class="btn">Puma</a>
                 </div>
                 <div class="box">
                     <img src="images/spikes.jpg">
-                    <a href="menu.php" class="btn">Reebock</a>
+                    <a href="shop.php" class="btn">Reebock</a>
                 </div>
                 <div class="box">
                     <img src="images/spikes.jpg">
-                    <a href="menu.php" class="btn">Timberland</a>
+                    <a href="shop.php" class="btn">Timberland</a>
                 </div>
                 <div class="box">
                     <img src="images/spikes.jpg">
-                    <a href="menu.php" class="btn">AVI</a>
+                    <a href="shop.php" class="btn">AVI</a>
                 </div>
             </div>
         </div>
