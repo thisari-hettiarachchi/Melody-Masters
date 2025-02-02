@@ -42,12 +42,12 @@
 
         <div class="profile-detail" id="profile-detail">
             <?php 
-            if (isset($_SESSION['email'])) { 
+            if (isset($_SESSION['email']) && $fetch_profile) { 
             ?>
-                <img src="uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-                <p><?= $fetch_profile['name']; ?></p>
+                <img src="uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
+                <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
                 <div class="flex-btn">
-                    <a href="profile.php?email=<?= $_SESSION['email']; ?>" class="btn">View Profile</a>
+                    <a href="profile.php?email=<?= urlencode($_SESSION['email']); ?>" class="btn">View Profile</a>
                     <a href="components/user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>
                 </div>
             <?php } else { ?>
@@ -58,6 +58,7 @@
                 </div>
             <?php } ?>
         </div>
+
 
     </section>
 </header>

@@ -1,3 +1,26 @@
+<?php 
+    include 'components/connect.php';
+
+    $user_id = ''; // Default value
+
+    // Check if email is stored in the cookie
+    if (isset($_COOKIE['email'])) {
+        $email = $_COOKIE['email'];
+
+        // Fetch user_id using email
+        $query = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['id'];
+        }
+    }
+
+    // Pass user_id to add_to_wishlist.php
+    include 'components/add_to_wishlist.php';
+?>
+
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -8,6 +31,7 @@
         <title>StepUpShoes - Shop Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/styles.css">
+        <link rel="stylesheet" type="text/css" href="css/style.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -50,7 +74,7 @@
                         <?php } elseif ($fetch_products['stock'] == 0) { ?>
                             <span class="stock" style="color: red;">Out Of Stock</span>
                         <?php } else { ?>
-                            <span class="stock" style="color: red;">Hurry, only <?=$fetch_products['stock'];?> left</span>
+                            <span class="stock" style="color: red;">Only Few Left</span>
                         <?php } ?>
 
                     <div class="content">
