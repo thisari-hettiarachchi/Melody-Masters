@@ -28,6 +28,59 @@
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>About Us</span>
             </div>
         </div>
+        <div class="products">
+            <div class="heading">
+                <h1>Our Latest Products</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="box-container">
+                <?php
+                    $select_products = $conn->prepare("SELECT * FROM `product` WHERE status = ?");
+                    $select_products->execute(['active']);
+
+                    if ($select_products->rowCount() > 0) {
+                        while($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)){
+                ?>
+
+                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
+                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                    <?php  
+                        if ($fetch_products['stock'] > 9) { ?>
+                            <span class="stock" style="color: green;">In Stock</span>
+                        <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                            <span class="stock" style="color: red;">Out Of Stock</span>
+                        <?php } else { ?>
+                            <span class="stock" style="color: red;">Hurry, only <?=$fetch_products['stock'];?> left</span>
+                        <?php } ?>
+
+                    <div class="content">
+                        <img src="images/shape-19.png" alt="" class="shape">
+                        <div class="button">
+                            <div>
+                                <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
+                            </div>
+                            <div>
+                                <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
+                                <button type="submit" name="add_to_wishlist"><i class="bx bx-heart"></i></button>
+                                <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
+                            </div>
+                        </div>
+                        <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
+                    </div>
+                </form>
+
+                <?php
+                        }
+                    }else{
+                        echo '
+                        <div class="empty">
+                            <p>No products added yet!</p>
+                        </div>';
+                    }
+                ?>
+            </div>
+        </div>
 
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
