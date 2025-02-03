@@ -29,6 +29,9 @@
             $verify_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ? AND product_id = ?");
             $verify_wishlist->execute([$user_id, $product_id]);
 
+            $cart_num = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ? AND product_id = ?");
+            $cart_num->execute([$user_id, $product_id]);
+
             if ($verify_wishlist->rowCount() > 0) {
                 $warning_msg[] = 'Product already exists in your wishlist';
             } else {

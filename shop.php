@@ -1,13 +1,11 @@
 <?php 
     include 'components/connect.php';
 
-    $user_id = ''; // Default value
+    $user_id = ''; 
 
-    // Check if email is stored in the cookie
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
 
-        // Fetch user_id using email
         $query = $conn->prepare("SELECT id FROM users WHERE email = ?");
         $query->execute([$email]);
         if ($query->rowCount() > 0) {
@@ -16,8 +14,8 @@
         }
     }
 
-    // Pass user_id to add_to_wishlist.php
     include 'components/add_to_wishlist.php';
+    include 'components/add_to_cart.php';
 ?>
 
 

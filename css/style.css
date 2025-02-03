@@ -96,3 +96,17 @@
 .products .box-container .box .button :hover{
     color: var(--red-color);
 }
+
+
+
+
+
+.shoe-container{
+    position: relative;
+    background-image: url(../images/new1.png);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin-top: 20px;
+}
