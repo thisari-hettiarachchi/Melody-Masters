@@ -57,8 +57,7 @@
 
         <title>StepUpShoes - My Wishlist Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/styles.css">
-        <link rel="stylesheet" type="text/css" href="css/style.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -120,7 +119,7 @@
                                 <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
                             </div>
                             <div>
-                                <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
+                                <button type="submit" name="add_to_wishlist"><i class="bx bx-cart"></i></button>
                                 <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
                                 <button type="submit" name="delete_item" onclick="return confirm('Remove from wishlist?');">Remove</button>
                             </div>

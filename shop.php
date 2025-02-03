@@ -28,8 +28,7 @@
 
         <title>StepUpShoes - Shop Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/styles.css">
-        <link rel="stylesheet" type="text/css" href="css/style.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -80,7 +79,6 @@
                         <div class="button">
                             <div>
                                 <h3 class="name"><?= $fetch_products['name']; ?></h3>
-                                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
                             </div>
                             <div>
                                 <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
@@ -88,7 +86,12 @@
                                 <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
                             </div>
                         </div>
+                        <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
                         <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
+                        <div class="flex-btn">
+                            <a href="checkout.php?get_id=<?= $fetch_products['product_id']?>" class="btn">Buy Now</a>
+                            <input type="number" name="qty btn" required min="1" value="1" max="99" maxlength="2" class="qty">
+                        </div>
                     </div>
                 </form>
 
