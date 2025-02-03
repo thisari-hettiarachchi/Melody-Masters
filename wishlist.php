@@ -15,6 +15,36 @@
     }
 
     include 'components/add_to_cart.php';
+
+
+    if (isset($_POST['delete_item'])) {
+        if (isset($_POST['wishlist_id']) && !empty($_POST['wishlist_id'])) {
+            $wishlist_id = $_POST['wishlist_id'];
+            $wishlist_id = filter_var($wishlist_id, FILTER_SANITIZE_NUMBER_INT);
+    
+            // Verify if the item exists in the wishlist for this user
+            $verify_delete = $conn->prepare("SELECT * FROM `wishlist` WHERE id = ? AND user_id = ?");
+            $verify_delete->execute([$wishlist_id, $user_id]);
+    
+            if ($verify_delete->rowCount() > 0) {
+                // Delete the item
+                $delete_wishlist = $conn->prepare("DELETE FROM `wishlist` WHERE id = ?");
+                if ($delete_wishlist->execute([$wishlist_id])) {
+                    $success_msg[] = 'Item Removed Successfully';
+                } else {
+                    $warning_msg[] = 'Failed to remove item. Try again.';
+                }
+            } else {
+                $warning_msg[] = 'Item Already Removed or Not Found';
+            }
+        } else {
+            $warning_msg[] = 'Invalid item ID';
+        }
+    }
+    
+
+
+       
 ?>
 
 
@@ -58,7 +88,7 @@
             <div class="box-container">
                 <?php
                     $grand_total = 0;
-                    
+
                     $select_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ?");
                     $select_wishlist->execute([$user_id]);
 
@@ -70,34 +100,39 @@
                             if ($select_products->rowCount() > 0) {
                                 $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
                 ?>
-                                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
-                                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
-                                    <?php  
-                                        if ($fetch_products['stock'] > 9) { ?>
-                                            <span class="stock" style="color: green;">In Stock</span>
-                                        <?php } elseif ($fetch_products['stock'] == 0) { ?>
-                                            <span class="stock" style="color: red;">Out Of Stock</span>
-                                        <?php } else { ?>
-                                            <span class="stock" style="color: red;">Only Few Left</span>
-                                        <?php } ?>
+                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
+                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                    
+                    <?php  
+                        if ($fetch_products['stock'] > 9) { ?>
+                            <span class="stock" style="color: green;">In Stock</span>
+                        <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                            <span class="stock" style="color: red;">Out Of Stock</span>
+                        <?php } else { ?>
+                            <span class="stock" style="color: red;">Only Few Left</span>
+                        <?php } ?>
 
-                                    <div class="content">
-                                        <img src="images/shape-19.png" alt="" class="shape">
-                                        <div class="button">
-                                            <div>
-                                                <h3 class="name"><?= $fetch_products['name']; ?></h3>
-                                                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
-                                            </div>
-                                            <div>
-                                                <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
-                                                <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
-                                                <button type="submit" name="delete_item" onclick="return confirm('Remove from wishlist');">Remove</button>
-                                            </div>
-                                        </div>
-                                        <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
-                                    </div>
-                                </form>
+                    <div class="content">
+                        <img src="images/shape-19.png" alt="" class="shape">
+                        <div class="button">
+                            <div>
+                                <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
+                            </div>
+                            <div>
+                                <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
+                                <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
+                                <button type="submit" name="delete_item" onclick="return confirm('Remove from wishlist?');">Remove</button>
+                            </div>
+                        </div>
+                        <!-- Hidden Input for Wishlist ID -->
+                        <input type="hidden" name="wishlist_id" value="<?= $fetch_wishlist['id']; ?>">
+                    </div>
+                </form>
+
                 <?php
+
+                        $grand_total+= $fetch_wishlist['price'];
                             }
                         }
                     } else {
