@@ -29,7 +29,7 @@
         $success_msg[] = 'Cart Quantity Updated Successfully';
     }
 
-   
+    
     
 ?>
 
