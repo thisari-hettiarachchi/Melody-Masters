@@ -6,13 +6,14 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    $user_id = ''; 
+    $user_id = null; 
 
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
 
         $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $query->execute([$email]);
+
         if ($query->rowCount() > 0) {
             $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
             $user_id = $fetch_user['user_id'];
@@ -29,21 +30,44 @@
         $success_msg[] = 'Cart Quantity Updated Successfully';
     }
 
-    
-    
+
+    // Delete cart item
+    if (isset($_POST['delete_item'])) {
+        $cart_id = filter_var($_POST['cart_id'], FILTER_SANITIZE_NUMBER_INT);
+
+        $verify_delete_item = $conn->prepare("SELECT * FROM `cart` WHERE cart_id = ?");
+        $verify_delete_item->execute([$cart_id]);
+
+        if ($verify_delete_item->rowCount() > 0) {
+            $delete_cart_id = $conn->prepare("DELETE FROM `cart` WHERE cart_id = ?");
+            $delete_cart_id->execute([$cart_id]);
+
+            $success_msg[] = 'Item Removed Successfully';
+        } else {
+            $warning_msg[] = 'Item Already Removed or Not Found';
+        }
+    }
+
 ?>
 
 
 <!DOCTYPE html>
 <html>
+
     <head>
+
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+
         <title>StepUpShoes - Cart Page</title>
+
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         <link rel="stylesheet" type="text/css" href="css/nstyle.css">
+
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+
     </head>
     
     <body>
@@ -122,9 +146,6 @@
                 <div class="cart-total">
                     <p>Total Amount Payable : <span> Rs. <?= $grand_total; ?>/-</span></p>
                     <div class="button">
-                        <form action="" method="post">
-                            <button type="submit" name="empty_cart" class="btn" onclick="return confirm('Are you sure to empty your cart?');">Empty Cart</button>
-                        </form>
                         <a href="checkout.php" class="btn">Proceed to Checkout</a>
                     </div>
                 </div>
@@ -132,10 +153,12 @@
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+
         <script src="js/scripts.js"></script>
         <script src="js/adminscript.js"></script>
         
         <?php include('components/alert.php'); ?>
     
     </body>
+    
 </html>
