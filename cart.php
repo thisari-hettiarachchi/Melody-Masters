@@ -6,27 +6,44 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
+    $user_id = ''; 
 
+    if (isset($_COOKIE['email'])) {
+        $email = $_COOKIE['email'];
 
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
+        }
+    }
+
+    if (isset($_POST['update_cart'])) {
+        $cart_id = filter_var($_POST['cart_id'], FILTER_SANITIZE_NUMBER_INT);
+        $qty = filter_var($_POST['qty'], FILTER_SANITIZE_NUMBER_INT);
+
+        $update_qty = $conn->prepare("UPDATE `cart` SET qty = ? WHERE cart_id = ?");
+        $update_qty->execute([$qty, $cart_id]);
+
+        $success_msg[] = 'Cart Quantity Updated Successfully';
+    }
+
+   
+    
 ?>
-
 
 
 <!DOCTYPE html>
 <html>
     <head>
-
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-
         <title>StepUpShoes - Cart Page</title>
-
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-
+        <link rel="stylesheet" type="text/css" href="css/nstyle.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
-
     </head>
     
     <body>
@@ -36,8 +53,7 @@
         <div class="banner">
             <div class="detail">
                 <h1>Cart</h1>
-                <p></p>
-                <span>Home<a href="home.php"></a><i class="bx bxs-right-arrow-alt"></i>Cart</span>
+                <span>Home <i class="bx bxs-right-arrow-alt"></i> Cart</span>
             </div>
         </div>
 
@@ -61,7 +77,7 @@
                             if ($select_products->rowCount() > 0) {
                                 $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
                 ?>
-                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
+                <form action="" method="post" class="box <?php if ($fetch_products['stock'] == 0) { echo "disabled"; } ?>">
                     <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
                     
                     <?php  
@@ -75,48 +91,51 @@
 
                     <div class="content">
                         <img src="images/shape-19.png" alt="" class="shape">
-                        <div class="button">
-                            <div>
-                                <h3 class="name"><?= $fetch_products['name']; ?></h3>
-                                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
-                            </div>
-                            <div>
-                                <i class="bx bxs-edit fa-edit"> </i>
-                                <button type="submit" name="delete_item" onclick="return confirm('Remove from cart?');">Remove</button>
-                            </div>
-                            <div class="flex-btn">
-                                <p class="sub-total">Sub Total : <span>Rs.<?=$sub_total = ((int)$fetch_cart['qty'] * (float)$fetch_cart['price']);?></span></p>
-                            </div>
+                        <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                        <div class="flex-btn">
+                            <h3 class="price">Rs. <?= $fetch_products['price']; ?></h3>
+                            <input type="number" name="qty" required min="1" value="<?= $fetch_cart['qty']; ?>" max="99" class="box qty"></input>
+                            <button type="submit" class="bx bxs-edit fa-edit box" name="update_cart"></button>
                         </div>
-                        <!-- Hidden Input for Wishlist ID -->
+                        <div class="flex-btn">
+                            <p class="sub-total">Sub Total : <span>Rs. <?= $sub_total = (int)$fetch_cart['qty'] * (float)$fetch_cart['price']; ?></span></p>
+                            <button type="submit" name="delete_item" class="btn" onclick="return confirm('Remove from cart?');">Delete</button>
+                        </div>
                         <input type="hidden" name="cart_id" value="<?= $fetch_cart['cart_id']; ?>">
                     </div>
                 </form>
 
                 <?php
-
-                        $grand_total+= $fetch_cart['price'];
-                            }
-                        }
-                    } else {
-                        echo '
-                        <div class="empty">
-                            <p>No products added yet!</p>
-                        </div>';
+                    $grand_total += $sub_total;
                     }
-                ?>
+                } 
+            } else {
+                echo '
+                <div class="empty">
+                    <p>No products added yet!</p>
+                </div>';
+            }
+            ?>
             </div>
+
+            <?php if ($grand_total != 0) { ?>
+                <div class="cart-total">
+                    <p>Total Amount Payable : <span> Rs. <?= $grand_total; ?>/-</span></p>
+                    <div class="button">
+                        <form action="" method="post">
+                            <button type="submit" name="empty_cart" class="btn" onclick="return confirm('Are you sure to empty your cart?');">Empty Cart</button>
+                        </form>
+                        <a href="checkout.php" class="btn">Proceed to Checkout</a>
+                    </div>
+                </div>
+            <?php } ?>
         </div>
 
-        
-                        
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
         <script src="js/scripts.js"></script>
         <script src="js/adminscript.js"></script>
         
         <?php include('components/alert.php'); ?>
     
     </body>
-    
 </html>

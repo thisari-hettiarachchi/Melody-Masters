@@ -22,17 +22,15 @@
             $wishlist_id = $_POST['wishlist_id'];
             $wishlist_id = filter_var($wishlist_id, FILTER_SANITIZE_NUMBER_INT);
     
-            // Verify if the item exists in the wishlist for this user
             $verify_delete = $conn->prepare("SELECT * FROM `wishlist` WHERE id = ? AND user_id = ?");
             $verify_delete->execute([$wishlist_id, $user_id]);
     
             if ($verify_delete->rowCount() > 0) {
-                // Delete the item
                 $delete_wishlist = $conn->prepare("DELETE FROM `wishlist` WHERE id = ?");
                 if ($delete_wishlist->execute([$wishlist_id])) {
                     $success_msg[] = 'Item Removed Successfully';
                 } else {
-                    $warning_msg[] = 'Failed to remove item. Try again.';
+                    $warning_msg[] = 'Failed to Remove Item. Try again.';
                 }
             } else {
                 $warning_msg[] = 'Item Already Removed or Not Found';

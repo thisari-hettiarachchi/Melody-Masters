@@ -1330,6 +1330,34 @@ footer .bottom a{
 
 
 
+.cart-total{
+    text-align: center;
+    padding: 4%;
+    margin: 2rem;
+    box-shadow: var(--box-shadow);
+    border-radius: 20px;
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+}
+
+.cart-total p{
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    text-transform: capitalize;
+}
+
+.cart-total p span{
+    color: var(--main-color);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.cart-total .button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 
 

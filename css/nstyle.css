@@ -1,0 +1,174 @@
+
+
+
+.products{
+    background-image: url("../images/");
+    padding: 4%;
+}
+
+.products .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    margin: 1rem auto;
+}
+
+.products .box-container .box{
+    position: relative;
+    margin: 1rem;
+    overflow: hidden;
+}
+
+.products .box-container .box .stock{
+    position: absolute;
+    top: 2%;
+    left: 2%;
+    font-size: 1rem;
+    background-color: var(--white-alpha-40);
+}
+
+.products .box-container .box .image{
+    width: 100%;
+    height: 25rem;
+    object-fit: cover;
+    transition: .5s;
+    background-color: palegreen;
+}
+
+.products .box-container .box:hover .image{
+    transform: scale(1.1);
+}
+
+.products .box-container .box .content{
+    position: relative;
+    display: block;
+    background-color: #fff;
+    padding: 40px 10px;
+    margin-top: -80px;
+    border-top-right-radius: 80px;
+    text-align: center;
+    line-height: 1.5;
+    text-transform: capitalize;
+}
+
+.products .box-container .box .content .shape{
+    position: absolute;
+    left: 0;
+    top: -80px;
+    width: 80px;
+    height: 80px;
+    background-repeat: no-repeat;
+}
+
+.products .box-container .box h3{
+    text-transform: capitalize;
+    font-size: 18px;
+}
+
+.products .box-container .box .price{
+    position: absolute;
+    top: 4%;
+    left: 4%;
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.products .box-container .box .button{
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0;
+}
+
+.products .box-container .box .button button{
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.products .box-container .box .button i,
+.products .box-container .box .button a{
+    color: var(--main-color);
+    margin: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.products .box-container .box .button i:hover,
+.products .box-container .box .button :hover{
+    color: var(--red-color);
+}
+
+.products .box-container .box .flex-btn{
+    justify-content: space-between;
+}
+
+.products .box-container .box .flex-btn input{
+    width: 48%;
+    color: var(--main-color);
+    padding: .6rem 2rem ;
+    border-radius: 1.5rem;
+    font-size: 18px;
+}
+
+.products .fa-edit{
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--main-color);
+    width: 150px;
+    border-radius: 20px;
+}
+
+.products .box-container .box .flex-btn  .qty{
+    width: 200px;
+}
+
+.products .box-container .box .flex-btn .sub-total{
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.products .box-container form .stock{
+    position: absolute;
+    left: 18px;
+    top: 20px;
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    display: inline-block;
+    background-color: var(--white-alpha-40);
+}
+
+
+.cart-total{
+    text-align: center;
+    padding: 4%;
+    margin: 2rem;
+    box-shadow: var(--box-shadow);
+    border-radius: 20px;
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+}
+
+.cart-total p{
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    text-transform: capitalize;
+}
+
+.cart-total p span{
+    color: var(--main-color);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.cart-total .button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
