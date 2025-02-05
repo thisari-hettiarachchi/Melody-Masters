@@ -53,6 +53,82 @@
                 <h1>Speak with Us</h1>
                 <img src="images/seperator-img.png">
             </div>
+            <div class="contact">
+                <div class="contact-container">
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <i class='bx bxs-location-plus' ></i>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Store Address</h4>
+                            <span>10/A, Duplication Road, Kollupitiya</span>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <i class='bx bxs-phone-call' ></i>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Call Us</h4>
+                            <span>01202548369</span>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <i class='bx bxs-envelope'></i>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Mail Us</h4>
+                            <span>stepupshoes@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <i class='bx bx-globe'></i>
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Website</h4>
+                            <span>www.stepupshoes.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-message">
+            <div class="heading">
+                <h1>Get in Touch</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="contact-form-container">
+                <form action="" method="post" class="register">
+                    <div class="input-field">
+                        <label>Name<sup>*</sup></label>
+                        <input type="text" class="box" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="input-field">
+                        <label>Email<sup>*</sup></label>
+                        <input type="text" class="box" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="input-field">
+                        <label>Subject<sup>*</sup></label>
+                        <input type="text" class="box" name="subject" required placeholder="Enter your reason">
+                    </div>
+                    <div class="input-field">
+                        <label>Message<sup>*</sup></label>
+                        <textarea class="box" name="message" cols="30" rows="10" required placeholder="Enter message"></textarea>
+                    </div>
+                    <button type="submit" name="send_message" class="btn">Send Message</button>
+                </form>
+            </div>
         </div>
         
 
