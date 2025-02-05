@@ -607,9 +607,13 @@ header .navbar a:hover{
 }
 
 .categories .box-container{
-    padding-top: 2%;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap; 
 }
+
 
 .categories .box-container .box{
     margin: .5rem;
@@ -1328,6 +1332,35 @@ footer .bottom a{
     font-size: 18px;
 }
 
+.products .fa-edit{
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--main-color);
+    width: 150px;
+    border-radius: 20px;
+}
+
+.products .box-container .box .flex-btn  .qty{
+    width: 200px;
+}
+
+.products .box-container .box .flex-btn .sub-total{
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.products .box-container form .stock{
+    position: absolute;
+    left: 18px;
+    top: 20px;
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    display: inline-block;
+    background-color: var(--white-alpha-40);
+}
 
 
 .cart-total{
@@ -1357,16 +1390,54 @@ footer .bottom a{
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 20px;
 }
 
 
+.view_page{
+    background-image: url(../images/);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 100px 6%;
+}
 
+.view_page .box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    line-height: 2;
+    flex-wrap: wrap;
+    box-shadow: var(--box-shadow);
+}
 
+.view_page .box .img-box,
+.view_page .box .detail{
+    flex: 1 1 40rem;
+    padding: 2rem;
+}
 
+.view_page .box .img-box{
+    width: 100%;
+}
 
+.view_page .box .img-box img{
+    width: 100%;
+}
 
+.view_page .box .profile-detail{
+    color: lightgray;
+    margin: 1rem 0;
+}
 
+.view_page .box .price{
+    font-size: 2rem;
+    color: var(--main-color);
+}
 
+.view_page .box .name{
+    color: var(--main-color);
+}
 
 
 

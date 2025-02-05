@@ -184,11 +184,11 @@
             </div>
             <div class="box-container">
                 <div class="box">
-                    <img src="images/jodan 4.webp">
+                    <img src="images/AIR+MAX+90+G.png">
                     <a href="shop.php" class="btn">Nike</a>
                 </div>
                 <div class="box">
-                    <img src="images/120mm Women's  Heels.jpg">
+                    <img src="images/adidas.avif">
                     <a href="shop.php" class="btn">Adidas</a>
                 </div>
                 <div class="box">
@@ -196,7 +196,7 @@
                     <a href="shop.php" class="btn">Puma</a>
                 </div>
                 <div class="box">
-                    <img src="images/spikes.jpg">
+                    <img src="images/reebock.jpg">
                     <a href="shop.php" class="btn">Reebock</a>
                 </div>
                 <div class="box">

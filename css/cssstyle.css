@@ -1,0 +1,54 @@
+
+.view_page{
+    background-image: url(../images/);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 100px 6%;
+}
+
+.view_page .box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    box-shadow: var(--box-shadow);
+    gap: 20px;
+}
+
+.view_page .box .detail{
+    margin-left: -20rem;
+}
+
+.view_page .box .img-box,
+.view_page .box .detail{
+    flex: 1 1 20rem;
+    padding: 2rem;
+}
+
+.view_page .box .img-box{
+    width: 100%;
+}
+
+.view_page .box .img-box img{
+    width: 25rem;
+    height: 25rem;
+}
+
+.view_page .box .profile-detail{
+    color: lightgray;
+    margin: 1rem 0;
+}
+
+.view_page .box .price{
+    font-size: 2rem;
+    color: var(--main-color);
+}
+
+.view_page .box .name{
+    color: var(--main-color);
+    text-transform: capitalize;
+    font-size: 2rem;
+}
+
+
