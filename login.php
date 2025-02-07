@@ -25,6 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             
             if ($pass === $row['password']) {
                 $_SESSION['email'] = $row['email'];
+
+                setcookie('email', $row['email'], time() + (86400 * 30), "/"); 
+                setcookie('user_id', $row['user_id'], time() + (86400 * 30), "/"); 
+                
                 header("Location: home.php");
                 exit();
             } else {

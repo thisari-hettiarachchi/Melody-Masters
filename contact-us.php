@@ -1,7 +1,7 @@
 <?php 
     include 'components/connect.php';
 
-    $user_id = null; 
+    $user_id = null;
 
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
@@ -16,9 +16,9 @@
     }
     
     if (isset($_POST['send_message'])) {
-        if (!empty($user_id)) { 
-            $message_id = uniqid(); 
-            $name = htmlspecialchars($_POST['name']);  
+        if (!empty($user_id)) {
+            $message_id = uniqid();
+            $name = htmlspecialchars($_POST['name']);
             $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
             $subject = htmlspecialchars($_POST['subject']);
             $message = htmlspecialchars($_POST['message']);
@@ -30,15 +30,19 @@
                 $verify_message->execute([$user_id, $subject]);
 
                 if ($verify_message->rowCount() > 0) {
-                    $warning_msg[] = 'Message Already Exists';
+                    $warning_msg[] = 'Message with this subject already exists';
                 } else {
                     $insert_message = $conn->prepare("INSERT INTO `message` (message_id, user_id, name, email, subject, message) VALUES(?, ?, ?, ?, ?, ?)");
-                    $insert_message->execute([$message_id, $user_id, $name, $email, $subject, $message]);
+                    try {  
+                        $insert_message->execute([$message_id, $user_id, $name, $email, $subject, $message]);
 
-                    if ($insert_message->rowCount() > 0) {
-                        $success_msg[] = "Message Sent Successfully";
-                    } else {
-                        $warning_msg[] = "Failed to Send Message";
+                        if ($insert_message->rowCount() > 0) {
+                            $success_msg[] = "Message Sent Successfully";
+                        } else {
+                            $warning_msg[] = "Failed to Send Message"; 
+                        }
+                    } catch (PDOException $e) {
+                        $warning_msg[] = "Database Error: " . $e->getMessage(); 
                     }
                 }
             }
