@@ -27,7 +27,7 @@
         <title>StepUpShoes - Contact Us Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-        <link rel="stylesheet" type="text/css" href="css/cssstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/update.css">
 
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -61,18 +61,18 @@
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <i class='bx bxs-location-plus' ></i>
+                                <i class='bx bxs-location-plus'></i>
                             </div>
                         </div>
                         <div class="detail">
                             <h4>Store Address</h4>
-                            <span>10/A, Duplication Road, Kollupitiya</span>
+                            <span>10/A, Liberty Plaza, Kollupitiya</span>
                         </div>
                     </div>
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <i class='bx bxs-phone-call' ></i>
+                                <i class='bx bxs-phone-call'></i>
                             </div>
                         </div>
                         <div class="detail">
@@ -103,7 +103,13 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Google Map Section -->
+                <div class="map-container">
+                    <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8217956261387!2d79.84873377417217!3d6.911899593087591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25942865f1bfb%3A0x141db277b60011d8!2sLiberty%20Plaza!5e0!3m2!1sen!2slk!4v1723101241191!5m2!1sen!2slk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
             </div>
+
             <div class="contact-message">
                 <div class="heading">
                     <h1>Get in Touch</h1>
@@ -125,13 +131,14 @@
                         </div>
                         <div class="input-field">
                             <label>Message<sup>*</sup></label>
-                            <textarea class="box" name="message" cols="30" rows="10" required placeholder="Enter message"></textarea>
+                            <textarea class="box" name="message" cols="30" rows="4" required placeholder="Enter message"></textarea>
                         </div>
                         <button type="submit" name="send_message" class="btn">Send Message</button>
                     </form>
                 </div>
             </div>
         </div>
+
 
             
 

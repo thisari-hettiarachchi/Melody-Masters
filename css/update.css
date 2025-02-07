@@ -1,0 +1,160 @@
+
+.view_page{
+    background-image: url(../images/);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 100px 6%;
+}
+
+.view_page .box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    box-shadow: var(--box-shadow);
+    gap: 20px;
+}
+
+.view_page .box .detail{
+    margin-left: -20rem;
+}
+
+.view_page .box .img-box,
+.view_page .box .detail{
+    flex: 1 1 20rem;
+    padding: 2rem;
+}
+
+.view_page .box .img-box{
+    width: 100%;
+}
+
+.view_page .box .img-box img{
+    width: 25rem;
+    height: 25rem;
+}
+
+.view_page .box .profile-detail{
+    color: lightgray;
+    margin: 1rem 0;
+}
+
+.view_page .box .price{
+    font-size: 2rem;
+    color: var(--main-color);
+}
+
+.view_page .box .name{
+    color: var(--main-color);
+    text-transform: capitalize;
+    font-size: 2rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5rem; 
+    padding: 20px;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+.contact .contact-us, 
+.contact .contact-message {
+    width: 50%;
+}
+
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-container .box {
+    width: calc(50% - 10px); 
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    box-shadow: var(--box-shadow);
+    background: white;
+    border-radius: 10px;
+}
+
+.contact-container .box h4{
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.contact-container .box span{
+    font-size: 17px;
+}
+
+.contact-container .box i{
+    font-size: 25px;
+}
+
+.contact-form-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 4% 0;
+    position: relative;
+    margin-top: -1.5rem;
+}
+
+.contact-form-container form{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    padding: 2rem;
+    background-image: url("../images/");
+}
+
+.contact-form-container .register{
+    width: 40rem;
+}
+
+.contact-form-container form .box{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    border-radius: .5rem;
+    margin: .5rem 0;
+    font-size: 1.3rem;
+    padding: 1rem;
+}
+
+.map-container {
+    width: 100%;
+    margin-top: 28px;
+    text-align: center;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 380px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+}
