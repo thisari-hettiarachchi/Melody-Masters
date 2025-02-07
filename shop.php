@@ -6,11 +6,11 @@
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
 
-        $query = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $query->execute([$email]);
         if ($query->rowCount() > 0) {
             $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-            $user_id = $fetch_user['id'];
+            $user_id = $fetch_user['user_id'];
         }
     }
 
