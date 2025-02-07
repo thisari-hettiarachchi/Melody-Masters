@@ -63,6 +63,8 @@
         <title>StepUpShoes - Show Products Page</title>
 
         <link rel="stylesheet" type="text/css" href="../css/adminstyle.css">
+        
+        <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 

@@ -27,6 +27,9 @@
         <title>StepUpShoes - Contact Us Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="css/cssstyle.css">
+
+        <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -48,12 +51,12 @@
             </div>
         </div>
 
-        <div class="contact-us">
-            <div class="heading">
-                <h1>Speak with Us</h1>
-                <img src="images/seperator-img.png">
-            </div>
-            <div class="contact">
+        <div class="contact">
+            <div class="contact-us">
+                <div class="heading">
+                    <h1>Speak with Us</h1>
+                    <img src="images/seperator-img.png">
+                </div>
                 <div class="contact-container">
                     <div class="box">
                         <div class="icon">
@@ -101,36 +104,36 @@
                     </div>
                 </div>
             </div>
+            <div class="contact-message">
+                <div class="heading">
+                    <h1>Get in Touch</h1>
+                    <img src="images/seperator-img.png">
+                </div>
+                <div class="contact-form-container">
+                    <form action="" method="post" class="register">
+                        <div class="input-field">
+                            <label>Name<sup>*</sup></label>
+                            <input type="text" class="box" name="name" required placeholder="Enter your name">
+                        </div>
+                        <div class="input-field">
+                            <label>Email<sup>*</sup></label>
+                            <input type="text" class="box" name="email" required placeholder="Enter your email">
+                        </div>
+                        <div class="input-field">
+                            <label>Subject<sup>*</sup></label>
+                            <input type="text" class="box" name="subject" required placeholder="Enter your reason">
+                        </div>
+                        <div class="input-field">
+                            <label>Message<sup>*</sup></label>
+                            <textarea class="box" name="message" cols="30" rows="10" required placeholder="Enter message"></textarea>
+                        </div>
+                        <button type="submit" name="send_message" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
         </div>
 
-        <div class="contact-message">
-            <div class="heading">
-                <h1>Get in Touch</h1>
-                <img src="images/seperator-img.png">
-            </div>
-            <div class="contact-form-container">
-                <form action="" method="post" class="register">
-                    <div class="input-field">
-                        <label>Name<sup>*</sup></label>
-                        <input type="text" class="box" name="name" required placeholder="Enter your name">
-                    </div>
-                    <div class="input-field">
-                        <label>Email<sup>*</sup></label>
-                        <input type="text" class="box" name="email" required placeholder="Enter your email">
-                    </div>
-                    <div class="input-field">
-                        <label>Subject<sup>*</sup></label>
-                        <input type="text" class="box" name="subject" required placeholder="Enter your reason">
-                    </div>
-                    <div class="input-field">
-                        <label>Message<sup>*</sup></label>
-                        <textarea class="box" name="message" cols="30" rows="10" required placeholder="Enter message"></textarea>
-                    </div>
-                    <button type="submit" name="send_message" class="btn">Send Message</button>
-                </form>
-            </div>
-        </div>
-        
+            
 
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

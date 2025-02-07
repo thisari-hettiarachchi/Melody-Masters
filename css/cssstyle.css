@@ -52,3 +52,38 @@
 }
 
 
+
+
+
+
+
+
+
+
+
+
+.contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5rem; /* Adjust gap as needed */
+    padding: 20px;
+}
+.contact .contact-us, 
+.contact .contact-message {
+    width: 50%; /* Adjust width as needed */
+}
+
+.contact .contact-container{
+    
+}
+
+/*
+.box {
+    width: 45%; 
+    display: flex;
+    align-items: center;
+    gap: 1rem; 
+}
+
