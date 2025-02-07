@@ -1,19 +1,51 @@
 <?php 
     include 'components/connect.php';
 
-    $user_id = ''; 
+    $user_id = null; 
 
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
 
-        $query = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $query->execute([$email]);
+
         if ($query->rowCount() > 0) {
             $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-            $user_id = $fetch_user['id'];
+            $user_id = $fetch_user['user_id'];
         }
     }
+    
+    if (isset($_POST['send_message'])) {
+        if (!empty($user_id)) { 
+            $message_id = uniqid(); 
+            $name = htmlspecialchars($_POST['name']);  
+            $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+            $subject = htmlspecialchars($_POST['subject']);
+            $message = htmlspecialchars($_POST['message']);
 
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $warning_msg[] = 'Invalid email address';
+            } else {
+                $verify_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ? AND subject = ?");
+                $verify_message->execute([$user_id, $subject]);
+
+                if ($verify_message->rowCount() > 0) {
+                    $warning_msg[] = 'Message Already Exists';
+                } else {
+                    $insert_message = $conn->prepare("INSERT INTO `message` (message_id, user_id, name, email, subject, message) VALUES(?, ?, ?, ?, ?, ?)");
+                    $insert_message->execute([$message_id, $user_id, $name, $email, $subject, $message]);
+
+                    if ($insert_message->rowCount() > 0) {
+                        $success_msg[] = "Message Sent Successfully";
+                    } else {
+                        $warning_msg[] = "Failed to Send Message";
+                    }
+                }
+            }
+        } else {
+            $warning_msg[] = 'Please Login First';
+        }
+    }
 ?>
 
 
