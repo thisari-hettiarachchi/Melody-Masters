@@ -1,0 +1,71 @@
+.checkout{
+    background-image: url(../images/);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 100px 6%;
+}
+
+
+.checkout .row{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.checkout .row form,
+.checkout .summary{
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    width: 1000px;
+    padding: 1rem;
+    margin: 1rem auto;
+}
+
+.checkout .row h3{
+    font-size: 2rem;
+    padding-bottom: 1rem;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.checkout .row form .box{
+    flex: 1 1 48%; /* Adjust width to 48% to fit two items per row */
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout .row form .input{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    border-radius: .5rem;
+    margin: .5rem 0;
+    font-size: 1.3rem;
+    padding: 1rem;
+}
+
+.checkout .row form .flex{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.checkout .row form p{
+    text-align: left;
+    padding-top: .5rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: gray;
+}
+
+.checkout .row form span{
+    color: blueviolet;
+}
+
+.checkout .row form .btn{
+    width: 100%;
+}

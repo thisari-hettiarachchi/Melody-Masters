@@ -29,6 +29,7 @@
         <title>StepUpShoes - Checkout Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="css/new.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -52,58 +53,118 @@
             </div>
         </div>
         <div class="checkout">
-            <div class="heading">
-                <h1>Checkout Summary</h1>
-                <img src="images/seperator-img.png">
-            </div>
-            <div class="row">
-                <form action="" method="post" class="register">
-                    <input type="hidden" name="p_id" value="<?= $get_id; ?>">
-                    <h3>Billing Details</h3>
-                    <div class="flex">
-                        <div class="box">
-                            <div class="input-field">
-                                <p>Your Name<span>*</span></p>
-                                <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Your Number<span>*</span></p>
-                                <input type="number" name="number" required maxlength="10" placeholder="Enter Your Number" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Your Email<span>*</span></p>
-                                <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Payment Method<span>*</span></p>
-                                <select name="method" class="box">
-                                    <option value="cash on delivery">Cash On Delivery</option>
-                                    <option value="credit or debit card">Credit or Debit Card</option>
-                                </select>
-                            </div>
-                            <div class="input-field">
-                                <p>Address Type<span>*</span></p>
-                                <select name="address_type" class="box">
-                                    <option value="home">Home</option>
-                                    <option value="office">Office</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="box">
-                            <div class="input-field">
-                                <p>Addres<span>*</span></p>
-                                <input type="text" name="address" required maxlength="50" placeholder="Enter Your Address" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>City Name<span>*</span></p>
-                                <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="box">
-                            </div>
+        <div class="heading">
+            <h1>Checkout</h1>
+            <img src="images/seperator-img.png">
+        </div>
+        <div class="row">
+            <form action="" method="post" class="register">
+                <input type="hidden" name="p_id" value="<?= $get_id; ?>">
+                <h3>Billing Details</h3>
+                <div class="flex">
+                    <!-- Name & Number Fields -->
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Name<span>*</span></p>
+                            <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="input">
                         </div>
                     </div>
-                    <button type="submit" name="place_order" value="btn">Place Order</button>
-                </form>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Number<span>*</span></p>
+                            <input type="number" name="number" required maxlength="10" placeholder="Enter Your Number" class="input">
+                        </div>
+                    </div>
+
+                    <!-- Email & Address Fields -->
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Email<span>*</span></p>
+                            <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Address<span>*</span></p>
+                            <input type="text" name="address" required maxlength="50" placeholder="Enter Your Address" class="input">
+                        </div>
+                    </div>
+
+                    <!-- Payment Method & Address Type Fields -->
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Payment Method<span>*</span></p>
+                            <select name="method" class="input">
+                                <option value="cash on delivery">Cash On Delivery</option>
+                                <option value="credit or debit card">Credit or Debit Card</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Address Type<span>*</span></p>
+                            <select name="address_type" class="input">
+                                <option value="home">Home</option>
+                                <option value="office">Office</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" name="place_order" class="btn">Place Order</button>
+            </form>
+
+            <div class="summary">
+                <h3>My Bag</h3>
+                <div class="box-container">
+                    <?php
+                        $grand_total = 0;
+                        if (isset($_GET['get_id'])) {
+                            $select_get = $conn->prepare("SELECT * FROM `products` WHERE id = ?");
+                            $select_get->execute([$_GET['get_id']]);
+
+                            while($fetch_get = $select_get->fetch(PDO::FETCH_ASSOC)) {
+                                $sub_total = $fetch_get['price'];
+                                $grand_total+=$sub_total;
+                            
+                    ?>
+                    <div class="flex">
+                        <img src="uploaded_files/<?= $fetch_get['image']; ?>" class="image">
+                        <div>
+                            <h3 class="name"><?= $fetch_get['name']; ?></h3>
+                            <p class="price"><?= $fetch_get['price']; ?></p>
+                        </div>
+                    </div>
+                    <?php
+                            }
+                        }else{
+                            $select_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
+                            $select_cart->execute([$user_id]);
+
+                            if ($select_cart->rowCount() > 0) {
+                                while($fetch_cart = $select_cart->fetch(PDO::FETCH_ASSOC)) {
+                                    $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
+                                    $select_products->execute([$fetch_cart['product_id']]);
+                                    $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
+                                    $sub_total = ($fetch_cart['qty'] * $fetch_products['price']);
+                                    $grand_total += $sub_total;
+                    ?>
+                    <div class="flex">
+                        <img src="uploaded_files/<?= $fetch_get['image']; ?>" class="image">
+                        <div>
+                            <h3 class="name"><?= $fetch_get['name']; ?></h3>
+                            <p class="price"><?= $fetch_get['price']; ?></p>
+                        </div>
+                    </div>
+                    <?php
+                                }
+                            }
+                        }
+                    ?>
+                </div>
             </div>
         </div>
+    </div>
+
 
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
