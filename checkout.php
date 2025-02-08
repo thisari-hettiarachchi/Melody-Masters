@@ -142,7 +142,7 @@
 
                             if ($select_cart->rowCount() > 0) {
                                 while($fetch_cart = $select_cart->fetch(PDO::FETCH_ASSOC)) {
-                                    $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
+                                    $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ?");
                                     $select_products->execute([$fetch_cart['product_id']]);
                                     $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
                                     $sub_total = ($fetch_cart['qty'] * $fetch_products['price']);
