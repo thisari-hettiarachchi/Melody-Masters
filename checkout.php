@@ -61,6 +61,46 @@
                     <input type="hidden" name="p_id" value="<?= $get_id; ?>">
                     <h3>Billing Details</h3>
                     <div class="flex">
+                        <div class="box">
+                            <div class="input-field">
+                                <p>Your Name<span>*</span></p>
+                                <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Your Number<span>*</span></p>
+                                <input type="number" name="number" required maxlength="10" placeholder="Enter Your Number" class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Your Email<span>*</span></p>
+                                <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Payment Method<span>*</span></p>
+                                <select name="method" class="box">
+                                    <option value="cash on delivery">Cash On Delivery</option>
+                                    <option value="credit or debit card">Credit or Debit Card</option>
+                                </select>
+                            </div>
+                            <div class="input-field">
+                                <p>Address Type<span>*</span></p>
+                                <select name="address_type" class="box">
+                                    <option value="home">Home</option>
+                                    <option value="office">Office</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <div class="input-field">
+                                <p>Addres<span>*</span></p>
+                                <input type="text" name="address" required maxlength="50" placeholder="Enter Your Address" class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>City Name<span>*</span></p>
+                                <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="box">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" name="place_order" value="btn">Place Order</button>
                 </form>
             </div>
         </div>
