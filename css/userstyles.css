@@ -1325,9 +1325,8 @@ footer .bottom a{
 }
 
 .products .box-container .box .flex-btn input{
-    width: 48%;
+    width: 30%;
     color: var(--main-color);
-    padding: .6rem 2rem ;
     border-radius: 1.5rem;
     font-size: 18px;
 }

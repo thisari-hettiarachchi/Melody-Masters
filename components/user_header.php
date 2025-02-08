@@ -42,10 +42,11 @@
             <a href="order.php">Order</a>
             <a href="contact-us.php">Contact Us</a>
         </nav>
-        <form action="" method="post" class="search-form">
-            <input type="text" name="search-product" placeholder="Search product..." required maxlength="100">
-            <button type="submit" class="bx bx-search-alt-2" id="search_product_btn"></button>
-        </form>
+        <form action="search_product.php" method="post" class="search-form">
+    <input type="text" name="search-product" placeholder="Search product..." required maxlength="100">
+    <button type="submit" class="bx bx-search-alt-2" id="search_product_btn"></button>
+</form>
+
         <div class="icons">
             <div class="bx bx-list-plus" id="menu-btn"></div>
             <div class="bx bx-search-alt-2" id="search-btn"></div>

@@ -3,26 +3,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const slides = document.querySelectorAll('.sliderBox');
     let imgIndex = 0;
 
-    // Initially set the first slide as active
     if (slides.length > 0) {
         slides[imgIndex].classList.add('active');
     }
 
-    // Next slide function for the image slider
     function nextSlide() {
         slides[imgIndex].classList.remove('active'); 
         imgIndex = (imgIndex + 1) % slides.length;  
         slides[imgIndex].classList.add('active');  
     }
 
-    // Previous slide function for the image slider
     function prevSlide() {
         slides[imgIndex].classList.remove('active'); 
         imgIndex = (imgIndex - 1 + slides.length) % slides.length; 
         slides[imgIndex].classList.add('active'); 
     }
 
-    // Bind next and prev buttons for the image slider
     document.querySelector('.next').addEventListener('click', nextSlide);
     document.querySelector('.prev').addEventListener('click', prevSlide);
 
@@ -47,29 +43,25 @@ document.addEventListener("DOMContentLoaded", function () {
     const indicators = document.querySelectorAll(".indicator .btn1");
     let testimonialIndex = 0;
 
-    // Show the active testimonial slide
     function showTestimonialSlide() {
         slideCols.forEach((slide, i) => {
             if (i === testimonialIndex) {
-                slide.classList.add('active');  // Show active slide
+                slide.classList.add('active');  
             } else {
-                slide.classList.remove('active');  // Hide other slides
+                slide.classList.remove('active');  
             }
         });
 
-        // Update the active indicator
         indicators.forEach((btn, i) => {
             btn.classList.toggle("active", i === testimonialIndex);
         });
     }
 
-    // Auto-slide every 3 seconds for the testimonial slide
     let autoTestimonialSlide = setInterval(() => {
         testimonialIndex = (testimonialIndex + 1) % slideCols.length;
         showTestimonialSlide();
     }, 3000);
 
-    // Reset the timer for the testimonial slider when the user interacts
     function resetTestimonialTimer() {
         clearInterval(autoTestimonialSlide);
         autoTestimonialSlide = setInterval(() => {
@@ -78,9 +70,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 4000);
     }
 
-    // Initial display of the first testimonial slide
     showTestimonialSlide();
 });
+
 
 
 
