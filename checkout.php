@@ -119,7 +119,7 @@
                     <?php
                         $grand_total = 0;
                         if (isset($_GET['get_id'])) {
-                            $select_get = $conn->prepare("SELECT * FROM `products` WHERE id = ?");
+                            $select_get = $conn->prepare("SELECT * FROM `product` WHERE id = ?");
                             $select_get->execute([$_GET['get_id']]);
 
                             while($fetch_get = $select_get->fetch(PDO::FETCH_ASSOC)) {
