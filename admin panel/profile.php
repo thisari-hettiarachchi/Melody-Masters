@@ -18,19 +18,19 @@
 
     if ($fetch_seller->rowCount() > 0) {
         $fetch_profile = $fetch_seller->fetch(PDO::FETCH_ASSOC);
-        $seller_id = $fetch_profile['id']; 
+        $seller_id = $fetch_profile['seller_id']; 
     } else {
         header('location:login.php'); 
         exit;
     }
 
     $select_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ?");
-    $select_products->execute([$seller_id]);
-    $total_products = $select_products->rowCount();
+    $select_products->execute([$seller_id]); 
+    $number_of_products = $select_products->rowCount();
 
     $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ?");
-    $select_orders->execute([$seller_id]);
-    $total_orders = $select_orders->rowCount();
+    $select_orders->execute([$seller_id]); 
+    $number_of_orders = $select_orders->rowCount();
 ?>
 
 <!DOCTYPE html>
@@ -71,12 +71,12 @@
                     </div>
                     <div class="flex">
                         <div class="box">
-                            <span><?= $total_products; ?></span>
+                            <span><?= $number_of_products; ?></span>
                             <p>Total Products</p>
                             <a href="view_product.php" class="btn">View Products</a>
                         </div>
                         <div class="box">
-                            <span><?= $total_orders; ?></span>
+                            <span><?= $number_of_orders; ?></span>
                             <p>Total Orders</p>
                             <a href="admin_order.php" class="btn">View Orders</a>
                         </div>
