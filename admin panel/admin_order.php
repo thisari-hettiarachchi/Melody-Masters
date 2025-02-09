@@ -38,7 +38,7 @@
         
         $success_msg[] = 'Order Payment Status Updated';
     }
-    
+
 
     if (isset($_POST['delete_order'])) {
         $delete_id = $_POST['order_id'];
@@ -61,13 +61,20 @@
 <!DOCTYPE html>
 <html>
     <head>
+
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+
         <title>StepUpShoes - Admin orders page</title>
+
         <link rel="stylesheet" type="text/css" href="../css/adminstyle.css">
+
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+
     </head>
     <body>
         <div class="main-container">
@@ -127,7 +134,10 @@
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+
         <script src="../js/adminscript.js"></script>
+
         <?php include('../components/alert.php'); ?>
+        
     </body>
 </html>
