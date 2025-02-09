@@ -43,6 +43,7 @@
 
 </header>
 
+
 <div class="sidebar-container">
     <div class="sidebar">
         <?php if ($fetch_profile): ?>

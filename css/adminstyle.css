@@ -378,7 +378,7 @@ header {
 }
 
 .profile-detail.active {
-    display: inline-block;
+    display: block;
 }
 
 .profile-detail p {
