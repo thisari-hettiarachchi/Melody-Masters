@@ -25,18 +25,20 @@
         exit();
     }
 
+
     if (isset($_POST['update_order'])) {
         $order_id = $_POST['order_id'];
         $order_id = filter_var($order_id, FILTER_SANITIZE_NUMBER_INT);  
 
         $update_payment = $_POST['update_payment'];
         $update_payment = filter_var($update_payment, FILTER_SANITIZE_STRING); 
-        
+
         $update_pay = $conn->prepare("UPDATE `orders` SET payment_status = ? WHERE order_id = ?");
         $update_pay->execute([$update_payment, $order_id]);
         
         $success_msg[] = 'Order Payment Status Updated';
     }
+    
 
     if (isset($_POST['delete_order'])) {
         $delete_id = $_POST['order_id'];
