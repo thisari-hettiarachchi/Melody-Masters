@@ -26,21 +26,18 @@
     $prev_image = $fetch_seller['image'];
 
     if (isset($_POST['submit'])) {
-        // Your existing code for profile update logic
         $name = $_POST['name'];
         $name = filter_var($name, FILTER_SANITIZE_STRING);
 
         $email = $_POST['email'];
         $email = filter_var($email, FILTER_SANITIZE_EMAIL);
 
-        // Check if the new name is provided and update
         if (!empty($name)) {
             $update_name = $conn->prepare("UPDATE `sellers` SET name = ? WHERE seller_id = ?");
             $update_name->execute([$name, $seller_id]);
             $success_msg[] = 'Username Updated Successfully';
         }
 
-        // Check if the email is provided and not already in use
         if (!empty($email)) {
             $select_email = $conn->prepare("SELECT * FROM `sellers` WHERE email = ? AND seller_id != ?");
             $select_email->execute([$email, $seller_id]);
