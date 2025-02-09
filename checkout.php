@@ -63,9 +63,9 @@
                     $seller_id = $fetch_product['seller_id'];
                     $dates = date('Y-m-d');
 
-                    $insert_order = $conn->prepare("INSERT INTO `orders` (user_id, seller_id, name, number, email, address, address_type, method, product_id, price, qty, dates) 
-                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    $insert_order->execute([$user_id, $seller_id, $name, $number, $email, $address, $address_type, $method, $fetch_cart['product_id'], $fetch_product['price'], $fetch_cart['qty'], $dates]);
+                    $insert_order = $conn->prepare("INSERT INTO `orders` (user_id, seller_id, name, number, email, address, address_type, method, product_id, price, qty) 
+                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $insert_order->execute([$user_id, $seller_id, $name, $number, $email, $address, $address_type, $method, $fetch_cart['product_id'], $fetch_product['price'], $fetch_cart['qty']]);
         
                     if ($insert_order) {
                         $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
