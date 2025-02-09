@@ -134,7 +134,7 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="../js/admin_script.js"></script>
+        <script src="../js/admin.js"></script>
 
         <?php include('../components/alert.php'); ?>
 
