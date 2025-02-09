@@ -50,9 +50,8 @@
             }
         }
 
-        // Update image logic
         $image = $_FILES['image']['name'];
-        $image = htmlspecialchars($image, ENT_QUOTES, 'UTF-8'); // Fixed deprecated issue
+        $image = htmlspecialchars($image, ENT_QUOTES, 'UTF-8'); 
         $image_size = $_FILES['image']['size'];
         $image_tmp_name = $_FILES['image']['tmp_name'];
         $image_folder = 'uploaded_files/' . $image;
@@ -72,7 +71,6 @@
             }
         }
 
-        // Password update logic
         $old_pass = $_POST['old_pass'];
         $new_pass = $_POST['new_pass'];
         $cpass = $_POST['cpass'];
@@ -106,7 +104,7 @@
 
         <title>StepUpShoes - User Profile Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="css/user-style.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -165,6 +163,7 @@
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+        
         <script src="js/admin_script.js"></script>
 
         <?php include('components/alert.php'); ?>

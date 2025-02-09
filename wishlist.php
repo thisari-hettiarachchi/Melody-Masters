@@ -39,15 +39,13 @@
             $warning_msg[] = 'Invalid item ID';
         }
     }
-    
-
-
        
 ?>
 
 
 <!DOCTYPE html>
 <html>
+
     <head>
 
         <meta charset="utf-8">
@@ -55,7 +53,7 @@
 
         <title>StepUpShoes - My Wishlist Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="css/user-style.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -124,7 +122,6 @@
                                 <button type="submit" name="delete_item" onclick="return confirm('Remove from wishlist?');">Remove</button>
                             </div>
                         </div>
-                        <!-- Hidden Input for Wishlist ID -->
                         <input type="hidden" name="wishlist_id" value="<?= $fetch_wishlist['id']; ?>">
                     </div>
                 </form>
@@ -145,6 +142,7 @@
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+
         <script src="js/adminscript.js"></script>
         <script src="js/user-script.js"></script>
         

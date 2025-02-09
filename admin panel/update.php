@@ -173,6 +173,7 @@
         <script src="../js/admin_script.js"></script>
 
         <?php include('../components/alert.php'); ?>
+        
     </body>
     
 </html>

@@ -1340,7 +1340,7 @@ footer .bottom a{
 }
 
 .products .box-container .box .flex-btn  .qty{
-    width: 200px;
+    width: 150px;
 }
 
 .products .box-container .box .flex-btn .sub-total{
@@ -1405,14 +1405,18 @@ footer .bottom a{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    line-height: 2;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     box-shadow: var(--box-shadow);
+    gap: 20px;
+}
+
+.view_page .box .detail{
+    margin-left: -20rem;
 }
 
 .view_page .box .img-box,
 .view_page .box .detail{
-    flex: 1 1 40rem;
+    flex: 1 1 20rem;
     padding: 2rem;
 }
 
@@ -1421,7 +1425,8 @@ footer .bottom a{
 }
 
 .view_page .box .img-box img{
-    width: 100%;
+    width: 25rem;
+    height: 25rem;
 }
 
 .view_page .box .profile-detail{
@@ -1436,8 +1441,431 @@ footer .bottom a{
 
 .view_page .box .name{
     color: var(--main-color);
+    text-transform: capitalize;
+    font-size: 2rem;
 }
 
 
 
 
+
+
+
+
+
+
+
+
+.contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5rem; 
+    padding: 20px;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+.contact .contact-us, 
+.contact .contact-message {
+    width: 50%;
+}
+
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-container .box {
+    width: calc(50% - 10px); 
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    box-shadow: var(--box-shadow);
+    background: white;
+    border-radius: 10px;
+}
+
+.contact-container .box h4{
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.contact-container .box span{
+    font-size: 17px;
+}
+
+.contact-container .box i{
+    font-size: 25px;
+}
+
+.contact-form-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 4% 0;
+    position: relative;
+    margin-top: -1.5rem;
+}
+
+.contact-form-container form{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    padding: 2rem;
+    background-image: url("../images/");
+}
+
+.contact-form-container .register{
+    width: 40rem;
+}
+
+.contact-form-container form .box{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    border-radius: .5rem;
+    margin: .5rem 0;
+    font-size: 1.3rem;
+    padding: 1rem;
+}
+
+.map-container {
+    width: 100%;
+    margin-top: 28px;
+    text-align: center;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 380px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--box-shadow);
+}
+
+
+
+
+.checkout{
+    background-image: url(../images/);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 100px 6%;
+}
+
+
+.checkout .row{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.checkout .row form,
+.checkout .summary{
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    width: 1000px;
+    padding: 1rem;
+    margin: 1rem auto;
+}
+
+.checkout .row h3{
+    font-size: 2rem;
+    padding-bottom: 1rem;
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.checkout .row form .box{
+    flex: 1 1 48%; 
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout .row form .input{
+    background-color: var(--white-alpha-25);
+    border: 2px solid var(--white-alpha-40);
+    backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    border-radius: .5rem;
+    margin: .5rem 0;
+    font-size: 1.3rem;
+    padding: 1rem;
+}
+
+.checkout .row form .flex{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.checkout .row form p{
+    text-align: left;
+    padding-top: .5rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    color: gray;
+}
+
+.checkout .row form span{
+    color: blueviolet;
+}
+
+.checkout .row form .btn{
+    width: 100%;
+}
+
+.checkout .summary .box-container{
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
+
+.checkout .summary .name{
+    font-size: 1.2rem;
+    color: var(--main-color);
+    margin-bottom: 5px;
+    text-transform: capitalize;
+}
+
+.checkout .summary .flex{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0;
+    margin: .5rem;
+}
+
+.checkout .summary .flex img{
+    box-shadow: var(--box-shadow);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    padding: .5rem;
+    margin-right: 2rem;
+}
+
+.checkout .summary .price{
+    font-size: 1.2rem;
+    color: blueviolet;
+}
+
+.checkout .summary .grand_total{
+    border-radius: .5rem;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 2rem;
+    margin-top: 1rem;
+    text-transform: capitalize;
+    padding: .5rem 0;
+}
+
+.checkout .summary .grand_total p{
+    color: blueviolet;
+    margin-left: .5rem;
+}
+
+
+
+.orders{
+    background-image: url("../images/");
+    background-size: cover;
+}
+
+.orders .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    margin: 1rem auto;
+    padding: 2% 6%;
+    width: 100%;
+}
+
+.orders .box-container .box{
+    position: relative;
+    margin: 1rem;
+    overflow: hidden;
+    border-radius: .5rem;
+}
+
+.orders .box-container .box .image{
+    width: 100%;
+    height: 25rem;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.orders .box-container .box:hover .image{
+    transform: scale(1.1);
+}
+
+.orders .box-container .box .content{
+    position: relative;
+    display: flex;
+    background-color: #fff;
+    padding: 40px 10px;
+    margin-top: -80px;
+    border-top-right-radius: 80px;
+    text-align: center;
+    line-height: 1.5;
+    text-transform: capitalize;
+}
+
+.orders .box-container .box .content .shape{
+    position: absolute;
+    left: 0;
+    top: -80px;
+    width: 80px;
+    height: 80px;
+    background-repeat: no-repeat;
+}
+
+.orders .box-container .box .content .row{
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.orders .box-container .box .name{
+    font-size: 1.2rem;
+    text-transform: capitalize;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    color: var(--main-color);
+    white-space: nowrap;
+}
+
+.orders .box-container .box .date{
+    position: absolute;
+    top: -20rem;
+    padding: .5rem 1.5rem;
+    color: #fff;
+    font-size: .8rem;
+    display: inline-block;
+    border-radius: .5rem;
+    background-color: var(--main-color);
+}
+
+.orders .box-container .box .price{
+    font-size: 1.3rem;
+    color: #000;
+}
+
+.orders .box-container .box .status{
+    margin-left: .5rem;
+    font-size: 1rem;
+    text-transform: capitalize;
+}
+
+
+
+
+.order-detail{
+    background-image: url("../images/");
+    background-size: cover;
+}
+
+.order-detail .box-container{
+    border-radius: .5rem;
+    max-width: 1200px;
+    margin: 1rem auto;
+    padding: 2rem;
+}
+
+.order-detail .box-container .box{
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.order-detail .box-container .box .col{
+   flex: 1 1 30rem;
+   font-size: 1rem;
+}
+
+.order-detail .box-container .box .image{
+    height: 17rem;
+    width: 80%;
+    object-fit: fill;
+    margin: 1rem 0;
+}
+
+.order-detail .box-container .box .col .title{
+    border-radius: .5rem;
+    margin-bottom: 1rem;
+    padding: .5rem 2rem;
+    font-size: 1rem;
+    color: #fff;
+    background-color: var(--main-color);
+    border: 2px solid var(--main-color);
+    display: inline-block;
+    text-transform: capitalize;
+}
+
+.order-detail .box-container .box .col .title i{
+    margin-right: 1rem;
+    color: #fff;
+}
+
+.order-detail .box-container .box .col .price{
+    color: purple;
+    font-size: 1rem;
+    padding: .5rem 0;
+    margin-top: -3rem;
+}
+
+.order-detail .box-container .box .col .name{
+    font-size: 1.5rem;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+}
+
+.order-detail .box-container .box .col .user{
+    padding: .5rem 0;
+    font-size: 1.3rem;
+    color: gray;
+}
+
+.order-detail .box-container .box .col i{
+    margin-right: 1rem;
+    color: gray;
+}
+
+.order-detail .box-container .box .col .grand-total{
+    color: #7A1CAC;
+    margin-left: 200px;
+    font-size: 1.5rem;
+}
+
+.order-detail .box-container .box .col .status{
+    font-size: 1.4rem;
+    padding: .5rem;
+    text-transform: capitalize;
+}
+
+.order-detail a{
+    margin-top: 3rem;
+}
+
+.order-detail .box-container .box .col .btn{
+    width: 100%;
+    margin-top: 1rem;
+}

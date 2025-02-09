@@ -1,51 +1,51 @@
 <?php 
-include 'components/connect.php';
+    include 'components/connect.php';
 
-session_start();
+    session_start();
 
-error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
-ini_set('display_errors', '1');
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
 
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-    $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
-    $error_msg = [];
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $email = isset($_POST['email']) ? trim($_POST['email']) : '';
+        $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
+        $error_msg = [];
 
-    if (empty($email) || empty($pass)) {
-        $error_msg[] = "Please fill both email and password.";
-    } else {
-        $sql = "SELECT email, password FROM users WHERE email = :email";
-        $stmt = $conn->prepare($sql);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() > 0) {
-            $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            
-            if ($pass === $row['password']) {
-                $_SESSION['email'] = $row['email'];
-
-                setcookie('email', $row['email'], time() + (86400 * 30), "/"); 
-                setcookie('user_id', $row['user_id'], time() + (86400 * 30), "/"); 
-                
-                header("Location: home.php");
-                exit();
-            } else {
-                $error_msg[] = "Invalid password. Please try again.";
-            }
+        if (empty($email) || empty($pass)) {
+            $error_msg[] = "Please fill both email and password.";
         } else {
-            $warning_msg[] = "Email not found. Please register.";
-        }
-    }
+            $sql = "SELECT email, password FROM users WHERE email = :email";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
 
-    if (isset($_COOKIE['email'])) {
-        echo "Cookie value: " . $_COOKIE['email']; 
-    } else {
-        echo "Cookie not set";
+            if ($stmt->rowCount() > 0) {
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                
+                if ($pass === $row['password']) {
+                    $_SESSION['email'] = $row['email'];
+
+                    setcookie('email', $row['email'], time() + (86400 * 30), "/"); 
+                    setcookie('user_id', $row['user_id'], time() + (86400 * 30), "/"); 
+                    
+                    header("Location: home.php");
+                    exit();
+                } else {
+                    $error_msg[] = "Invalid password. Please try again.";
+                }
+            } else {
+                $warning_msg[] = "Email not found. Please register.";
+            }
+        }
+
+        if (isset($_COOKIE['email'])) {
+            echo "Cookie value: " . $_COOKIE['email']; 
+        } else {
+            echo "Cookie not set";
+        }
+        
     }
-    
-}
 ?>
 
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <title>StepUpShoes - User Login Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="css/user-style.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 

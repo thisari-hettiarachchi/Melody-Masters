@@ -6,16 +6,25 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
 
-    if (!isset($_SESSION['email'])) {
-        header('location: login.php');
+        $stmt = $conn->prepare("SELECT seller_id, name FROM sellers WHERE email = ?");
+        $stmt->execute([$email]);
+        $seller = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($seller) {
+            $seller_id = $seller['seller_id'];
+            $seller_name = $seller['name'];
+        } else {
+            $seller_id = null;
+            $seller_name = null;
+        }
+    } else {
+        header("Location: login.php");
         exit();
     }
-
-    $seller_id = $_SESSION['seller_id'];  
-    $seller_name = $_SESSION['name'];  
 ?>
-
 
 <!DOCTYPE html>
 <html>
@@ -49,7 +58,7 @@
                 <div class="box_container">
                     <div class="box">
                     <h3>Welcome!</h3>
-                        <p><?= $fetch_profile['name']; ?></p>
+                        <p><?= $seller_name; ?></p>
                         <a href="update.php" class="btn">Update Profile</a>
                     </div>
                     <div class="box">
@@ -76,7 +85,7 @@
                     </div>
                     <div class="box">
                         <?php 
-                            $select_active_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ? AND status = ? ");
+                            $select_active_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ? AND status = ?");
                             $select_active_products->execute([$seller_id, 'active']); 
                             $number_of_active_products = $select_active_products->rowCount();
                         ?>
@@ -88,7 +97,7 @@
                 <div class="box_container">
                     <div class="box">
                         <?php 
-                            $select_deactive_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ? AND status = ? ");
+                            $select_deactive_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ? AND status = ?");
                             $select_deactive_products->execute([$seller_id, 'deactive']); 
                             $number_of_deactive_products = $select_deactive_products->rowCount();
                         ?>
@@ -104,7 +113,7 @@
                         ?>
                         <h3><?= $number_of_users; ?></h3>
                         <p>User Account</p>
-                        <a href="user_accounts.php" class="btn">See Users</a>
+                        <a href="user_account.php" class="btn">See Users</a>
                     </div>
                 </div>
                 <div class="box_container">
@@ -116,11 +125,11 @@
                         ?>
                         <h3><?= $number_of_sellers; ?></h3>
                         <p>Seller Account</p>
-                        <a href="user_accounts.php" class="btn">See Sellers</a>
+                        <a href="seller_account.php" class="btn">See Sellers</a>
                     </div>
                     <div class="box">
                         <?php 
-                            $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ? ");
+                            $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ?");
                             $select_orders->execute([$seller_id]); 
                             $number_of_orders = $select_orders->rowCount();
                         ?>
@@ -159,6 +168,7 @@
         <script src="../js/adminscript.js"></script>
 
         <?php include('../components/alert.php'); ?>
+        
     </body>
     
 </html>
