@@ -1,34 +1,71 @@
+<?php
+    include 'components/connect.php';
+
+    session_start();
+
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
+
+    $user_id = null; 
+
+    if (isset($_COOKIE['email'])) {
+        $email = $_COOKIE['email'];
+
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
+        }
+    }
+    
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $email = $_POST['email'];
+        if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $success_msg[] = "Subscription successful!";
+        } else {
+            $warning_msg[] = "Invalid email address.";
+        }
+    }
+?>
+
 <div class="newsletter">
     <div class="content">
         <span>Get Latest StepUp Update</span>
         <h1>Subscribe Our Newsletter</h1>
         <p>Subscribe to receive the latest updates, exclusive offers and exciting news delivered straight to your inbox.<br>
-        Be the first to knwo about new products, special prmotions and much more. Don't miss out. <br>
+        Be the first to know about new products, special promotions, and much more. Don't miss out. <br>
         Subscribe Today and Join Our Community</p>
-        <div class="input-field">
-            <input type="email" name="" placeholder="Enter your E-mail">
-            <button class="btn">Subscribe</button>
-        </div>
-        <p>No ads, No trails, No commitment</p>
+        
+        <!-- Form for subscription -->
+        <form method="POST" action="">
+            <div class="input-field">
+                <input type="email" name="email" placeholder="Enter your E-mail" required>
+                <button class="btn" type="submit">Subscribe</button>
+            </div>
+        </form>
+        
+        <p>No ads, No trials, No commitment</p>
         <div class="box-container">
             <div class="box">
                 <div class="box-counter">
                     <p class="counter">5000</p><i class="bx bx-plus"></i>
                 </div>
-                    <h3>Branded products</h3>
-                    <p>Top-quality products from trusted brands</p>
+                <h3>Branded products</h3>
+                <p>Top-quality products from trusted brands</p>
+            </div>
+            <div class="box">
+                <div class="box-counter">
+                    <p class="counter">10000</p><i class="bx bx-plus"></i>
                 </div>
-                <div class="box">
-                    <div class="box-counter">
-                        <p class="counter">10000</p><i class="bx bx-plus"></i>
-                    </div>
-                    <h3>Trusted sellers</h3>
-                    <p>Shop with confidance with reputable sellers</p>
-                </div>
+                <h3>Trusted sellers</h3>
+                <p>Shop with confidence with reputable sellers</p>
             </div>
         </div>
     </div>
 </div>
+
 
 <footer>
     <div class="content">
