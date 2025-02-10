@@ -85,13 +85,13 @@
                 </div>
                 <div class="box">
                     <a href="shop.php" class="category-content">
-                        <img src="images/kids.jpg">
+                        <img src="images/kids.png">
                         <h3 class="btn">Kids</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="category-content">
-                        <img src="images/spikes.jpg">
+                        <img src="images/spikes.png">
                         <h3 class="btn">Sports</h3>
                     </a>
                 </div>
@@ -122,26 +122,26 @@
             <div class="box-container">
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/AIR+MAX+90+G.png">
+                        <img src="images/NIKE+AIR+MAX+270+(GS).png">
                         <h3 class="btn">Nike</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/AIR+MAX+90+G.png">
+                        <img src="images/adidas.jpg">
                         <h3 class="btn">Adidas</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/AIR+MAX+90+G.png">
-                        <h3 class="btn">Puma</h3>
+                        <img src="images/jordan.webp">
+                        <h3 class="btn">Jordan</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/reebock.jpg">
-                        <h3 class="btn">Reebock</h3>
+                        <img src="images/timberland.png">
+                        <h3 class="btn">Timberland</h3>
                     </a>
                 </div>
             </div>

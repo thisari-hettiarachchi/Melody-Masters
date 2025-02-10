@@ -75,7 +75,7 @@
             <form method="POST" action="">
                 <div class="input-field">
                     <input type="email" name="email" placeholder="Enter your E-mail" required>
-                    <button class="btn" type="submit"><i class='bx bxs-bell'></i> Subscribe</button>
+                    <button class="btn" type="submit"><i class='bx bxs-bell bx-tada' ></i> Subscribe</button>
                 </div>
             </form>
         <?php } ?>
