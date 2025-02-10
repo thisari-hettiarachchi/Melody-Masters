@@ -114,8 +114,11 @@
                         <div class="title">
                             <?= $product['name']; ?>
                         </div>
-                        <div class="content">
-                            <?= $product['product_details']; ?>
+                        <div class="category">
+                            <?= $product['category']; ?>
+                        </div>
+                        <div class="brand">
+                            <?= $product['brand']; ?>
                         </div>
                         <div class="flex-btn">
                             <a href="edit_product.php?id=<?= $product['product_id']; ?>" class="btn">Edit</a>

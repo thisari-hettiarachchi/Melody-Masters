@@ -28,9 +28,10 @@
 
         $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
         $price = htmlspecialchars($_POST['price'], ENT_QUOTES, 'UTF-8');
-        $description = htmlspecialchars($_POST['description'], ENT_QUOTES, 'UTF-8');
         $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
-        $status = 'active';
+        $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
+        $brand = htmlspecialchars($_POST['brand'], ENT_QUOTES, 'UTF-8');
+        $status = 'Active';
 
         $image = $_FILES['image']['name'];
         $image_tmp_name = $_FILES['image']['tmp_name'];
@@ -53,10 +54,10 @@
 
         if ($select_image->rowCount() == 0 && !empty($image)) {
             $insert_product = $conn->prepare(
-                "INSERT INTO `product` (product_id, seller_id, name, price, image, stock, product_details, status) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                "INSERT INTO `product` (product_id, seller_id, name, price, image, stock, category, brand, status) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
             );
-            $insert_product->execute([$id, $seller_id, $name, $price, $image, $stock, $description, $status]);
+            $insert_product->execute([$id, $seller_id, $name, $price, $image, $stock, $category, $brand, $status]);
             $success_msg[] = 'Product inserted successfully';
         } else {
             $warning_msg[] = 'Please rename your image or resolve other issues';
@@ -73,7 +74,7 @@
 
         <title>StepUpShoes - Admin Dashboard Page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/adminstyle.css">
+        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
         
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
 
@@ -99,22 +100,32 @@
                             <p>Product Name <span>*</span></p>
                             <input type="text" name="name" maxlength="100" placeholder="Add product name" required class="box">
                         </div>
-                        <div class="input-field">
-                            <p>Product Price <span>*</span></p>
-                            <input type="number" name="price" maxlength="100" placeholder="Add product price" required class="box">
+                        <div class="form-box">
+                            <div class="input-field">
+                                <p>Product Price <span>*</span></p>
+                                <input type="number" name="price" maxlength="100" placeholder="Add product price" required class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Product Stock <span>*</span></p>
+                                <input type="number" name="stock" maxlength="10" min="0" max="999999999" placeholder="Add product stock" required class="box">
+                            </div>
                         </div>
-                        <div class="input-field">
-                            <p>Product Detail <span>*</span></p>
-                            <textarea name="description" required maxlength="1000" placeholder="Add product detail" class="box"></textarea>
+                        <div class="form-box">
+                            <div class="input-field">
+                                <p>Product Category <span>*</span></p>
+                                <input type="text" name="category" maxlength="100" placeholder="Add product category" required class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Product Brand <span>*</span></p>
+                                <input type="text" name="brand" maxlength="100" placeholder="Add product brand" required class="box">
+                            </div>
                         </div>
-                        <div class="input-field">
-                            <p>Product Stock <span>*</span></p>
-                            <input type="number" name="stock" maxlength="10" min="0" max="999999999" placeholder="Add product stock" required class="box">
-                        </div>
+
                         <div class="input-field">
                             <p>Product Image <span>*</span></p>
                             <input type="file" name="image" accept="image/*" required class="box">
                         </div>
+
                         <div class="flex-btn">
                             <input type="submit" name="publish" value="Add Product" class="btn">
                             <input type="submit" name="draft" value="Save as Draft" class="btn">
@@ -122,6 +133,7 @@
                     </form>
                 </div>
             </section>
+
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

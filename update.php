@@ -26,7 +26,7 @@
 
     if (isset($_POST['submit'])) {
         $name = $_POST['name'];
-        $name = filter_var($name, FILTER_SANITIZE_FULL_SPECIAL_CHARS); // Fixed deprecated issue
+        $name = filter_var($name, FILTER_SANITIZE_FULL_SPECIAL_CHARS); 
 
         $email = $_POST['email'];
         $email = filter_var($email, FILTER_SANITIZE_EMAIL);
@@ -104,7 +104,7 @@
 
         <title>StepUpShoes - User Profile Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/user-style.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 

@@ -43,7 +43,7 @@
 
         <title>StepUpShoes - Seller Profile Page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/adminstyle.css">
+        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
         
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
 

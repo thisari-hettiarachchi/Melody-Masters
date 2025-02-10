@@ -24,8 +24,7 @@
 
         <title>StepUpShoes - Order Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/user-style.css">
-        <link rel="stylesheet" type="text/css" href="css/news.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 

@@ -19,7 +19,7 @@
 
         <title>StepUpShoes - Home Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/user-style.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -65,9 +65,95 @@
         </section>
 
 
+        <div class="categories">
+            <div class="heading">
+                <h1>Categories Features</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="box-container">
+                <div class="box">
+                    <a href="shop.php" class="category-content">
+                        <img src="images/jodan 4.webp">
+                        <h3 class="btn">Men</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="category-content">
+                        <img src="images/120mm Women's  Heels.jpg">
+                        <h3 class="btn">Women</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="category-content">
+                        <img src="images/kids.jpg">
+                        <h3 class="btn">Kids</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="category-content">
+                        <img src="images/spikes.jpg">
+                        <h3 class="btn">Sports</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        
+        <div class="shoe-container">
+            <div class="overlay">
+                <div class="detail">
+                    <h1>From Casual to Classy, <br> We've Got You Covered </h1>
+                    <p>Step into style with out versatile shoe collection, designed for every occasion. <br>
+                    Find the perfect pair for any occation, from everyday casuals to elegand formals. <br>  At StepUp,
+                    we blend style, comfort, and quality to keep you looking and feeling your best with every step.</p>
+                    <a href="shop.php" class="btn">Shop Now</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="brands">
+            <div class="heading">
+                <h1>Shop By Brands</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="box-container">
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/AIR+MAX+90+G.png">
+                        <h3 class="btn">Nike</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/AIR+MAX+90+G.png">
+                        <h3 class="btn">Adidas</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/AIR+MAX+90+G.png">
+                        <h3 class="btn">Puma</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/reebock.jpg">
+                        <h3 class="btn">Reebock</h3>
+                    </a>
+                </div>
+            </div>
+        </div>
+
 
 
         <div class="service">
+            <div class="heading">
+                <h1>Our Services</h1>
+                <img src="images/seperator-img.png">
+            </div>
             <div class="box-container">
                 <div class="box">
                     <div class="icon">
@@ -138,79 +224,9 @@
             </div>
         </div>
 
-
-        <div class="categories">
-            <div class="heading">
-                <h1>Categories Features</h1>
-                <img src="images/seperator-img.png">
-            </div>
-            <div class="box-container">
-                <div class="box">
-                    <img src="images/jodan 4.webp">
-                    <a href="shop.php" class="btn">Men</a>
-                </div>
-                <div class="box">
-                    <img src="images/120mm Women's  Heels.jpg">
-                    <a href="shop.php" class="btn">Women</a>
-                </div>
-                <div class="box">
-                    <img src="images/kids.jpg">
-                    <a href="shop.php" class="btn">Kids</a>
-                </div>
-                <div class="box">
-                    <img src="images/spikes.jpg">
-                    <a href="shop.php" class="btn">Sports</a>
-                </div>
-            </div>
-        </div>
+        
 
         <img src="images/new.jpg" class="menu-banner">
-
-
-        <div class="shoe-container">
-            <div class="overlay">
-                <div class="detail">
-                    <h1>From Casual to Classy, <br> We've Got You Covered </h1>
-                    <p>Step into style with out versatile shoe collection, designed for every occasion. <br>
-                    Find the perfect pair for any occation, from everyday casuals to elegand formals. <br>  At StepUp,
-                    we blend style, comfort, and quality to keep you looking and feeling your best with every step.</p>
-                    <a href="shop.php" class="btn">Shop Now</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="brands">
-            <div class="heading">
-                <h1>Shop By Brands</h1>
-                <img src="images/seperator-img.png">
-            </div>
-            <div class="box-container">
-                <div class="box">
-                    <img src="images/AIR+MAX+90+G.png">
-                    <a href="shop.php" class="btn">Nike</a>
-                </div>
-                <div class="box">
-                    <img src="images/adidas.avif">
-                    <a href="shop.php" class="btn">Adidas</a>
-                </div>
-                <div class="box">
-                    <img src="images/kids.jpg">
-                    <a href="shop.php" class="btn">Puma</a>
-                </div>
-                <div class="box">
-                    <img src="images/reebock.jpg">
-                    <a href="shop.php" class="btn">Reebock</a>
-                </div>
-                <div class="box">
-                    <img src="images/spikes.jpg">
-                    <a href="shop.php" class="btn">Timberland</a>
-                </div>
-                <div class="box">
-                    <img src="images/spikes.jpg">
-                    <a href="shop.php" class="btn">AVI</a>
-                </div>
-            </div>
-        </div>
         
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>

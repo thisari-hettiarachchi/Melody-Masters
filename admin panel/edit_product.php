@@ -29,14 +29,15 @@
         $product_id = $_POST['product_id'] ?? null;
         $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
         $price = htmlspecialchars($_POST['price'], ENT_QUOTES, 'UTF-8');
-        $description = htmlspecialchars($_POST['description'], ENT_QUOTES, 'UTF-8');
+        $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
+        $brand = htmlspecialchars($_POST['brand'], ENT_QUOTES, 'UTF-8');
         $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
         $status = filter_var($_POST['status'], FILTER_SANITIZE_STRING);
 
         $update_product = $conn->prepare(
-            "UPDATE `product` SET name = ?, price = ?, product_details = ?, stock = ?, status = ? WHERE product_id = ? AND seller_id = ?"
+            "UPDATE `product` SET name = ?, price = ?, category = ?, brand = ?, stock = ?, status = ? WHERE product_id = ? AND seller_id = ?"
         );
-        $update_product->execute([$name, $price, $description, $stock, $status, $product_id, $seller_id]);
+        $update_product->execute([$name, $price, $category, $brand, $stock, $status, $product_id, $seller_id]);
 
         $old_image = $_POST['old_img'];
         $image = $_FILES['image']['name'];
@@ -128,7 +129,7 @@
 
         <title>StepUpShoes - Edit Products Page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/adminstyle.css">
+        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
         
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
 
@@ -174,17 +175,25 @@
                                 <p>Product Name<span>*</span></p>
                                 <input type="text" name="name" value="<?= $fetch_products['name']; ?>" class="box">
                             </div>
-                            <div class="input-field">
-                                <p>Product Price<span>*</span></p>
-                                <input type="number" name="price" value="<?= $fetch_products['price']; ?>" class="box">
+                            <div class="form-box">
+                                <div class="input-field">
+                                    <p>Product Price <span>*</span></p>
+                                    <input type="number" name="price" value="<?= $fetch_products['price']; ?>" maxlength="100" placeholder="Add product price" required class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>Product Stock <span>*</span></p>
+                                    <input type="number" name="stock" value="<?= $fetch_products['stock']; ?>" maxlength="10" min="0" max="999999999" placeholder="Add product stock" required class="box">
+                                </div>
                             </div>
-                            <div class="input-field">
-                                <p>Product Description<span>*</span></p>
-                                <textarea name="description" class="box"><?= $fetch_products['product_details']; ?></textarea>
-                            </div>
-                            <div class="input-field">
-                                <p>Product Stock<span>*</span></p>
-                                <input type="number" name="stock" value="<?= $fetch_products['stock']; ?>" class="box">
+                            <div class="form-box">
+                                <div class="input-field">
+                                    <p>Product Category <span>*</span></p>
+                                    <input type="text" name="category" value="<?= $fetch_products['category']; ?>" maxlength="100" placeholder="Add product category" required class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>Product Brand <span>*</span></p>
+                                    <input type="text" name="brand" value="<?= $fetch_products['brand']; ?>" maxlength="100" placeholder="Add product brand" required class="box">
+                                </div>
                             </div>
                             <div class="input-field">
                                 <p>Product Image<span>*</span></p>
