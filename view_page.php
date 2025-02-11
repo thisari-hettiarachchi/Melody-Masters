@@ -6,11 +6,11 @@
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
 
-        $query = $conn->prepare("SELECT id FROM users WHERE email = ?");
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $query->execute([$email]);
         if ($query->rowCount() > 0) {
             $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-            $user_id = $fetch_user['id'];
+            $user_id = $fetch_user['user_id'];
         }
     }
 
@@ -58,47 +58,47 @@
             </div>
 
             <?php
-                if (isset($_GET['product_id'])){
+                if (isset($_GET['product_id'])) {
                     $product_id = $_GET['product_id'];
                     $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ?");
                     $select_products->execute([$product_id]);
 
                     if ($select_products->rowCount() > 0) {
-                        while($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)){
-
+                        while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
             ?>
 
             <form action="" method="post" class="box">
                 <div class="img-box">
-                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                    <img src="uploaded_files/<?= htmlspecialchars($fetch_products['image']); ?>" class="image">
                 </div>
                 <div class="detail">
-                    <?php  
-                        if ($fetch_products['stock'] > 9) { ?>
-                            <span class="stock" style="color: green;">In Stock</span>
-                    <?php } elseif ($fetch_products['stock'] == 0) { ?>
-                            <span class="stock" style="color: red;">Out Of Stock</span>
-                    <?php } else { ?>
-                            <span class="stock" style="color: red;">Only Few Left</span>
-                    <?php } ?>
-                    <p class="price">Rs.<?=$fetch_products['price']; ?></p>
-                    <div class="name"><?= $fetch_products['name']; ?></div>
-                    <p class="product-detail"><?=$fetch_products['product-details']; ?></p>
-                    <input type="hidden" name="product_id" value="<?= $fetch_products['product_id']; ?>">
+                <?php if ($fetch_products['stock'] > 9) { ?>
+                    <span class="stock" style="color: green;">In Stock</span>
+                <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                    <span class="stock" style="color: red;">Out Of Stock</span>
+                <?php } else { ?>
+                    <span class="stock" style="color: red;">Only Few Left</span>
+                <?php } ?>
+                    <p class="price">Rs. <?= htmlspecialchars($fetch_products['price']); ?></p>
+                    <div class="name"><?= htmlspecialchars($fetch_products['name']); ?></div>
+                    <input type="hidden" name="product_id" value="<?= htmlspecialchars($fetch_products['product_id']); ?>">
                     <div class="button">
-                        <button type="submit" name="add_to_wishlst" class="btn">Add to Wishlist<i class="bx bx-heart"></i></button>
-                        <input type="hidden" name="qty" value="1" min="0" class="quantity">
-                        <button type="submit" name="add_to_cart" class="btn">Add to Cart<i class="bx bx-heart"></i></button>
+                        <button type="submit" name="add_to_wishlst" class="btn">Add to Wishlist <i class="bx bx-heart"></i></button>
+                        <input type="hidden" name="qty" value="1">
+                        <button type="submit" name="add_to_cart" class="btn">Add to Cart <i class="bx bx-cart"></i></button>
                     </div>
                 </div>
-
-                <?php 
-                            }
-                        }
-                    }
-                ?>
             </form>
+
+            <?php 
+                        }
+                    } else {
+                        echo "<p class='error'>Product not found.</p>";
+                    }
+                }
+            ?>
         </div>
+
         <div class="products">
             <div class="heading">
                 <h1>Similar Products</h1>

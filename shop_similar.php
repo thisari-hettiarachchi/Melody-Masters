@@ -1,3 +1,29 @@
+<?php 
+    include 'components/connect.php';
+
+    session_start();
+
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
+
+    $user_id = null; 
+
+    if (isset($_COOKIE['email'])) {
+        $email = $_COOKIE['email'];
+
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
+        }
+    }
+
+
+?>
+
+
 <div class="products">
     <div class="box-container">
         <?php
