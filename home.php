@@ -35,13 +35,13 @@
 
         <section class="slider-container">
             <div class="slider">
-                <div class="sliderBox active">
+                <div class="sliderBox">
                     <div class="textBox">
                         <h1>Step Into Style, <br> One Step at a Time</h1>
                         <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/Untitled design.png" alt="Slide 1">
+                        <img src="images/STEPUP2.jpg" alt="Slide 2">
                     </div>
                 </div>
                 <div class="sliderBox">
@@ -231,7 +231,7 @@
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/user-script.js"></script>
+        <script src="js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
