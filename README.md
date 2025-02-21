@@ -1,4 +1,4 @@
-# StepUp - Shoe E-commerce Website 👟
+# StepUpShoes - Shoe E-commerce Website 👟
 
 # 📢 Overview
 
