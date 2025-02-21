@@ -14,6 +14,8 @@ Search 🔍: Find shoes quickly using the search bar and filtering options.
 
 Shopping Cart 🛍️: Add, remove, and modify items before checkout.
 
+Wishlist ❤️: Save favorite products for later purchase.
+
 Secure Checkout 🔐: Payment gateway integration for smooth transactions.
 
 Admin Panel ⚙️: Manage products, users, and orders efficiently.
