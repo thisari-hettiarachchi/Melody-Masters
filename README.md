@@ -2,7 +2,7 @@
 
 # 📢 Overview
 
-StepUp is a modern and user-friendly e-commerce platform designed for purchasing a variety of shoes online. The website provides a seamless shopping experience with intuitive navigation, secure transactions, and a responsive design.
+StepUp is a modern and user-friendly e-commerce platform designed for purchasing a variety of shoes online. The website provides a seamless shopping experience with intuitive navigation, and a responsive design.
 
 # ✨ Features 
 
