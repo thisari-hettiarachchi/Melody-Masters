@@ -18,6 +18,8 @@ Wishlist ❤️: Save favorite products for later purchase.
 
 Secure Checkout 🔐: Payment gateway integration for smooth transactions.
 
+Newsletter 📰: Subscribe to receive the latest updates, exclusive offers, and exciting news delivered straight to inbox.
+
 Admin Panel ⚙️: Manage products, users, and orders efficiently.
 
 Responsive Design 📱: Optimized for desktops, tablets, and mobile devices.
