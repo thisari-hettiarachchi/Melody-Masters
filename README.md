@@ -20,7 +20,7 @@ Admin Panel ⚙️: Manage products, users, and orders efficiently.
 
 Responsive Design 📱: Optimized for desktops, tablets, and mobile devices.
 
-Technologies Used 🛠️
+# 🛠️ Technologies Used
 
 Frontend 🎨: HTML, CSS, JavaScript
 
