@@ -486,42 +486,53 @@ header .navbar a:hover{
 
 
 
-.slider-container{
+
+.slide-container{
     position: relative;
     width: 100%;
     min-height: 110vh;
-    margin-bottom: 5rem;
+    margin-bottom: -150px;
 }
 
-.slider-container .slider{
+.slide-container .slider{
     position: relative;
     width: 100%;
     height: 100%;
 }
 
-.slider-container .sliderBox{
+.slide-container .sliderBox{
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    opacity: 0;
     transition: .5s;
+    display: none;
 }
 
-.slider-container .textBox{
+.slide-container .sliderBox.active{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: .5s;
+    display: block;
+}
+
+.slide-container .textBox{
     position: absolute;
     top: 30%;
     left: 10%;
     text-align: center;
 }
 
-.slider-container .imgBox img{
+.slide-container .imgBox img{
     width: 100%;
     height: 100%;
 }
 
-.slider-container .textBox h1{
+.slide-container .textBox h1{
     font-size: 3rem;
     color: #000;
     text-transform: capitalize;
@@ -530,9 +541,7 @@ header .navbar a:hover{
     margin-left: 5rem;
 }
 
-
-
-.slider-container .controls{
+.slide-container .controls{
     position: absolute;
     top: 50%;
     left: 0;
@@ -541,7 +550,7 @@ header .navbar a:hover{
     justify-content: space-between;
 }
 
-.slider-container .controls li{
+.slide-container .controls li{
     width: 60px;
     height: 60px;
     list-style: none;
@@ -552,11 +561,18 @@ header .navbar a:hover{
     border-radius: 50%;
 }
 
-.slider-container .controls i{
+.slide-container .controls i{
     font-size: 2rem;
     margin-top: -20rem;
     color: #000;
 }
+
+
+
+
+
+
+
 
 
 
@@ -722,7 +738,7 @@ header .navbar a:hover{
 
 
 .newsletter{
-    background-image: url("../images/logo.png");
+    background-image: url("../images/sub.png");
     padding-top: 70px;
     padding-bottom: 100px;
     background-attachment: fixed;
@@ -802,11 +818,10 @@ header .navbar a:hover{
 
 
 footer{
-    background-image: url(../images/);
+    background-image: url(../images/FOOTER1.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    padding: 259px 0 0;
     width: 100%;
 }
 
@@ -891,13 +906,12 @@ footer .bottom a{
 
 
 .banner{
-    width: 100%;
-    height: 100%;
-    background-image: url("../images/");
-    background-position: center center;
+    background-image: url(../images/Banner.png);
     background-size: cover;
-    display: flex;
-    align-items: center;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    min-height: 85vh;
 }
 
 .banner .detail{
@@ -979,19 +993,19 @@ footer .bottom a{
     overflow: hidden;
 }
 
-.testimonial .testimonial-container{
+.testimonial .testimonial_container{
     position: relative;
     width: 100%;
     overflow: hidden;
 }
 
-.testimonial .testimonial-container .slide-row {
+.testimonial .testimonial_container .slide-row {
     display: flex;
     transition: transform 0.5s ease-in-out;
     width: 400%;
 }
 
-.testimonial .testimonial-container .slide-col {
+.testimonial .testimonial_container .slide-col {
     width: 800px;
     height: 400px;
     position: absolute;
@@ -1005,26 +1019,26 @@ footer .bottom a{
     transition: opacity 0.5s ease-in-out;
 }
 
-.testimonial .testimonial-container .slide-col:first-child {
+.testimonial .testimonial_container .slide-col:first-child {
     display: flex;
     opacity: 1;
 }
 
-.testimonial .testimonial-container .user-img {
+.testimonial .testimonial_container .user-img {
     position: absolute;
     top: 0;
     right: 0;
     height: 100%;
 }
 
-.testimonial .testimonial-container .user-img img {
+.testimonial .testimonial_container .user-img img {
     height: 90%;
     border-radius: 10px;
     width: 320px;
     object-fit: cover;
 }
 
-.testimonial .testimonial-container .user-text {
+.testimonial .testimonial_container .user-text {
     background-color: var(--white-alpha-25);
     border: 2px solid var(--white-alpha-40);
     border-radius: 16px;
@@ -1041,12 +1055,12 @@ footer .bottom a{
     z-index: 2;
 }
 
-.testimonial .testimonial-container .user-text p {
+.testimonial .testimonial_container .user-text p {
     font-size: 18px;
     line-height: 24px;
 }
 
-.testimonial .testimonial-container .user-text h2 {
+.testimonial .testimonial_container .user-text h2 {
     margin: 35px 0 5px;
 }
 

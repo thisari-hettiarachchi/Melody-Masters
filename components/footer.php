@@ -107,6 +107,9 @@
     <div class="content">
         <div class="box">
             <img src="images/logonew.png">
+            <p class="footer-des">StepUp, a leading fashion destination, embraces its unique identity while delivering 
+                a global-class shopping experience. 
+            </p>
     
         </div>
         <div class="box">

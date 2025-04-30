@@ -19,7 +19,7 @@
 
         <title>StepUpShoes - Home Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/users.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -33,15 +33,15 @@
 
         <?php include('components/user_header.php'); ?>
 
-        <section class="slider-container">
+        <section class="slide-container">
             <div class="slider">
-                <div class="sliderBox">
+                <div class="sliderBox active">
                     <div class="textBox">
                         <h1>Step Into Style, <br> One Step at a Time</h1>
                         <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/STEPUP2.jpg" alt="Slide 2">
+                        <img src="images/STEPUP2.jpg" alt="Slide 1">
                     </div>
                 </div>
                 <div class="sliderBox">
@@ -50,7 +50,7 @@
                         <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
-                        <img src="images/Untitled design (2).png" alt="Slide 2">
+                        <img src="images/STEPUP3.jpg" alt="Slide 2">
                     </div>
                 </div>
             </div>
@@ -147,7 +147,7 @@
             </div>
         </div>
 
-
+        <img src="images/new.jpg" class="menu-banner"></div>
 
         <div class="service">
             <div class="heading">
@@ -222,16 +222,11 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        
-
-        <img src="images/new.jpg" class="menu-banner">
-        
+        </div>        
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/user.js"></script>
+        <script src="js/userjs.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

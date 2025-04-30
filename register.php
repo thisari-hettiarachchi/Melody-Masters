@@ -47,7 +47,7 @@
 
         <title>StepUpShoes - User Register Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/users.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -60,14 +60,6 @@
     <body>
 
         <?php include('components/user_header.php'); ?>
-
-        <div class="banner">
-            <div class="detail">
-                <h1>Register</h1>
-                <p></p>
-                <span>Home<a href="home.php"></a><i class="bx bxs-right-arrow-alt"></i>Register</span>
-            </div>
-        </div>
 
         <div class="form-container">
             <form action="" method="post" enctype="multipart/form-data" class="register">

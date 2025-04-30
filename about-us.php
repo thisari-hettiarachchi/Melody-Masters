@@ -7,7 +7,7 @@
 
         <title>StepUpShoes - About Us Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/users.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -58,7 +58,7 @@
                 <h1>Testimonial</h1>
                 <img src="images/seperator-img.png">
             </div>
-            <div class="testimonial-container">
+            <div class="testimonial_container">
                 <div class="slide-row" id="slide">
                     <div class="slide-col">
                         <div class="user-text">
@@ -164,7 +164,7 @@
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/user.js"></script>
+        <script src="js/userjs.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
