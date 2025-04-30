@@ -854,6 +854,7 @@ footer .content .box h3{
     text-transform: capitalize;
     margin-bottom: .5rem;
 }
+
 footer .content .box a{
     font-size: 16px;
     display: block;
@@ -887,6 +888,48 @@ footer .content .box .icons i{
     border: 1px solid var(--main-color);
     color: var(#2E073F);
     cursor: pointer;
+}
+
+footer .extra{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    align-items: center;
+    justify-content: center;
+}
+
+footer .payment {
+    margin-left: 1rem;
+    margin-top: 2rem;
+    display: block;
+}
+
+footer .payment img {
+    margin-top: 0.5rem;
+    width: 300px; 
+    height: auto;
+}
+
+footer .app {
+    margin-top:2rem;
+}
+
+footer .app img{
+    width: 300px;
+    height: auto;
+}
+
+footer .des{
+    margin-top: 1rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+footer .des h4{
+    text-transform: capitalize;
+}
+
+footer .des .p{
+    margin-top: 1rem;
 }
 
 footer .bottom{

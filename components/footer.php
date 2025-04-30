@@ -107,10 +107,6 @@
     <div class="content">
         <div class="box">
             <img src="images/logonew.png">
-            <p class="footer-des">StepUp, a leading fashion destination, embraces its unique identity while delivering 
-                a global-class shopping experience. 
-            </p>
-    
         </div>
         <div class="box">
             <h3>My Account</h3>
@@ -147,10 +143,29 @@
         </div>
     </div>
 
-    <div class="credit">Payment Methods <img src=""></div>
+    <div class="extra"> 
+        <div class="payment">
+            <h3>We Accept</h3> <br>
+            <img src="images/pay.png" alt="Payment Methods">
+        </div>
+
+        <div class="app">
+            <h3>Download Our App</h3> <br>
+            <img src="images/app.png">
+        </div>
+    </div>
+
+    <div class="des">
+        <h4>Online Shopping In Sri Lanka with Free Home Delivery – StepUp.lk</h4>
+        <p>
+         Online shopping at StepUp Sri Lanka offers you easy and convenient platform 
+        to order your most desired shoe products with comfort of your home. Being the largest online shopping site in Sri Lanka, StepUp is home to 
+        endless shoe products. StepUp is a global online marketplace with ecommerce stores in Sri Lanka, Pakistan, Bangladesh, Nepal and Myanmar.
+        </p>
+    </div>
 
     <div class="bottom">
-        <p>Copyright 2025 StepUp Shoes | All Rights Reserved</p>
+        <p>&copy; 2025 StepUp Shoes | All Rights Reserved</p>
         <a href="admin panel/login.php">Become A Seller</a>
     </div>
 </footer>
