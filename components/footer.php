@@ -146,8 +146,11 @@
             </div>
         </div>
     </div>
+
+    <div class="credit">Payment Methods <img src=""></div>
+
     <div class="bottom">
-        <p>Copyright 2025 StepUp Shoes. All Rights Reserved</p>
+        <p>Copyright 2025 StepUp Shoes | All Rights Reserved</p>
         <a href="admin panel/login.php">Become A Seller</a>
     </div>
 </footer>
