@@ -19,7 +19,7 @@
 
         <title>StepUpShoes - Home Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/users.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -65,6 +65,58 @@
         </section>
 
 
+        <div class="products">
+            <div class="heading">
+                <h1>Our Latest Products</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="box-container">
+                <?php
+                    $select_products = $conn->prepare("SELECT * FROM `product` WHERE status = ?");
+                    $select_products->execute(['active']);
+
+                    if ($select_products->rowCount() > 0) {
+                        while($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)){
+                ?>
+
+                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
+                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                    <?php  
+                        if ($fetch_products['stock'] > 9) { ?>
+                            <span class="stock" style="color: green;">In Stock</span>
+                        <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                            <span class="stock" style="color: red;">Out Of Stock</span>
+                        <?php } else { ?>
+                            <span class="stock" style="color: red;">Only Few Left</span>
+                        <?php } ?>
+
+                    <div class="content">
+                        <img src="images/shape-19.png" alt="" class="shape">
+                        <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                        <div class="button">
+                            <div>
+                                <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
+                                <button type="submit" name="add_to_wishlist"><i class="bx bx-heart"></i></button>
+                                <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
+                            </div>
+                        </div>
+                        <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
+                        <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
+                    </div>
+                </form>
+
+                <?php
+                        }
+                    }else{
+                        echo '
+                        <div class="empty">
+                            <p>No products added yet!</p>
+                        </div>';
+                    }
+                ?>
+            </div>
+        </div>
+
         <div class="categories">
             <div class="heading">
                 <h1>Categories Features</h1>
@@ -73,7 +125,7 @@
             <div class="box-container">
                 <div class="box">
                     <a href="shop.php" class="category-content">
-                        <img src="images/jodan 4.webp">
+                        <img src="images/jordan.jpg">
                         <h3 class="btn">Men</h3>
                     </a>
                 </div>
@@ -85,19 +137,18 @@
                 </div>
                 <div class="box">
                     <a href="shop.php" class="category-content">
-                        <img src="images/kids.png">
+                        <img src="images/kids.jpg">
                         <h3 class="btn">Kids</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="category-content">
-                        <img src="images/spikes.png">
+                        <img src="images/spikes.jpg">
                         <h3 class="btn">Sports</h3>
                     </a>
                 </div>
             </div>
         </div>
-
 
         
         <div class="shoe-container">
@@ -122,26 +173,52 @@
             <div class="box-container">
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/NIKE+AIR+MAX+270+(GS).png">
+                        <img src="images/nike logo.png">
                         <h3 class="btn">Nike</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/adidas.jpg">
+                        <img src="images/adidas logo.png">
                         <h3 class="btn">Adidas</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/jordan.webp">
+                        <img src="images/jordan logo.png">
                         <h3 class="btn">Jordan</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/timberland.png">
+                        <img src="images/timb logo.png">
                         <h3 class="btn">Timberland</h3>
+                    </a>
+                </div>
+            </div>
+            <div class="box-container">
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/puma logo.png">
+                        <h3 class="btn">Puma</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/reebok logo.webp">
+                        <h3 class="btn">Reebok</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/av logo.png">
+                        <h3 class="btn">AVI</h3>
+                    </a>
+                </div>
+                <div class="box">
+                    <a href="shop.php" class="brand-content">
+                        <img src="images/fila logo.webp">
+                        <h3 class="btn">Fila</h3>
                     </a>
                 </div>
             </div>
@@ -226,7 +303,7 @@
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/userjs.js"></script>
+        <script src="js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

@@ -7,7 +7,7 @@
 
         <title>StepUpShoes - About Us Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/users.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -36,22 +36,23 @@
                 <h1>Our Story</h1>
                 <img src="images/seperator-img.png">
             </div>
-            <p>StepUp Shoes was born from a simple idea to create footware that doesn't just look good but feels great too.<br>
-            What started as a passion for high-quality, comfortable shoes has grown into a brand dedicated to bringing you the best 
-            design, durablity and comfort.<br> Every pair we create is crafted with care, ensuring that yur feet feel supported every sep of the way.
-            </p>
-            <a href="menu.php" class="btn">Our Services</a>
+
+            <div class="story-content">
+                <img src="images/story.png" alt="Story Image" class="story-image">
+                
+                <div class="story-container">
+                    <div class="box">
+                        <p>StepUp Shoes is your go-to destination for premium, authentic footwear from globally trusted brands like <br> 
+                        Nike, Adidas, Jordan, Timberland, Puma, Reebok, AVI, and Fila. <br> 
+                        Whether you’re an athlete, fashion enthusiast, or casual sneaker lover, we’re here to elevate your step — one pair at a time.</p>
+
+                        <p>Founded with a passion for sneakers and street culture, StepUp Shoes began as a small retail store and quickly grew into a recognized online destination for quality footwear.<br>
+                        We've since partnered with trusted suppliers and brand distributors to serve customers across Sri Lanka.</p>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="standard">
-            <div class="heading">
-                <h1>Our Standards</h1>
-                <img src="images/seperator-img.png">
-            </div>
-            <p>At StepUp Shoes, we upload the highest standrad of quality, craftmanship, and comfort.<br>
-            Each pair is made with careflly selected materials and undergoes rigorous testing to ensure durablity and style.
-            </p>
-        </div>
 
         <div class="testimonial">
             <div class="heading">
@@ -67,7 +68,7 @@
                             <p>Author</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial (1).jpg">
+                            <img src="images/testimonial1.jpg">
                         </div>
                     </div>
                     <div class="slide-col">
@@ -77,7 +78,7 @@
                             <p>Author</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial (2).jpg">
+                            <img src="images/testimonial2.jpg">
                         </div>
                     </div>
                     <div class="slide-col">
@@ -87,7 +88,7 @@
                             <p>Author</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial (3).jpg">
+                            <img src="images/testimonial3.jpg">
                         </div>
                     </div>
                     <div class="slide-col">
@@ -97,7 +98,7 @@
                             <p>Author</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial (4).jpg">
+                            <img src="images/testimonial4.jpg">
                         </div>
                     </div>
                 </div>
@@ -112,15 +113,15 @@
 
 
         <div class="mission">
+            <div class="heading">
+                <h1>Our Mission</h1>
+                <img src="images/seperator-img.png">
+            </div>
             <div class="box-container">
                 <div class="box">
-                    <div class="heading">
-                        <h1>Our Mission</h1>
-                        <img src="images/seperator-img.png">
-                    </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/">
+                            <img src="images/abmen.png">
                         </div>
                         <div>
                             <h2>Men's Shoes</h2>
@@ -130,41 +131,43 @@
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/">
+                            <img src="images/abwomen.png">
                         </div>
                         <div>
                             <h2>Women's Shoes</h2>
-                            <p></p>
+                            <p>Blending elegance with everyday ease, our women’s collection is crafted for confident style 
+                            and all-day comfort, wherever life takes you.</p>
                         </div>
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/">
+                            <img src="images/abkid.png">
                         </div>
                         <div>
                             <h2>Kids's Shoes</h2>
-                            <p></p>
+                            <p>Designed for growing feet and endless adventures, our kids’ collection offers 
+                            playful designs, reliable support, and durability parents can trust.</p>
                         </div>
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/">
+                            <img src="images/absport.png">
                         </div>
                         <div>
                             <h2>Sport's Shoes</h2>
-                            <p></p>
+                            <p>Engineered for performance and built for movement, our sports collection 
+                            delivers the perfect balance of agility, support, and next-level comfort.</p>
                         </div>
                     </div>
                 </div>
                 <div class="box">
-                    <img src="images/">
                 </div>
             </div>
         </div>
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/userjs.js"></script>
+        <script src="js/use.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

@@ -35,13 +35,16 @@
         <a href="home.php" class="logo">
             <img src="images/logonew.png" width="130px">
         </a>
+
+        <?php $page = basename($_SERVER['PHP_SELF']); ?>
         <nav class="navbar">
-            <a href="home.php">Home</a>
-            <a href="about-us.php">About Us</a>
-            <a href="shop.php">Shop</a>
-            <a href="order.php">Order</a>
-            <a href="contact-us.php">Contact Us</a>
+            <a href="home.php" class="<?= $page == 'home.php' ? 'active' : '' ?>">Home</a>
+            <a href="about-us.php" class="<?= $page == 'about-us.php' ? 'active' : '' ?>">About Us</a>
+            <a href="shop.php" class="<?= $page == 'shop.php' ? 'active' : '' ?>">Shop</a>
+            <a href="order.php" class="<?= $page == 'order.php' ? 'active' : '' ?>">Order</a>
+            <a href="contact-us.php" class="<?= $page == 'contact-us.php' ? 'active' : '' ?>">Contact Us</a>
         </nav>
+        
         <form action="search_product.php" method="post" class="search-form">
             <input type="text" name="search-product" placeholder="Search product..." required maxlength="100">
             <button type="submit" class="bx bx-search-alt-2" id="search_product_btn"></button>

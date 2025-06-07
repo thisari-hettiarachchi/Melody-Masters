@@ -28,7 +28,7 @@
 
         <title>StepUpShoes - Shop Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/users.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -51,6 +51,7 @@
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>Product Detail</span>
             </div>
         </div>
+        
         <div class="view_page">
             <div class="heading">
                 <h1>Product Detail</h1>
@@ -81,6 +82,49 @@
                 <?php } ?>
                     <p class="price">Rs. <?= htmlspecialchars($fetch_products['price']); ?></p>
                     <div class="name"><?= htmlspecialchars($fetch_products['name']); ?></div>
+
+                    <p class="description"><?= nl2br(htmlspecialchars($fetch_products['description'] ?? 'No description available.')); ?></p>
+
+                    <!-- Size Options -->
+                    <div class="size-group">
+                        <label>Size:</label>
+                        <div class="size-options">
+                            <?php
+                            // Assuming sizes are stored as comma-separated values like "6,7,8,9"
+                            $size_list = explode(",", $fetch_products['sizes']);
+                            foreach ($size_list as $index => $size) {
+                                $size = trim($size);
+                                echo '
+                                    <input type="radio" name="size" id="size' . $index . '" value="' . $size . '" required>
+                                    <label for="size' . $index . '" class="size-box">' . $size . '</label>
+                                ';
+                            }
+                            ?>
+                        </div>
+                    </div>
+
+
+                    <!-- Color Options -->
+                    <div class="color-group">
+                        <label>Color:</label>
+                        <div class="color-options">
+                            <?php
+                            $i = 0;
+                            $color_list = explode(",", $fetch_products['colors']);
+                            foreach ($color_list as $i => $color) {
+                                $hex = trim($color);
+                                echo '
+                                    <input type="radio" name="color" id="color' . $i . '" value="' . $hex . '" required>
+                                    <label for="color' . $i . '" class="color-circle" style="background-color: ' . $hex . ';"></label>
+                                ';
+                            }
+                            ?>
+                        </div>
+                    </div>
+
+
+                </div>
+
                     <input type="hidden" name="product_id" value="<?= htmlspecialchars($fetch_products['product_id']); ?>">
                     <div class="button">
                         <button type="submit" name="add_to_wishlst" class="btn">Add to Wishlist <i class="bx bx-heart"></i></button>
@@ -120,6 +164,3 @@
     </body>
     
 </html>
-
-
-

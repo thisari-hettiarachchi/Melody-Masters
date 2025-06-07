@@ -32,13 +32,17 @@
         $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
         $brand = htmlspecialchars($_POST['brand'], ENT_QUOTES, 'UTF-8');
         $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
-        $status = filter_var($_POST['status'], FILTER_SANITIZE_STRING);
+        $sizes = htmlspecialchars($_POST['sizes'], ENT_QUOTES, 'UTF-8');
+        $status = htmlspecialchars($_POST['status'], ENT_QUOTES, 'UTF-8');
+        $colors = htmlspecialchars($_POST['colors'], ENT_QUOTES, 'UTF-8');
+        
 
         $update_product = $conn->prepare(
-            "UPDATE `product` SET name = ?, price = ?, category = ?, brand = ?, stock = ?, status = ? WHERE product_id = ? AND seller_id = ?"
-        );
-        $update_product->execute([$name, $price, $category, $brand, $stock, $status, $product_id, $seller_id]);
+            "UPDATE `product` SET name = ?, price = ?, category = ?, brand = ?, stock = ?, status = ?, sizes = ?, colors = ? WHERE product_id = ? AND seller_id = ?"
+        );        
+        $update_product->execute([$name, $price, $category, $brand, $stock, $status, $sizes, $colors, $product_id, $seller_id]);
 
+        
         $old_image = $_POST['old_img'];
         $image = $_FILES['image']['name'];
         $image_tmp_name = $_FILES['image']['tmp_name'];
@@ -193,6 +197,16 @@
                                 <div class="input-field">
                                     <p>Product Brand <span>*</span></p>
                                     <input type="text" name="brand" value="<?= $fetch_products['brand']; ?>" maxlength="100" placeholder="Add product brand" required class="box">
+                                </div>
+                            </div>
+                            <div class="form-box">
+                                <div class="input-field">
+                                    <p>Available Sizes <span>*</span></p>
+                                    <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>Available Colors <span>*</span></p>
+                                    <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box">
                                 </div>
                             </div>
                             <div class="input-field">

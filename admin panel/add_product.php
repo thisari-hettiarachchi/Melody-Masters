@@ -120,6 +120,16 @@
                                 <input type="text" name="brand" maxlength="100" placeholder="Add product brand" required class="box">
                             </div>
                         </div>
+                        <div class="form-box">
+                            <div class="input-field">
+                                <p>Available Sizes <span>*</span></p>
+                                <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Available Colors <span>*</span></p>
+                                <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box">
+                            </div>
+                        </div>
 
                         <div class="input-field">
                             <p>Product Image <span>*</span></p>

@@ -19,8 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
         slides[imgIndex].classList.add('active'); 
     }
 
-    document.querySelector('.next').addEventListener('click', nextSlide);
-    document.querySelector('.prev').addEventListener('click', prevSlide);
+    // Use specific class names for image slider controls
+    document.querySelector('.slider-next')?.addEventListener('click', nextSlide);
+    document.querySelector('.slider-prev')?.addEventListener('click', prevSlide);
 
     // ----------- User Button Toggle --------------
     let userBtn = document.getElementById("user-btn");
@@ -38,46 +39,36 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ----------- Testimonial Slide --------------
-    const slideRow = document.getElementById("slide");
+    // ----------- Testimonial Slider --------------
+    const slideRow = document.querySelector(".slide-row");
     const indicators = document.querySelectorAll(".indicator .btn1");
     let testimonialIndex = 0;
-    const totalSlides = document.querySelectorAll(".slide-col").length;
 
-    function showTestimonialSlide() {
-        slideRow.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+    function showSlide(index) {
+        const slideWidth = 800; // match .slide-col width
+        slideRow.style.transform = `translateX(-${index * slideWidth}px)`;
 
         indicators.forEach((btn, i) => {
-            btn.classList.toggle("active", i === testimonialIndex);
+            btn.classList.toggle("active", i === index);
         });
     }
 
-    let autoTestimonialSlide = setInterval(() => {
-        testimonialIndex = (testimonialIndex + 1) % totalSlides;
-        showTestimonialSlide();
-    }, 3000);
-
-    function resetTestimonialTimer() {
-        clearInterval(autoTestimonialSlide);
-        autoTestimonialSlide = setInterval(() => {
-            testimonialIndex = (testimonialIndex + 1) % totalSlides;
-            showTestimonialSlide();
-        }, 4000);
+    function nextTestimonial() {
+        testimonialIndex = (testimonialIndex + 1) % indicators.length;
+        showSlide(testimonialIndex);
     }
+
+    let interval = setInterval(nextTestimonial, 4000);
 
     indicators.forEach((btn, i) => {
         btn.addEventListener("click", () => {
             testimonialIndex = i;
-            showTestimonialSlide();
-            resetTestimonialTimer();
+            showSlide(i);
+            clearInterval(interval);
+            interval = setInterval(nextTestimonial, 4000);
         });
     });
 
-    showTestimonialSlide();
+    showSlide(testimonialIndex); // show first slide
+
 });
-
-
-
-
-
-
