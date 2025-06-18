@@ -191,34 +191,8 @@
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/timb logo.png">
-                        <h3 class="btn">Timberland</h3>
-                    </a>
-                </div>
-            </div>
-            <div class="box-container">
-                <div class="box">
-                    <a href="shop.php" class="brand-content">
                         <img src="images/puma logo.png">
                         <h3 class="btn">Puma</h3>
-                    </a>
-                </div>
-                <div class="box">
-                    <a href="shop.php" class="brand-content">
-                        <img src="images/reebok logo.webp">
-                        <h3 class="btn">Reebok</h3>
-                    </a>
-                </div>
-                <div class="box">
-                    <a href="shop.php" class="brand-content">
-                        <img src="images/av logo.png">
-                        <h3 class="btn">AVI</h3>
-                    </a>
-                </div>
-                <div class="box">
-                    <a href="shop.php" class="brand-content">
-                        <img src="images/fila logo.webp">
-                        <h3 class="btn">Fila</h3>
                     </a>
                 </div>
             </div>
