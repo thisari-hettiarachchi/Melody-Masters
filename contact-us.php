@@ -62,7 +62,7 @@
 
         <title>StepUpShoes - Contact Us Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
 
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -179,6 +179,8 @@
 
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+        
+        <script src="js/user.js"></script>
 
         <script src="js/adminscript.js"></script>
         <script src="js/user-script.js"></script>

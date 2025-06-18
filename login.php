@@ -93,6 +93,8 @@
                         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
+        <script src="js/user.js"></script>
+
         <script src="js/scripts.js"></script>
         <script src="js/adminscript.js"></script>
         

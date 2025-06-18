@@ -7,7 +7,7 @@
 
         <title>StepUpShoes - About Us Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -139,6 +139,9 @@
                             and all-day comfort, wherever life takes you.</p>
                         </div>
                     </div>
+                    
+                </div>
+                <div class="box">
                     <div class="detail">
                         <div class="img-box">
                             <img src="images/abkid.png">
@@ -160,14 +163,12 @@
                         </div>
                     </div>
                 </div>
-                <div class="box">
-                </div>
             </div>
         </div>
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/use.js"></script>
+        <script src="js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

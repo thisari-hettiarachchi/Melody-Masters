@@ -28,7 +28,7 @@
 
         <title>StepUpShoes - Shop Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -90,7 +90,6 @@
                         <label>Size:</label>
                         <div class="size-options">
                             <?php
-                            // Assuming sizes are stored as comma-separated values like "6,7,8,9"
                             $size_list = explode(",", $fetch_products['sizes']);
                             foreach ($size_list as $index => $size) {
                                 $size = trim($size);
