@@ -85,43 +85,39 @@
 
                     <p class="description"><?= nl2br(htmlspecialchars($fetch_products['description'] ?? 'No description available.')); ?></p>
 
-                    <!-- Size Options -->
-                    <div class="size-group">
-                        <label>Size:</label>
-                        <div class="size-options">
-                            <?php
-                            $size_list = explode(",", $fetch_products['sizes']);
-                            foreach ($size_list as $index => $size) {
-                                $size = trim($size);
-                                echo '
-                                    <input type="radio" name="size" id="size' . $index . '" value="' . $size . '" required>
-                                    <label for="size' . $index . '" class="size-box">' . $size . '</label>
-                                ';
-                            }
-                            ?>
+                    <div class="options-group">
+                        <div class="size-group">
+                            <label>Size:</label>
+                            <div class="size-options">
+                                <?php
+                                $size_list = explode(",", $fetch_products['sizes']);
+                                foreach ($size_list as $index => $size) {
+                                    $size = trim($size);
+                                    echo '
+                                        <input type="radio" name="size" id="size' . $index . '" value="' . $size . '" required>
+                                        <label for="size' . $index . '" class="size-box">' . $size . '</label>
+                                    ';
+                                }
+                                ?>
+                            </div>
+                        </div>
+
+                        <div class="color-group">
+                            <label>Color:</label>
+                            <div class="color-options">
+                                <?php
+                                $color_list = explode(",", $fetch_products['colors']);
+                                foreach ($color_list as $i => $color) {
+                                    $hex = trim($color);
+                                    echo '
+                                        <input type="radio" name="color" id="color' . $i . '" value="' . $hex . '" required>
+                                        <label for="color' . $i . '" class="color-circle" style="background-color: ' . $hex . ';"></label>
+                                    ';
+                                }
+                                ?>
+                            </div>
                         </div>
                     </div>
-
-
-                    <!-- Color Options -->
-                    <div class="color-group">
-                        <label>Color:</label>
-                        <div class="color-options">
-                            <?php
-                            $i = 0;
-                            $color_list = explode(",", $fetch_products['colors']);
-                            foreach ($color_list as $i => $color) {
-                                $hex = trim($color);
-                                echo '
-                                    <input type="radio" name="color" id="color' . $i . '" value="' . $hex . '" required>
-                                    <label for="color' . $i . '" class="color-circle" style="background-color: ' . $hex . ';"></label>
-                                ';
-                            }
-                            ?>
-                        </div>
-                    </div>
-
-
                 </div>
 
                     <input type="hidden" name="product_id" value="<?= htmlspecialchars($fetch_products['product_id']); ?>">
@@ -130,7 +126,9 @@
                         <input type="hidden" name="qty" value="1">
                         <button type="submit" name="add_to_cart" class="btn">Add to Cart <i class="bx bx-cart"></i></button>
                     </div>
+                    
                 </div>
+                
             </form>
 
             <?php 

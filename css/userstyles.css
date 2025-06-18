@@ -1549,7 +1549,7 @@ footer .bottom a{
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: cover;
-    padding: 100px 6%;
+    padding: 10px 6%;
 }
 
 .view_page .box {
@@ -1558,18 +1558,18 @@ footer .bottom a{
     align-items: center;
     flex-wrap: wrap;
     box-shadow: var(--box-shadow);
-    gap: 20px;
+    gap: 4px;
     padding: 20px;
 }
 
 .view_page .box .img-box,
 .view_page .box .detail {
-    flex: 1 1 20rem;
-    padding: 2rem;
+    flex: 1 1 2rem;
+    padding: 1rem;
 }
 
 .view_page .box .img-box img {
-    max-width: 100%;
+    max-width: 80%;
     height: auto;
     border-radius: 10px;
 }
@@ -1593,12 +1593,12 @@ footer .bottom a{
     margin-top: 10px;
 }
 
-.size-options {
+.view_page .size-options {
     display: flex;
     gap: 10px;
     margin-top: 10px;
 }
-.size-box {
+.view_page .size-box {
     padding: 8px 12px;
     border: 1px solid #ccc;
     cursor: pointer;
@@ -1606,12 +1606,12 @@ footer .bottom a{
     background: #fff;
 }
 
-.color-options {
+.view_page .color-options {
     display: flex;
     gap: 10px;
     margin-top: 10px;
 }
-.color-circle {
+.view_page .color-circle {
     display: inline-block;
     width: 28px;
     height: 28px;
@@ -1621,23 +1621,43 @@ footer .bottom a{
 }
 
 
-input[type="radio"] {
+.view_page input[type="radio"] {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
 
-input[type="radio"]:checked + label.size-box {
+.view_page input[type="radio"]:checked + label.size-box {
     border-color: var(--red-color);
     background-color: #e0ecff;
 }
 
-input[type="radio"]:checked + label.color-circle {
+.view_page input[type="radio"]:checked + label.color-circle {
     border-color: var(--red-color);
     box-shadow: 0 0 0 3px #e0ecff;
 }
 
+.view_page .options-group {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin: 20px 0;
+}
 
+.view_page .size-group label,
+.view_page .color-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.view_page .button {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column; 
+    gap: 12px; 
+    max-width: 250px;
+}
 
 
 
