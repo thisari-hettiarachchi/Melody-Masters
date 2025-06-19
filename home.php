@@ -19,7 +19,7 @@
 
         <title>StepUpShoes - Home Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyle.css">
+        <link rel="stylesheet" type="text/css" href="css/user-styles.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -37,7 +37,7 @@
             <div class="slider">
                 <div class="sliderBox active">
                     <div class="textBox">
-                        <h1>Step Into Style, <br> One Step at a Time</h1>
+                        <h1>Where Quality <br> Meets Your Soul</h1>
                         <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">
@@ -46,7 +46,7 @@
                 </div>
                 <div class="sliderBox">
                     <div class="textBox">
-                        <h1>Where Quality <br> Meets Your Soul</h1>
+                        <h1>Step Into Style, <br> One Step at a Time</h1>
                         <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                     <div class="imgBox">

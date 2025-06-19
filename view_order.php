@@ -40,7 +40,7 @@
 
         <title>StepUpShoes - Order Details</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="css/user-styles.css">
 
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
