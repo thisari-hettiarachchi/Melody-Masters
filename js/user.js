@@ -19,9 +19,19 @@ document.addEventListener("DOMContentLoaded", function () {
         slides[imgIndex].classList.add('active'); 
     }
 
-    // Use specific class names for image slider controls
     document.querySelector('.slider-next')?.addEventListener('click', nextSlide);
     document.querySelector('.slider-prev')?.addEventListener('click', prevSlide);
+
+    let slideInterval = setInterval(nextSlide, 500);
+
+    const slider = document.querySelector('.slider');
+    if (slider) {
+        slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        slider.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+    }
+
 
     // ----------- User Button Toggle --------------
     let userBtn = document.getElementById("user-btn");
@@ -69,6 +79,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    showSlide(testimonialIndex); // show first slide
+    showSlide(testimonialIndex); 
 
 });

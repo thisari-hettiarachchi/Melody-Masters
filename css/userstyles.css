@@ -276,7 +276,6 @@ header{
     padding: .5rem 4%;
     background-color: #F4F8EE;
     box-shadow: 0px 5px 10px 0px #aaa;
-    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -317,12 +316,6 @@ header .flex .search-form button{
     box-shadow: none;
     border: none;
 }
-
-
-
-
-
-
 
 header .flex .icons div,
 header a i{
@@ -434,12 +427,6 @@ header .navbar a.active {
 }
 
 
-
-
-
-
-
-
 @media (max-width:991px) {
     #search-btn,
     #menu-btn{
@@ -517,7 +504,7 @@ header .navbar a.active {
     left: 0;
     width: 100%;
     height: 100%;
-    transition: .5s;
+    transition: opacity 0.5s ease;
     display: none;
 }
 
@@ -528,7 +515,8 @@ header .navbar a.active {
     width: 100%;
     height: 100%;
     transition: .5s;
-    display: block;
+    display: flex; 
+    opacity: 1;
 }
 
 .slide-container .textBox{

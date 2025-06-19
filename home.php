@@ -55,10 +55,10 @@
                 </div>
             </div>
             <ul class="controls">
-                <li onclick="prevSlide();" class="prev">
+                <li class="slider-prev">
                     <i class="bx bxs-left-arrow-alt"></i>
                 </li>
-                <li onclick="nextSlide();" class="next">
+                <li class="slider-next">
                     <i class="bx bxs-right-arrow-alt"></i>
                 </li>
             </ul>
