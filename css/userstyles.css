@@ -1583,13 +1583,19 @@ footer .bottom a{
     color: var(--main-color);
     text-transform: capitalize;
     font-size: 2rem;
+    margin-top: 10px;
 }
 
 .view_page .box .detail .stock {
     font-weight: bold;
     display: inline-block;
-    padding: 5px 10px;
     border-radius: 5px;
+    margin-top: 10px;
+    background-color: var(--white-alpha-40);
+}
+
+
+.view_page .box .detail .description {
     margin-top: 10px;
 }
 
