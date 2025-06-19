@@ -522,7 +522,7 @@ header .navbar a.active {
 .slide-container .textBox{
     position: absolute;
     top: 30%;
-    left: 10%;
+    left: 20%;
     text-align: center;
 }
 
@@ -532,12 +532,11 @@ header .navbar a.active {
 }
 
 .slide-container .textBox h1{
-    font-size: 3rem;
-    color: #000;
+    font-size: 3.5rem;
+    color: var(--main-color);
     text-transform: capitalize;
     margin-bottom: 2rem;
-    margin-top: 5rem;
-    margin-left: 5rem;
+    margin-top: 10rem;
 }
 
 .slide-container .controls{
