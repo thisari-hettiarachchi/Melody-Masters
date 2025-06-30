@@ -7,7 +7,7 @@
 
         <title>StepUpShoes - About Us Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/user-styles.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -24,8 +24,8 @@
         <div class="banner">
             <div class="detail">
                 <h1>About Us</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle, offering durability without compromising on style.
+                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
+                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
                 </p>
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>About Us</span>
             </div>

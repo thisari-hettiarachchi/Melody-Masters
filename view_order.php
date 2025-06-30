@@ -57,6 +57,9 @@
         <div class="banner">
             <div class="detail">
                 <h1>Order Details</h1>
+                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
+                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                </p>
                 <span>Home <i class="bx bxs-right-arrow-alt"></i> Order Details</span>
             </div>
         </div>

@@ -1009,47 +1009,52 @@ footer .bottom a{
 
 
 
-
-.banner{
+.banner {
     background-image: url(../images/STEPUP3.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
     width: 100%;
     min-height: 85vh;
-    margin-top: 10px
+    margin-top: 6rem;
+    position: relative;
 }
 
-.banner .detail{
+.banner .detail {
     padding-left: 4%;
+    padding-top: 6rem;
     color: gray;
     line-height: 1.5;
-    margin-top: 10rem;
+    text-align: center;
+    margin-right: 25rem;
 }
 
-.banner .detail  h1{
+.banner .detail h1 {
     text-transform: capitalize;
     color: #000;
 }
 
-.banner .detail p{
+.banner .detail p {
     font-size: 16px;
     margin-bottom: 1rem;
+    padding-top: 20px;
 }
 
-.banner .detail span{
+.banner .detail span {
     text-transform: uppercase;
     font-size: 1.1rem;
     margin-top: 1rem;
+    display: inline-block;
 }
 
-.banner .detail span a{
+.banner .detail span a {
     color: var(--main-color);
 }
 
-.banner .detail span i{
+.banner .detail span i {
     margin: 0 1rem;
 }
+
 
 
 .story {
@@ -1527,11 +1532,7 @@ footer .bottom a{
 
 
 
-
-
-
-
-.view_page{
+.view_page {
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1540,56 +1541,93 @@ footer .bottom a{
 
 .view_page .box {
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    box-shadow: var(--box-shadow);
-    gap: 4px;
+    gap: 10px; 
     padding: 20px;
+    box-shadow: var(--box-shadow);
+    flex-wrap: wrap;
 }
 
-.view_page .box .img-box,
-.view_page .box .detail {
-    flex: 1 1 2rem;
-    padding: 1rem;
+.view_page .img-box {
+    flex: 1 1 30%;
+    position: relative;
+    max-width: 350px;
 }
 
-.view_page .box .img-box img {
-    max-width: 80%;
+.view_page .img-box img {
+    width: 100%;
     height: auto;
     border-radius: 10px;
 }
 
-.view_page .box .price {
+.view_page .img-box .stock {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    z-index: 1;
+}
+
+.view_page .img-box .stock.in {
+    color: green;
+}
+
+.view_page .img-box .stock.out {
+    color: red;
+}
+
+.view_page .img-box .stock.few {
+    color: orange;
+}
+
+
+.view_page .detail {
+    flex: 1 1 35%;
+    max-width: 400px;
+}
+.view_page .price {
     font-size: 2rem;
     color: var(--main-color);
 }
 
-.view_page .box .name {
+.view_page .name {
     color: var(--main-color);
     text-transform: capitalize;
     font-size: 2rem;
     margin-top: 10px;
 }
 
-.view_page .box .detail .stock {
+.view_page .detail .description {
+    margin-top: 10px;
+}
+
+
+.view_page .options-group {
+    gap: 30px;
+    align-items: flex-start;
+    margin: 20px 0;
+}
+
+.view_page .size-group label,
+.view_page .color-group label {
+    display: block;
     font-weight: bold;
-    display: inline-block;
-    border-radius: 5px;
-    margin-top: 10px;
-    background-color: var(--white-alpha-40);
+    margin-bottom: 8px;
 }
 
-
-.view_page .box .detail .description {
-    margin-top: 10px;
-}
-
-.view_page .size-options {
+.view_page .size-options,
+.view_page .color-options {
     display: flex;
     gap: 10px;
     margin-top: 10px;
 }
+
+
 .view_page .size-box {
     padding: 8px 12px;
     border: 1px solid #ccc;
@@ -1598,20 +1636,13 @@ footer .bottom a{
     background: #fff;
 }
 
-.view_page .color-options {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-}
 .view_page .color-circle {
-    display: inline-block;
     width: 28px;
     height: 28px;
     border-radius: 50%;
     border: 2px solid #ccc;
     cursor: pointer;
 }
-
 
 .view_page input[type="radio"] {
     position: absolute;
@@ -1629,26 +1660,18 @@ footer .bottom a{
     box-shadow: 0 0 0 3px #e0ecff;
 }
 
-.view_page .options-group {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-    margin: 20px 0;
-}
-
-.view_page .size-group label,
-.view_page .color-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
 .view_page .button {
-    margin-top: 20px;
+    flex: 1 1 25%;
+    margin-left: -40px; 
     display: flex;
     flex-direction: column; 
     gap: 12px; 
     max-width: 250px;
+    margin-top: 80px;
+}
+
+.view_page .btn:hover {
+    background-color: var(--main-hover-color);
 }
 
 
@@ -1981,10 +2004,7 @@ footer .bottom a{
 
 
 
-.order-detail{
-    background-image: url("../images/");
-    background-size: cover;
-}
+
 
 .order-detail .box-container{
     border-radius: .5rem;

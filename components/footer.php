@@ -155,15 +155,6 @@
         </div>
     </div>
 
-    <div class="des">
-        <h4>Online Shopping In Sri Lanka with Free Home Delivery – StepUp.lk</h4>
-        <p>
-         Online shopping at StepUp Sri Lanka offers you easy and convenient platform 
-        to order your most desired shoe products with comfort of your home. Being the largest online shopping site in Sri Lanka, StepUp is home to 
-        endless shoe products. StepUp is a global online marketplace with ecommerce stores in Sri Lanka, Pakistan, Bangladesh, Nepal and Myanmar.
-        </p>
-    </div>
-
     <div class="bottom">
         <p>&copy; 2025 StepUp Shoes | All Rights Reserved</p>
         <a href="admin panel/login.php">Become A Seller</a>

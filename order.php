@@ -24,7 +24,7 @@
 
         <title>StepUpShoes - Order Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/user-styles.css">
+        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
         <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
 
@@ -39,8 +39,11 @@
 
         <div class="banner">
             <div class="detail">
-                <h1>My Orders</h1>
-                <span><a href="home.php">Home</a> <i class="bx bxs-right-arrow-alt"></i> My Orders</span>
+                <h1>My orders</h1>
+                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
+                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                </p>
+                <span><a href="home.php">Home<i class="bx bx-right-arrow-alt"></i></a>My Orders</span>
             </div>
         </div>
 
@@ -64,8 +67,9 @@
                             if ($select_products->rowCount() > 0) {
                                 while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
                                     $product_image = 'uploaded_files/' . $fetch_products['image'];
-                                    $border_style = ($fetch_order['status'] == 'Canceled') ? 'style="border:2px solid purple"' : '';
+                                    $border_style = ($fetch_order['status'] == 'Canceled') ?  : '';
                 ?>
+                
                 <div class="box" <?= $border_style; ?>>
                     <a href="view_order.php?get_id=<?= $fetch_order['order_id']; ?>">
                         <img src="<?= file_exists($product_image) ? $product_image : 'images/placeholder.png'; ?>" class="image">
