@@ -119,45 +119,50 @@
 
         <div class="categories">
             <div class="heading">
-                <h1>Categories Features</h1>
-                <img src="images/seperator-img.png">
+                <h1>Shop by Category</h1>
+                <img src="images/seperator-img.png" alt="Separator">
             </div>
             <div class="box-container">
-                <div class="box">
-                    <a href="shop.php" class="category-content">
-                        <img src="images/jordan.jpg">
+                <a href="shop.php?category=men" class="box category-link" aria-label="Shop Men's Shoes">
+                    <div class="category-content">
+                        <img src="images/jordan.jpg" alt="Men's Shoes">
                         <h3 class="btn">Men</h3>
-                    </a>
-                </div>
-                <div class="box">
-                    <a href="shop.php" class="category-content">
-                        <img src="images/120mm Women's  Heels.jpg">
+                    </div>
+                </a>
+                <a href="shop.php?category=women" class="box category-link" aria-label="Shop Women's Shoes">
+                    <div class="category-content">
+                        <img src="images/120mm Women's  Heels.jpg" alt="Women's Heels">
                         <h3 class="btn">Women</h3>
-                    </a>
-                </div>
-                <div class="box">
-                    <a href="shop.php" class="category-content">
-                        <img src="images/kids.jpg">
+                    </div>
+                </a>
+                <a href="shop.php?category=kids" class="box category-link" aria-label="Shop Kids' Shoes">
+                    <div class="category-content">
+                        <img src="images/kids.jpg" alt="Kids' Shoes">
                         <h3 class="btn">Kids</h3>
-                    </a>
-                </div>
-                <div class="box">
-                    <a href="shop.php" class="category-content">
-                        <img src="images/spikes.jpg">
+                    </div>
+                </a>
+                <a href="shop.php?category=sports" class="box category-link" aria-label="Shop Sports Shoes">
+                    <div class="category-content">
+                        <img src="images/spikes.jpg" alt="Sports Shoes">
                         <h3 class="btn">Sports</h3>
-                    </a>
-                </div>
+                    </div>
+                </a>
             </div>
         </div>
 
         
         <div class="shoe-container">
             <div class="overlay">
-                <div class="detail">
-                    <h1>From Casual to Classy, <br> We've Got You Covered </h1>
-                    <p>Step into style with out versatile shoe collection, designed for every occasion. <br>
-                    Find the perfect pair for any occation, from everyday casuals to elegand formals. <br>  At StepUp,
-                    we blend style, comfort, and quality to keep you looking and feeling your best with every step.</p>
+                <div class="detail animate-in">
+                    <h1>
+                        From Casual to Classy,<br>
+                        <span>We've Got You Covered</span>
+                    </h1>
+                    <p>
+                        Step into style with our versatile shoe collection, designed for every occasion.<br>
+                        Find the perfect pair for any occasion, from everyday casuals to elegant formals.<br>
+                        At StepUp, we blend style, comfort, and quality to keep you looking and feeling your best with every step.
+                    </p>
                     <a href="shop.php" class="btn">Shop Now</a>
                 </div>
             </div>
@@ -205,71 +210,75 @@
                 <h1>Our Services</h1>
                 <img src="images/seperator-img.png">
             </div>
-            <div class="box-container">
-                <div class="box">
-                    <div class="icon">
-                        <div class="icon-box">
-                            <img src="images/services (5).png" class="img">
+            <div class="service-container">
+                <div class="service-row">
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <img src="images/services (5).png" class="img">
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Payment</h4>
+                            <span>100% secure</span>
                         </div>
                     </div>
-                    <div class="detail">
-                        <h4>Payment</h4>
-                        <span>100% secure</span>
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <img src="images/services.png" class="img">
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Delivery</h4>
+                            <span>100% secure</span>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <img src="images/services (2).png" class="img">
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Support</h4>
+                            <span>24*7 hours</span>
+                        </div>
                     </div>
                 </div>
-                <div class="box">
-                    <div class="icon">
-                        <div class="icon-box">
-                            <img src="images/services.png" class="img">
+                <div class="service-row">
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <img src="images/service.png" class="img">
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Returns</h4>
+                            <span>24*7 free return</span>
                         </div>
                     </div>
-                    <div class="detail">
-                        <h4>Delivery</h4>
-                        <span>100% secure</span>
-                    </div>
-                </div>
-                <div class="box">
-                    <div class="icon">
-                        <div class="icon-box">
-                            <img src="images/services (2).png" class="img">
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <img src="images/services (7).png" class="img">
+                            </div>
+                        </div>
+                        <div class="detail">
+                            <h4>Gift Service</h4>
+                            <span>Support Gift Service</span>
                         </div>
                     </div>
-                    <div class="detail">
-                        <h4>Support</h4>
-                        <span>24*7 hours</span>
-                    </div>
-                </div>
-                <div class="box">
-                    <div class="icon">
-                        <div class="icon-box">
-                            <img src="images/service.png" class="img">
+                    <div class="box">
+                        <div class="icon">
+                            <div class="icon-box">
+                                <img src="images/discount.png" class="img">
+                            </div>
                         </div>
-                    </div>
-                    <div class="detail">
-                        <h4>Returns</h4>
-                        <span>24*7 free return</span>
-                    </div>
-                </div>
-                <div class="box">
-                    <div class="icon">
-                        <div class="icon-box">
-                            <img src="images/services (7).png" class="img">
+                        <div class="detail">
+                            <h4>Discounts</h4>
+                            <span>Promo codes & discounts</span>
                         </div>
-                    </div>
-                    <div class="detail">
-                        <h4>Gift Service</h4>
-                        <span>Support Gift Service</span>
-                    </div>
-                </div>
-                <div class="box">
-                    <div class="icon">
-                        <div class="icon-box">
-                            <img src="images/discount.png" class="img">
-                        </div>
-                    </div>
-                    <div class="detail">
-                        <h4>Discounts</h4>
-                        <span>Promo codes & discounts</span>
                     </div>
                 </div>
             </div>
