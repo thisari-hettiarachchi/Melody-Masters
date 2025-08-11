@@ -1,38 +1,37 @@
 <?php 
-    include 'components/connect.php';
+include 'components/connect.php';
+session_start();
 
-    session_start();
+error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+ini_set('display_errors', '1');
 
-    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
-    ini_set('display_errors', '1');
+if (!isset($_SESSION['email'])) {
+    header('location:login.php'); 
+    exit;
+}
 
-    if (isset($_SESSION['email'])) {
-        $seller_email = $_SESSION['email'];
-    } else {
-        header('location:login.php'); 
-        exit;
-    }
+$seller_email = $_SESSION['email'];
 
-    $fetch_user = $conn->prepare("SELECT * FROM `users` WHERE email = ?");
-    $fetch_user->execute([$seller_email]);
+$fetch_user = $conn->prepare("SELECT * FROM `users` WHERE email = ?");
+$fetch_user->execute([$seller_email]);
 
-    if ($fetch_user->rowCount() > 0) {
-        $fetch_profile = $fetch_user->fetch(PDO::FETCH_ASSOC);
-        $user_id = $fetch_profile['id']; 
-    } else {
-        header('location:login.php'); 
-        exit;
-    }
+if ($fetch_user->rowCount() === 0) {
+    header('location:login.php'); 
+    exit;
+}
 
-    $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ?");
-    $select_orders->execute([$user_id]);
-    $total_orders = $select_orders->rowCount();
+$fetch_profile = $fetch_user->fetch(PDO::FETCH_ASSOC);
+$user_id = $fetch_profile['id']; 
 
-    $select_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ?");
-    $select_message->execute([$seller_id]);
-    $total_message = $select_message->rowCount();
+$select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ?");
+$select_orders->execute([$user_id]);
+$total_orders = $select_orders->rowCount();
 
+$select_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ?");
+$select_message->execute([$user_id]);
+$total_message = $select_message->rowCount();
 ?>
+
 
 
 
