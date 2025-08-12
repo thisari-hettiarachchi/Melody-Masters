@@ -1138,13 +1138,13 @@ header .right {
 }
 
 .order-container .box-container {
-    display: flex !important;
+    display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
 }
 
 .order-container .box-container .box {
-    width:100%;
+    width: 100%;
     margin-bottom: 1rem;
     position: relative;
     margin-top: 0;
@@ -1184,84 +1184,210 @@ header .right {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* View Product Details */
 .read-post {
+    margin-top: 5rem;
+    margin-left: 7rem;
+}
+
+.read-post form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.image-wrapper .image {
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    object-fit: contain;
+    display: block;
+}
+
+.image-wrapper .status {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: inherit;
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    user-select: none;
+}
+
+.read-post form {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.details-buttons-wrapper {
+    flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-.read-post form {
-    width: 100%;
-    padding: 2rem;
-    position: relative;
-}
-
 .read-post form .status {
-    border-radius: .5rem;
-    padding: .5rem 2rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 2rem;
     font-size: 1.1rem;
-    display: inline-block;
     text-transform: uppercase;
-}
-
-.read-post form .price {
-    position: absolute;
-    right: 5%;
-    top: 30px;
-    font-weight: bolder;
-    font-size: 2rem;
+    font-weight: 600;
+    background-color: white;
+    border: 1px solid var(--accent-color, #7A1CAC);
+    text-align: center;
 }
 
 .read-post form .image {
-    width: 100%;
-    border-radius: .5rem;
-    margin-top: 1.5rem;
+    width: 250px;
+    height: auto;
+    border-radius: 0.5rem;
+    object-fit: contain;
 }
 
-.read-post form .title {
-    font-size: 2.5rem;
-    color: var(--main-color);
-    margin-top: 1.5rem;
+.details-buttons-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.details-buttons-wrapper .price {
+    font-weight: bolder;
+    font-size: 2rem;
+    color: var(--accent-color, #7A1CAC);
+    margin-bottom: 1rem;
+}
+
+.details-buttons-wrapper .title {
+    font-size: 2rem;
+    color: var(--main-color, #2E073F);
     text-transform: uppercase;
-    text-align: center;
+    font-weight: 700;
+    margin-top: 0;
 }
 
-.read-post form .content {
-    line-height: 2;
-    font-size: 3.2rem;
-    color: gray;
-    padding: 1rem 0;
+.details-buttons-wrapper .category,
+.details-buttons-wrapper .brand {
+    font-size: 1.1rem;
+    color: #555;
+    font-style: italic;
+    margin-top: 0.25rem;
 }
 
-.read-post form .flex-btn {
-    justify-content: space-between;
+.details-buttons-wrapper .flex-btn {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    margin-top: auto;
 }
 
-.read-post form .flex-btn .btn {
-    width: 33%;
-    text-align: center;
+.details-buttons-wrapper .flex-btn .btn {
+    flex: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    border: none;
+    background-color: var(--accent-color, #7A1CAC);
+    color: white;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.read-post form .flex-btn a {
-    height: 50px;
-    margin-top: .8rem;
+.details-buttons-wrapper .flex-btn .btn:hover {
+    background-color: #5a148f;
 }
+
+@media (max-width: 700px) {
+    .read-post form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .image-status-wrapper {
+        min-width: auto;
+    }
+
+    .read-post form .image {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .details-buttons-wrapper {
+        width: 100%;
+        align-items: center;
+    }
+
+    .details-buttons-wrapper .title,
+    .details-buttons-wrapper .category,
+    .details-buttons-wrapper .brand,
+    .details-buttons-wrapper .price,
+    .image-status-wrapper .status {
+        text-align: center;
+    }
+
+    .details-buttons-wrapper .flex-btn {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .read-post form .price {
+        position: static;
+        margin-top: 1rem;
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .read-post form .flex-btn {
+        flex-direction: column;
+    }
+
+    .read-post form .flex-btn .btn {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

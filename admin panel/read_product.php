@@ -79,7 +79,7 @@
 
         <title>StepUpShoes - Show Products Page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/adminstyle.css">
+        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
         
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
 
@@ -102,30 +102,43 @@
                     <?php if (isset($product)) { ?>
                     <form action="" method="post" class="box">
                         <input type="hidden" name="product_id" value="<?= $product['product_id']; ?>">
-                        <div class="status" style="color: <?= $product['status'] == 'active' ? 'limegreen' : 'coral'; ?>">
-                            <?= $product['status']; ?>
+
+                        <div class="image-wrapper">
+                            <?php if ($product['image'] != '') { ?>
+                                <img src="../uploaded_files/<?= $product['image']; ?>" class="image" alt="Product Image">
+                            <?php } ?>
+                            <div class="status" style="color: <?= $product['status'] == 'active' ? 'limegreen' : 'coral'; ?>">
+                                <?= $product['status']; ?>
+                            </div>
                         </div>
-                        <?php if ($product['image'] != '') { ?>
-                            <img src="../uploaded_files/<?= $product['image']; ?>" class="image">
-                        <?php } ?>
-                        <div class="price">
-                            Rs.<?= $product['price']; ?> /-
-                        </div>
-                        <div class="title">
-                            <?= $product['name']; ?>
-                        </div>
-                        <div class="category">
-                            <?= $product['category']; ?>
-                        </div>
-                        <div class="brand">
-                            <?= $product['brand']; ?>
-                        </div>
-                        <div class="flex-btn">
-                            <a href="edit_product.php?id=<?= $product['product_id']; ?>" class="btn">Edit</a>
-                            <button type="submit" name="delete" class="btn" onclick="return confirm('Delete this product?');">Delete</button>
-                            <a href="view_product.php?post_id=<?= $product['product_id']; ?>" class="btn">Go back</a>
+
+
+                        <div class="details-buttons-wrapper">
+                            <div class="price">
+                                Rs.<?= $product['price']; ?> /-
+                            </div>
+
+                            <div class="title">
+                                <?= $product['name']; ?>
+                            </div>
+
+                            <div class="category">
+                                <?= $product['category']; ?>
+                            </div>
+
+                            <div class="brand">
+                                <?= $product['brand']; ?>
+                            </div>
+
+                            <div class="flex-btn">
+                                <a href="edit_product.php?id=<?= $product['product_id']; ?>" class="btn">Edit</a>
+                                <button type="submit" name="delete" class="btn" onclick="return confirm('Delete this product?');">Delete</button>
+                                <a href="view_product.php?post_id=<?= $product['product_id']; ?>" class="btn">Go back</a>
+                            </div>
                         </div>
                     </form>
+
+
                     <?php } else { ?>
                     <div class="empty">
                         <p>No products added yet! <br> <a href="add_product.php" class="btn" style="margin-top: 1.5rem">Add Products</a></p>
