@@ -121,47 +121,50 @@
 
         <div class="main-container">
             <?php include '../components/admin_header.php'; ?>
-            <div class="form-container">
-                <div class="heading">
-                    <h1>Update Profile Details</h1>
-                    <img src="../images/seperator-img.png">
+            
+            <div class="update-profile">
+                <div class="form-container">
+                    <div class="heading">
+                        <h1>Update Profile Details</h1>
+                        <img src="../images/seperator-img.png">
+                    </div>
+                    <form action="" method="post" enctype="multipart/form-data" class="register">
+                        <div class="img-box">
+                            <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
+                        </div>
+                        <div class="flex">
+                            <div class="col">
+                                <div class="input-field">
+                                    <p>Your Name<span>*</span></p>
+                                    <input type="text" name="name" placeholder="<?= $fetch_profile['name']; ?>" class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>Your Email<span>*</span></p>
+                                    <input type="text" name="email" placeholder="<?= $fetch_profile['email']; ?>" class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>Select Pic<span>*</span></p>
+                                    <input type="file" name="image" accept="image/*" class="box">
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="input-field">
+                                    <p>Old Password<span>*</span></p>
+                                    <input type="password" name="old_pass" placeholder="Enter Your Old Password" class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>New Password<span>*</span></p>
+                                    <input type="password" name="new_pass" placeholder="Enter Your New Password" class="box">
+                                </div>
+                                <div class="input-field">
+                                    <p>Confirm Password<span>*</span></p>
+                                    <input type="password" name="cpass" placeholder="Confirm Your Password" class="box">
+                                </div>
+                            </div>
+                        </div>
+                        <input type="submit" name="submit" value="Update Profile" class="btn">
+                    </form>
                 </div>
-                <form action="" method="post" enctype="multipart/form-data" class="register">
-                    <div class="img-box">
-                        <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-                    </div>
-                    <div class="flex">
-                        <div class="col">
-                            <div class="input-field">
-                                <p>Your Name<span>*</span></p>
-                                <input type="text" name="name" placeholder="<?= $fetch_profile['name']; ?>" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Your Email<span>*</span></p>
-                                <input type="text" name="email" placeholder="<?= $fetch_profile['email']; ?>" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Select Pic<span>*</span></p>
-                                <input type="file" name="image" accept="image/*" class="box">
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="input-field">
-                                <p>Old Password<span>*</span></p>
-                                <input type="password" name="old_pass" placeholder="Enter Your Old Password" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>New Password<span>*</span></p>
-                                <input type="password" name="new_pass" placeholder="Enter Your New Password" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Confirm Password<span>*</span></p>
-                                <input type="password" name="cpass" placeholder="Confirm Your Password" class="box">
-                            </div>
-                        </div>
-                    </div>
-                    <input type="submit" name="submit" value="Update Profile" class="btn">
-                </form>
             </div>
         </div>
 
