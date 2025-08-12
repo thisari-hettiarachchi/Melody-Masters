@@ -84,7 +84,7 @@
                     <h1>Total Orders Placed</h1>
                     <img src="../images/seperator-img.png">
                 </div>
-                <div class="box_container">
+                <div class="box-container">
                     <?php
                        $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ?");
                        $select_orders->execute([$seller_id]);
@@ -106,19 +106,19 @@
                             <p>Payment Method: <span><?= $fetch_order['method']; ?></span></p>
                             <p>User Address: <span><?= $fetch_order['address']; ?></span></p>
                         </div>
+                        <form action="" method="post">
+                            <input type="hidden" name="order_id" value="<?= $fetch_order['order_id']; ?>">
+                            <select name="update_payment" class="update_payment" style="width:90%;">
+                                <option disabled selected><?= $fetch_order['payment_status']; ?></option>
+                                <option value="Pending">Pending</option>
+                                <option value="Order Delivered">Order Delivered</option>
+                            </select>
+                            <div class="flex-btn">
+                                <input type="submit" name="update_order" value="Update Payment" class="btn">
+                                <input type="submit" name="delete_order" value="Delete Order" class="btn">
+                            </div>
+                        </form>
                     </div>
-                    <form action="" method="post">
-                        <input type="hidden" name="order_id" value="<?= $fetch_order['order_id']; ?>">
-                        <select name="update_payment" class="box" style="width:90%;">
-                            <option disabled selected><?= $fetch_order['payment_status']; ?></option>
-                            <option value="Pending">Pending</option>
-                            <option value="Order Delivered">Order Delivered</option>
-                        </select>
-                        <div class="flex-btn">
-                            <input type="submit" name="update_order" value="Update Payment" class="btn">
-                            <input type="submit" name="delete_order" value="Delete Order" class="btn">
-                        </div>
-                    </form>
                     <?php
                             }
                         } else {

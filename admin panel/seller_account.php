@@ -42,31 +42,33 @@
                     <h1>Registered Sellers</h1>
                     <img src="../images/seperator-img.png">
                 </div>
-                <div class="box-container">
-                    <?php 
-                        $select_sellers = $conn->prepare("SELECT * FROM `sellers`");
-                        $select_sellers->execute(); 
+                <div class="user">
+                    <div class="box-container">
+                        <?php 
+                            $select_sellers = $conn->prepare("SELECT * FROM `sellers`");
+                            $select_sellers->execute(); 
 
-                        if ($select_sellers->rowCount() > 0) {
-                            while ($fetch_sellers = $select_sellers->fetch(PDO::FETCH_ASSOC)){
-                                $seller_id = $fetch_sellers['seller_id'];
-                    ?>
-                    <div class="box">
-                        <img src="../uploaded_files/<?= htmlspecialchars($fetch_sellers['image']); ?>" alt="Seller Image">
-                        <p>Seller Id: <span><?= htmlspecialchars($seller_id); ?></span></p>
-                        <p>Seller Name: <span><?= htmlspecialchars($fetch_sellers['name']); ?></span></p>
-                        <p>Seller Email: <span><?= htmlspecialchars($fetch_sellers['email']); ?></span></p>
-                    </div>
-                    <?php
+                            if ($select_sellers->rowCount() > 0) {
+                                while ($fetch_sellers = $select_sellers->fetch(PDO::FETCH_ASSOC)){
+                                    $seller_id = $fetch_sellers['seller_id'];
+                        ?>
+                        <div class="box">
+                            <img src="../uploaded_files/<?= htmlspecialchars($fetch_sellers['image']); ?>" alt="Seller Image">
+                            <p>Seller Id: <span><?= htmlspecialchars($seller_id); ?></span></p>
+                            <p>Seller Name: <span><?= htmlspecialchars($fetch_sellers['name']); ?></span></p>
+                            <p>Seller Email: <span><?= htmlspecialchars($fetch_sellers['email']); ?></span></p>
+                        </div>
+                        <?php
+                                }
+                            } else {
+                                echo '
+                                    <div class="empty">
+                                        <p>No Sellers Registered Yet!</p>
+                                    </div>
+                                ';
                             }
-                        } else {
-                            echo '
-                                <div class="empty">
-                                    <p>No Sellers Registered Yet!</p>
-                                </div>
-                            ';
-                        }
-                    ?>
+                        ?>
+                    </div>
                 </div>
             </section>
         </div>

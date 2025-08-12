@@ -100,7 +100,6 @@
                         </div>
                         <div class="price">Rs.<?= $fetch_products['price']; ?>/-</div>
                         <div class="content">
-                            <img src="../images/shape-19.png" class="shape">
                             <div class="title"><?= $fetch_products['name']; ?></div>
                             <div class="flex-btn">
                                 <a href="edit_product.php?id=<?= $fetch_products['product_id']; ?>" class="btn">Edit</a>

@@ -103,8 +103,9 @@
                         ?>
                         <h3><?= $number_of_deactive_products; ?></h3>
                         <p>Total Deactive Products</p>
-                        <a href="view_product.php" class="btn">Deactive Products</a>
+                        <a href="view_product.php?status=deactive" class="btn">View Deactive Products</a>
                     </div>
+
                     <div class="box">
                         <?php 
                             $select_users = $conn->prepare("SELECT * FROM `users`");
@@ -150,15 +151,16 @@
                         <a href="admin_order.php" class="btn">Confirm Orders</a>
                     </div>
                     <div class="box">
-                        <?php 
-                            $select_canceled_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ? AND status = ?");
-                            $select_canceled_orders->execute([$seller_id, 'canceled']); 
-                            $number_of_canceled_orders = $select_canceled_orders->rowCount();
-                        ?>
-                        <h3><?= $number_of_canceled_orders; ?></h3>
-                        <p>Total Canceled Orders</p>
-                        <a href="admin_order.php" class="btn">Canceled Orders</a>
-                    </div>
+    <?php 
+        $select_canceled_orders = $conn->prepare("SELECT * FROM `orders` WHERE seller_id = ? AND status = ?");
+        $select_canceled_orders->execute([$seller_id, 'canceled']); 
+        $number_of_canceled_orders = $select_canceled_orders->rowCount();
+    ?>
+    <h3><?= $number_of_canceled_orders; ?></h3>
+    <p>Total Canceled Orders</p>
+    <a href="admin_order.php?status=canceled" class="btn">View Canceled Orders</a>
+</div>
+
                 </div>
             </section>
         </div>

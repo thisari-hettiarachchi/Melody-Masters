@@ -42,32 +42,34 @@
                     <h1>Registerd Users</h1>
                     <img src="../images/seperator-img.png">
                 </div>
-                <div class="box-container">
-                    <?php 
-                        $select_users = $conn->prepare("SELECT * FROM `users`");
-                        $select_users->execute(); 
+                <div class="user">
+                    <div class="box-container">
+                        <?php 
+                            $select_users = $conn->prepare("SELECT * FROM `users`");
+                            $select_users->execute(); 
 
-                        if($select_users->rowCount() > 0) {
-                            while ($fetch_users = $select_users->fetch(PDO::FETCH_ASSOC)){
-                                $user_id = $fetch_users['user_id'];
-    
-                    ?>
-                    <div class="box">
-                        <img src="../uploaded_files/<?= $fetch_users['image'];?>">
-                        <p>User Id: <span><?= $user_id; ?></span></p>
-                        <p>User Name: <span><?= $fetch_users['name']; ?></span></p>
-                        <p>User Email: <span><?= $fetch_users['email']; ?></span></p>
-                    </div>
-                    <?php
+                            if($select_users->rowCount() > 0) {
+                                while ($fetch_users = $select_users->fetch(PDO::FETCH_ASSOC)){
+                                    $user_id = $fetch_users['user_id'];
+        
+                        ?>
+                        <div class="box">
+                            <img src="../uploaded_files/<?= $fetch_users['image'];?>">
+                            <p>User Id: <span><?= $user_id; ?></span></p>
+                            <p>User Name: <span><?= $fetch_users['name']; ?></span></p>
+                            <p>User Email: <span><?= $fetch_users['email']; ?></span></p>
+                        </div>
+                        <?php
+                                }
+                            }else{
+                                echo '
+                                    <div class="empty">
+                                        <p>No Users Registered Yet!</p>
+                                    </div>
+                                ';
                             }
-                        }else{
-                            echo '
-                                <div class="empty">
-                                    <p>No Users Registered Yet!</p>
-                                </div>
-                            ';
-                        }
-                    ?>
+                        ?>
+                    </div>
                 </div>
             </section>
         </div>

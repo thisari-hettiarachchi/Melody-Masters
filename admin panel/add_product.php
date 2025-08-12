@@ -89,7 +89,7 @@
         <div class="main-container">
             <?php include '../components/admin_header.php'; ?>
 
-            <section class="post-editor">
+            <section class="add-product">
                 <div class="heading">
                     <h1>Add Product</h1>
                     <img src="../images/seperator-img.png">
