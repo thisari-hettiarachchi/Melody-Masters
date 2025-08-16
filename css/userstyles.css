@@ -75,10 +75,12 @@ html {
     color: var(--main-color);
     padding: 2rem;
     text-align: center;
-    margin: 2.5rem auto;
+    margin-left: 20rem;
     width: 45vw;
     border-radius: 1rem;
+    display: block; 
 }
+
 
 .empty p {
     font-size: 1.2rem;
@@ -1407,7 +1409,6 @@ footer .bottom a {
 
 .products .box-container .box .flex-btn {
     justify-content: space-between;
-    margin-top: 1rem;
 }
 
 .products .box-container .box .flex-btn input {
