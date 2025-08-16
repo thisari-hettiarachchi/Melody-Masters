@@ -104,18 +104,16 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+
         <title>StepUpShoes - Edit Products</title>
+
         <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
+
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+        
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
-        <style>
-            .form-box { display: flex; gap: 2rem; margin-bottom: 1.5rem; }
-            .input-field { flex: 1; }
-            .product-image-box .image-row { display: flex; gap: 1rem; align-items: center; }
-            .product-image-box img { max-width: 150px; max-height: 150px; }
-            .flex-btn { display: flex; gap: 1rem; margin-top: 1rem; }
-        </style>
+        
     </head>
 
     <body>
