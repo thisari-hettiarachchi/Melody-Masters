@@ -1295,8 +1295,8 @@ header .right {
 
 .read-post form .status {
     border-radius: 0.5rem;
-    padding: 0.5rem 2rem;
-    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
     text-transform: uppercase;
     font-weight: 600;
     background-color: white;
@@ -1309,6 +1309,7 @@ header .right {
     height: auto;
     border-radius: 0.5rem;
     object-fit: contain;
+    border: 1px solid var(--accent-color, #7A1CAC);
 }
 
 .details-buttons-wrapper {
