@@ -1,5 +1,5 @@
-<?php 
-    
+<?php
+
     include 'components/connect.php';
 
     $user_id = null;
@@ -30,7 +30,7 @@
                 $insert_message->execute([$user_id, $name, $email, $subject, $message]);
 
                 if ($insert_message->rowCount() > 0) {
-                    $_SESSION['success_msg'] = "Message Sent Successfully";
+                    $_SESSION['success_msg'] = "Message Sent Successfully"; // store in session
                 } else {
                     $_SESSION['warning_msg'] = "Failed to Send Message"; 
                 }
@@ -38,8 +38,7 @@
                 $_SESSION['warning_msg'] = "Database Error: " . $e->getMessage(); 
             }
 
-            // Redirect to prevent duplicate submission
-            header("Location: " . $_SERVER['PHP_SELF']);
+            header("Location: " . $_SERVER['PHP_SELF']); // redirect
             exit;
         } else {
             $_SESSION['warning_msg'] = 'Please Login First';
@@ -47,10 +46,8 @@
             exit;
         }
     }
-
-
-
 ?>
+
 
 
 

@@ -90,9 +90,10 @@
                         <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
                         <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
                     </div>
+                    
                     <div class="flex-btn">
-                        <a href="checkout.php?get_id=<?= $fetch_products['product_id']?>" class="btn buy-now-btn" data-price="<?= $fetch_products['price']; ?>">Buy Now</a>
-                        <input type="number" name="qty" required min="1" value="1" max="99" maxlength="2" class="qty btn" data-product-id="<?= $fetch_products['product_id'] ?>">
+                        <button type="button" class="btn buy-now-btn" onclick="buyNow(<?= $fetch_products['product_id'] ?>)">Buy Now</button>
+                        <input type="number" name="qty" required min="1" value="1" max="99" maxlength="2" class="qty btn" data-product-id="<?= $fetch_products['product_id'] ?>" id="qty_<?= $fetch_products['product_id'] ?>">
                     </div>
                 </form>
             <?php
@@ -107,9 +108,17 @@
     }
     ?>
 
+    <script>
+        function buyNow(productId) {
+            const qtyInput = document.getElementById('qty_' + productId);
+            const qty = qtyInput.value;
+            window.location.href = 'checkout.php?get_id=' + productId + '&qty=' + qty;
+        }
+    </script>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
     <script src="js/adminscript.js"></script>
-    <script src="js/user-script.js"></script>
+    <script src="js/user.js"></script>
 
     <?php include('components/footer.php'); ?>
     <?php include('components/alert.php'); ?>

@@ -16,11 +16,12 @@
         }
     }
 
-    
-    // Handle subscription
-    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
-        $email = $_POST['email'];
+    $success_msg = [];
+    $warning_msg = [];
 
+    // Handle subscription
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email']) && !isset($_POST['unsubscribe'])) {
+        $email = trim($_POST['email']);
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $check_subscription = $conn->prepare("SELECT * FROM newsletter WHERE email = ?");
             $check_subscription->execute([$email]);
@@ -28,12 +29,10 @@
             if ($check_subscription->rowCount() > 0) {
                 $update_subscription = $conn->prepare("UPDATE newsletter SET status = 'subscribed' WHERE email = ?");
                 $update_subscription->execute([$email]);
-
                 $success_msg[] = "Thank you for subscribing!";
             } else {
                 $insert_subscription = $conn->prepare("INSERT INTO newsletter (user_id, email, status) VALUES (?, ?, 'subscribed')");
                 $insert_subscription->execute([$user_id, $email]);
-
                 $success_msg[] = "Thank you for subscribing!";
             }
         } else {
@@ -41,12 +40,17 @@
         }
     }
 
-    if (isset($_POST['unsubscribe'])) {
-        $update_newsletter = $conn->prepare("UPDATE `newsletter` SET status = 'unsubscribed' WHERE email = ?");
+    // Handle unsubscription
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe'])) {
+        $update_newsletter = $conn->prepare("UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?");
         $update_newsletter->execute([$email]);
-
         $success_msg[] = "You have been unsubscribed.";
     }
+
+    // Check subscription status
+    $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
+    $query->execute([$email]);
+    $is_subscribed = $query->rowCount() > 0;
 ?>
 
 <div class="newsletter">
@@ -57,28 +61,25 @@
         Be the first to know about new products, special promotions, and much more. Don't miss out. <br>
         Subscribe Today and Join Our Community</p>
 
-        <?php 
-        $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
-        $query->execute([$email]);
+        <?php if (!empty($warning_msg)): ?>
+            <p class="warning"><?php echo implode('<br>', $warning_msg); ?></p>
+        <?php endif; ?>
 
-        if ($query->rowCount() > 0) { 
-            ?>
-            <p class="success"><?php echo implode('<br>', $success_msg); ?></p>
-            <a href="#" class="btn" style="line-height: 3"><i class='bx bxs-bell-ring' ></i> Already Subscribed</a>
+        <?php if ($is_subscribed): ?>
+            <p class="success"><?php echo !empty($success_msg) ? implode('<br>', $success_msg) : 'You are already subscribed!'; ?></p>
+            <a href="#" class="btn" style="line-height: 3"><i class='bx bxs-bell-ring'></i> Already Subscribed</a>
             <form method="POST" action="">
-                <input type="hidden" name="email" value="<?php echo $email; ?>">
+                <input type="hidden" name="email" value="<?= htmlspecialchars($email); ?>">
                 <button type="submit" name="unsubscribe" class="btn">Unsubscribe</button>
             </form>
-        <?php 
-        } else { 
-            ?>
+        <?php else: ?>
             <form method="POST" action="">
                 <div class="input-field">
-                    <input type="email" name="email" placeholder="Enter your E-mail" required>
-                    <button class="btn" type="submit"><i class='bx bxs-bell bx-tada' ></i> Subscribe</button>
+                    <input type="email" name="email" placeholder="Enter your E-mail" value="<?= htmlspecialchars($email); ?>" required>
+                    <button class="btn" type="submit"><i class='bx bxs-bell bx-tada'></i> Subscribe</button>
                 </div>
             </form>
-        <?php } ?>
+        <?php endif; ?>
 
         <p>No ads, No trials, No commitment</p>
         <div class="box-container">
@@ -100,13 +101,10 @@
     </div>
 </div>
 
-
-
-
 <footer>
     <div class="content">
         <div class="box">
-            <img src="images/logonew.png">
+            <img src="images/logonew.png" alt="Logo">
         </div>
         <div class="box">
             <h3>My Account</h3>
@@ -151,7 +149,7 @@
 
         <div class="app">
             <h3>Download Our App</h3> <br>
-            <img src="images/app.png">
+            <img src="images/app.png" alt="App Download">
         </div>
     </div>
 
