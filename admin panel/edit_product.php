@@ -1,30 +1,22 @@
 <?php 
-
     include '../components/connect.php';
-
     session_start();
 
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email'];
-
-        $stmt = $conn->prepare("SELECT seller_id FROM sellers WHERE email = ?");
-        $stmt->execute([$email]);
-        $seller = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($seller) {
-            $seller_id = $seller['seller_id'];
-        } else {
-            $seller_id = null;
-        }
-    } else {
+    if (!isset($_SESSION['email'])) {
         header("Location: login.php");
         exit();
     }
-    
-    //update details
+
+    $email = $_SESSION['email'];
+    $stmt = $conn->prepare("SELECT seller_id, name FROM sellers WHERE email = ?");
+    $stmt->execute([$email]);
+    $seller = $stmt->fetch(PDO::FETCH_ASSOC);
+    $seller_id = $seller['seller_id'];
+    $seller_name = $seller['name'] ?? 'Admin';
+
     if (isset($_POST['update'])) {
         $product_id = $_POST['product_id'] ?? null;
         $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
@@ -35,14 +27,12 @@
         $sizes = htmlspecialchars($_POST['sizes'], ENT_QUOTES, 'UTF-8');
         $status = htmlspecialchars($_POST['status'], ENT_QUOTES, 'UTF-8');
         $colors = htmlspecialchars($_POST['colors'], ENT_QUOTES, 'UTF-8');
-        
 
         $update_product = $conn->prepare(
-            "UPDATE `product` SET name = ?, price = ?, category = ?, brand = ?, stock = ?, status = ?, sizes = ?, colors = ? WHERE product_id = ? AND seller_id = ?"
+            "UPDATE `product` SET name = ?, price = ?, category = ?, brand = ?, stock = ?, status = ?, sizes = ?, colors = ? WHERE product_id = ?"
         );        
-        $update_product->execute([$name, $price, $category, $brand, $stock, $status, $sizes, $colors, $product_id, $seller_id]);
+        $update_product->execute([$name, $price, $category, $brand, $stock, $status, $sizes, $colors, $product_id]);
 
-        
         $old_image = $_POST['old_img'];
         $image = $_FILES['image']['name'];
         $image_tmp_name = $_FILES['image']['tmp_name'];
@@ -54,8 +44,8 @@
             } else {
                 move_uploaded_file($image_tmp_name, $image_folder);
 
-                $update_image = $conn->prepare("UPDATE `product` SET image = ? WHERE product_id = ? AND seller_id = ?");
-                $update_image->execute([$image, $product_id, $seller_id]);
+                $update_image = $conn->prepare("UPDATE `product` SET image = ? WHERE product_id = ?");
+                $update_image->execute([$image, $product_id]);
 
                 if (!empty($old_image) && file_exists('../uploaded_files/' . $old_image)) {
                     unlink('../uploaded_files/' . $old_image);
@@ -66,85 +56,69 @@
         $success_msg[] = 'Product details updated successfully.';
     }
 
-    // delete product
     if (isset($_POST['delete'])) {
         $product_id = $_POST['product_id'];
         $product_id = filter_var($product_id, FILTER_SANITIZE_NUMBER_INT);
 
-        $check_product = $conn->prepare('SELECT * FROM product WHERE product_id = ? AND seller_id = ?');
-        $check_product->execute([$product_id, $seller_id]);
+        $check_product = $conn->prepare('SELECT * FROM product WHERE product_id = ?');
+        $check_product->execute([$product_id]);
         $product = $check_product->fetch(PDO::FETCH_ASSOC);
 
         if ($product) {
-            if (!empty($product['image'])) {
-                $image_path = "../uploaded_files/" . $product['image'];
-                
-                if (file_exists($image_path)) {
-                    unlink($image_path);
-                }
+            if (!empty($product['image']) && file_exists('../uploaded_files/' . $product['image'])) {
+                unlink('../uploaded_files/' . $product['image']);
             }
 
-            $delete_product = $conn->prepare('DELETE FROM product WHERE product_id = ? AND seller_id = ?');
-            $delete_product->execute([$product_id, $seller_id]);
+            $delete_product = $conn->prepare('DELETE FROM product WHERE product_id = ?');
+            $delete_product->execute([$product_id]);
 
             $success_msg[] = 'Product deleted successfully.';
         } else {
-            $error_msg[] = 'You are not authorized to delete this product.';
+            $error_msg[] = 'Product not found.';
         }
     }
 
-    // delete image
     if (isset($_POST['delete_image'])) {
         $product_id = $_POST['product_id'];
         $product_id = filter_var($product_id, FILTER_SANITIZE_NUMBER_INT);
 
-        $select_product = $conn->prepare('SELECT * FROM product WHERE product_id = ? AND seller_id = ?');
-        $select_product->execute([$product_id, $seller_id]);
+        $select_product = $conn->prepare('SELECT * FROM product WHERE product_id = ?');
+        $select_product->execute([$product_id]);
         $product = $select_product->fetch(PDO::FETCH_ASSOC);
 
-        if ($product) {
-            if (!empty($product['image'])) {
-                $image_path = "../uploaded_files/" . $product['image'];
+        if ($product && !empty($product['image']) && file_exists('../uploaded_files/' . $product['image'])) {
+            unlink('../uploaded_files/' . $product['image']);
 
-                if (file_exists($image_path)) {
-                    unlink($image_path);
-                }
+            $update_image = $conn->prepare('UPDATE product SET image = NULL WHERE product_id = ?');
+            $update_image->execute([$product_id]);
 
-                $update_image = $conn->prepare('UPDATE product SET image = ? WHERE product_id = ? AND seller_id = ?');
-                $update_image->execute([NULL, $product_id, $seller_id]);
-
-                $success_msg[] = 'Image deleted successfully.';
-            } else {
-                $error_msg[] = 'No image to delete.';
-            }
+            $success_msg[] = 'Image deleted successfully.';
         } else {
-            $error_msg[] = 'Product not found or unauthorized access.';
+            $error_msg[] = 'No image to delete.';
         }
     }
 ?>
 
-
 <!DOCTYPE html>
 <html>
     <head>
-
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <title>StepUpShoes - Edit Products Page</title>
-
+        <title>StepUpShoes - Edit Products</title>
         <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
-        
         <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
-
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
-
+        <style>
+            .form-box { display: flex; gap: 2rem; margin-bottom: 1.5rem; }
+            .input-field { flex: 1; }
+            .product-image-box .image-row { display: flex; gap: 1rem; align-items: center; }
+            .product-image-box img { max-width: 150px; max-height: 150px; }
+            .flex-btn { display: flex; gap: 1rem; margin-top: 1rem; }
+        </style>
     </head>
 
     <body>
-
         <div class="main-container">
             <?php include '../components/admin_header.php'; ?>
             <section class="post-editor">
@@ -154,18 +128,17 @@
                 </div>
                 <div class="box-container">
                     <?php 
-                        $product_id = $_GET['product_id'];
-                        $select_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ?");
-                        $select_products->execute([$seller_id]);
+                    $select_products = $conn->prepare("SELECT * FROM `product` ORDER BY product_id DESC");
+                    $select_products->execute();
 
-                        if ($select_products->rowCount() > 0) {
-                            while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
-
+                    if ($select_products->rowCount() > 0) {
+                        while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
                     ?>
                     <div class="form-container">
                         <form action="" method="post" enctype="multipart/form-data" class="box">
                             <input type="hidden" name="old_img" value="<?= $fetch_products['image']; ?>">
                             <input type="hidden" name="product_id" value="<?= $fetch_products['product_id']; ?>">
+
                             <div class="form-box">
                                 <div class="input-field">
                                     <p>Product Status<span>*</span></p>
@@ -180,67 +153,66 @@
                                     <input type="text" name="name" value="<?= $fetch_products['name']; ?>" class="box">
                                 </div>
                             </div>
+
                             <div class="form-box">
                                 <div class="input-field">
                                     <p>Product Price <span>*</span></p>
-                                    <input type="number" name="price" value="<?= $fetch_products['price']; ?>" maxlength="100" placeholder="Add product price" required class="box">
+                                    <input type="number" name="price" value="<?= $fetch_products['price']; ?>" placeholder="Add product price" required class="box">
                                 </div>
                                 <div class="input-field">
                                     <p>Product Stock <span>*</span></p>
-                                    <input type="number" name="stock" value="<?= $fetch_products['stock']; ?>" maxlength="10" min="0" max="999999999" placeholder="Add product stock" required class="box">
+                                    <input type="number" name="stock" value="<?= $fetch_products['stock']; ?>" min="0" max="999999999" placeholder="Add product stock" required class="box">
                                 </div>
                             </div>
+
                             <div class="form-box">
                                 <div class="input-field">
                                     <p>Product Category <span>*</span></p>
-                                    <input type="text" name="category" value="<?= $fetch_products['category']; ?>" maxlength="100" placeholder="Add product category" required class="box">
+                                    <input type="text" name="category" value="<?= $fetch_products['category']; ?>" placeholder="Add product category" required class="box">
                                 </div>
                                 <div class="input-field">
                                     <p>Product Brand <span>*</span></p>
-                                    <input type="text" name="brand" value="<?= $fetch_products['brand']; ?>" maxlength="100" placeholder="Add product brand" required class="box">
+                                    <input type="text" name="brand" value="<?= $fetch_products['brand']; ?>" placeholder="Add product brand" required class="box">
                                 </div>
                             </div>
+
                             <div class="form-box">
                                 <div class="input-field">
                                     <p>Available Sizes <span>*</span></p>
-                                    <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box" value="<?= htmlspecialchars($fetch_products['sizes'] ?? ''); ?>">
+                                    <input type="text" name="sizes" value="<?= htmlspecialchars($fetch_products['sizes'] ?? ''); ?>" placeholder="Add available sizes" required class="box">
                                 </div>
                                 <div class="input-field">
                                     <p>Available Colors <span>*</span></p>
-                                    <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box" value="<?= htmlspecialchars($fetch_products['colors'] ?? ''); ?>">
+                                    <input type="text" name="colors" value="<?= htmlspecialchars($fetch_products['colors'] ?? ''); ?>" placeholder="Add available colors" required class="box">
                                 </div>
                             </div>
+
                             <div class="input-field product-image-box">
                                 <p>Product Image<span>*</span></p>
                                 <div class="image-row">
                                     <input type="file" name="image" accept="image/*" class="box">
-                                    <?php if ($fetch_products['image'] != '') { ?>
+                                    <?php if ($fetch_products['image'] != ''): ?>
                                         <img src="../uploaded_files/<?= $fetch_products['image']; ?>" class="image">
-                                    <?php } ?>
+                                    <?php endif; ?>
                                 </div>
-                                <?php if ($fetch_products['image'] != '') { ?>
+                                <?php if ($fetch_products['image'] != ''): ?>
                                     <div class="flex-btn">
-                                        <input type="submit" name="delete_image" class="btn" value="delete image">
+                                        <input type="submit" name="delete_image" class="btn" value="Delete Image">
                                         <input type="button" class="btn" value="Go Back" onclick="window.location.href='view_product.php'">
                                     </div>
-                                <?php } ?>
+                                <?php endif; ?>
                             </div>
+
                             <div class="flex-btn">
-                                <input type="submit" name="update" value="update product" class="btn">
-                                <input type="submit" name="delete_post" value="delete product" class="btn">
+                                <input type="submit" name="update" value="Update Product" class="btn">
+                                <input type="submit" name="delete" value="Delete Product" class="btn" onclick="return confirm('Delete this product?');">
                             </div>
                         </form>
                     </div>
-
-                    </div>
-
                     <?php 
                         }
                     } else {
-                        echo '
-                        <div class="empty">
-                            <p>No products added yet! <br> <a href="add_product.php" class="btn" style="margin-top: 1.5rem">Add Products</a></p>
-                        </div>';
+                        echo '<div class="empty"><p>No products added yet! <br> <a href="add_product.php" class="btn" style="margin-top: 1.5rem">Add Products</a></p></div>';
                     }
                     ?>
                 </div>
@@ -248,11 +220,7 @@
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
         <script src="../js/admin.js"></script>
-
         <?php include('../components/alert.php'); ?>
-
     </body>
-    
 </html>

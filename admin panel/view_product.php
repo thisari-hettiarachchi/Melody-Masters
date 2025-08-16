@@ -84,8 +84,10 @@
                 </div>
                 <div class="box-container">
                     <?php 
-                    $select_products = $conn->prepare("SELECT * FROM `product` WHERE seller_id = ?");
-                    $select_products->execute([$seller_id]);
+                        $select_products = $conn->prepare("SELECT * FROM `product` ORDER BY product_id DESC");
+                        $select_products->execute();
+
+
 
                     if ($select_products->rowCount() > 0) {
                         while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
