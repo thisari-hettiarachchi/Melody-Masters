@@ -122,13 +122,11 @@
                                 <?= $product['name']; ?>
                             </div>
 
-                            <div class="category">
-                                <?= $product['category']; ?>
+                            <div class="product-more-info">
+                                Category: <?= htmlspecialchars($product['category']); ?> | 
+                                Brand: <?= htmlspecialchars($product['brand']); ?>
                             </div>
 
-                            <div class="brand">
-                                <?= $product['brand']; ?>
-                            </div>
 
                             <div class="flex-btn">
                                 <a href="edit_product.php?id=<?= $product['product_id']; ?>" class="btn">Edit</a>
