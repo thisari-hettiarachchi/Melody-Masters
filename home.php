@@ -91,15 +91,15 @@
                         <?php } ?>
 
                     <div class="content">
-                        <img src="images/shape-19.png" alt="" class="shape">
                         <h3 class="name"><?= $fetch_products['name']; ?></h3>
                         <div class="button">
-                            <div>
+                            <div class="button-row">
                                 <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
                                 <button type="submit" name="add_to_wishlist"><i class="bx bx-heart"></i></button>
                                 <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
                             </div>
                         </div>
+
                         <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
                         <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
                     </div>
