@@ -90,14 +90,20 @@
                             <label>Size:</label>
                             <div class="size-options">
                                 <?php
-                                $size_list = explode(",", $fetch_products['sizes']);
-                                foreach ($size_list as $index => $size) {
-                                    $size = trim($size);
-                                    echo '
-                                        <input type="radio" name="size" id="size' . $index . '" value="' . $size . '" required>
-                                        <label for="size' . $index . '" class="size-box">' . $size . '</label>
-                                    ';
-                                }
+                                    $size_list = !empty($fetch_products['sizes']) ? explode(",", $fetch_products['sizes']) : [];
+                                    if (!empty($size_list)) {
+                                        foreach ($size_list as $index => $size) {
+                                            $size = trim($size);
+                                            if ($size !== '') {
+                                                echo '
+                                                    <input type="radio" name="size" id="size' . $index . '" value="' . $size . '" required>
+                                                    <label for="size' . $index . '" class="size-box">' . $size . '</label>
+                                                ';
+                                            }
+                                        }
+                                    } else {
+                                        echo '<p>No sizes available</p>';
+                                    }
                                 ?>
                             </div>
                         </div>
@@ -106,14 +112,20 @@
                             <label>Color:</label>
                             <div class="color-options">
                                 <?php
-                                $color_list = explode(",", $fetch_products['colors']);
-                                foreach ($color_list as $i => $color) {
-                                    $hex = trim($color);
-                                    echo '
-                                        <input type="radio" name="color" id="color' . $i . '" value="' . $hex . '" required>
-                                        <label for="color' . $i . '" class="color-circle" style="background-color: ' . $hex . ';"></label>
-                                    ';
-                                }
+                                    $color_list = !empty($fetch_products['colors']) ? explode(",", $fetch_products['colors']) : [];
+                                    if (!empty($color_list)) {
+                                        foreach ($color_list as $i => $color) {
+                                            $hex = trim($color);
+                                            if ($hex !== '') {
+                                                echo '
+                                                    <input type="radio" name="color" id="color' . $i . '" value="' . $hex . '" required>
+                                                    <label for="color' . $i . '" class="color-circle" style="background-color: ' . $hex . ';"></label>
+                                                ';
+                                            }
+                                        }
+                                    } else {
+                                        echo '<p>No colors available</p>';
+                                    }
                                 ?>
                             </div>
                         </div>

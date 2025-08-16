@@ -202,11 +202,11 @@
                             <div class="form-box">
                                 <div class="input-field">
                                     <p>Available Sizes <span>*</span></p>
-                                    <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box">
+                                    <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box" value="<?= htmlspecialchars($fetch_products['sizes'] ?? ''); ?>">
                                 </div>
                                 <div class="input-field">
                                     <p>Available Colors <span>*</span></p>
-                                    <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box">
+                                    <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box" value="<?= htmlspecialchars($fetch_products['colors'] ?? ''); ?>">
                                 </div>
                             </div>
                             <div class="input-field">
