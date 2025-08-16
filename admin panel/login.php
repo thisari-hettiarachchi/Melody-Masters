@@ -1,34 +1,39 @@
 <?php 
-include '../components/connect.php';
+    include '../components/connect.php';
 
-session_start();
+    session_start();
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-    $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
-    $error_msg = [];
+    if (!isset($_SESSION['email'])) {
+        header("Location: login.php");
+        exit();
+    }
 
-    if (empty($email) || empty($pass)) {
-        $error_msg[] = "Please fill both email and password.";
-    } else {
-        $sql = "SELECT email, password FROM sellers WHERE email = :email";
-        $stmt = $conn->prepare($sql);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->execute();
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $email = isset($_POST['email']) ? trim($_POST['email']) : '';
+        $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
+        $error_msg = [];
 
-        if ($stmt->rowCount() > 0) {
-            $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            
-            if ($pass === $row['password']) {
-                $_SESSION['email'] = $row['email'];
-                header("Location: dashboard.php");
-                exit();
-            } else {
-                $error_msg[] = "Invalid password. Please try again.";
-            }
+        if (empty($email) || empty($pass)) {
+            $error_msg[] = "Please fill both email and password.";
         } else {
-            $warning_msg[] = "Email not found. Please register.";
-        }
+            $sql = "SELECT email, password FROM sellers WHERE email = :email";
+            $stmt = $conn->prepare($sql);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                $row = $stmt->fetch(PDO::FETCH_ASSOC);
+                
+                if (password_verify($pass, $row['password'])) {
+                    $_SESSION['email'] = $row['email'];
+                    header("Location: dashboard.php");
+                    exit();
+                } else {
+                    $error_msg[] = "Invalid password. Please try again.";
+                }
+            } else {
+                $warning_msg[] = "Email not found. Please register.";
+            }
     }
 
     if (isset($_COOKIE['email'])) {
@@ -36,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } else {
         echo "Cookie not set";
     }
+
     
 }
 ?>
