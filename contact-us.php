@@ -1,56 +1,58 @@
 <?php 
+    
     include 'components/connect.php';
 
     $user_id = null;
+    $user_email = '';
 
     if (isset($_COOKIE['email'])) {
-        $email = $_COOKIE['email'];
+        $user_email = $_COOKIE['email'];
 
         $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-        $query->execute([$email]);
+        $query->execute([$user_email]);
 
         if ($query->rowCount() > 0) {
             $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
             $user_id = $fetch_user['user_id'];
         }
     }
-    
+
     if (isset($_POST['send_message'])) {
         if (!empty($user_id)) {
-            $message_id = uniqid();
             $name = htmlspecialchars($_POST['name']);
-            $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+            $email = $user_email; 
             $subject = htmlspecialchars($_POST['subject']);
             $message = htmlspecialchars($_POST['message']);
 
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $warning_msg[] = 'Invalid email address';
-            } else {
-                $verify_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ? AND subject = ?");
-                $verify_message->execute([$user_id, $subject]);
+            $insert_message = $conn->prepare("INSERT INTO `message` (user_id, name, email, subject, message) VALUES(?, ?, ?, ?, ?)");
 
-                if ($verify_message->rowCount() > 0) {
-                    $warning_msg[] = 'Message with this subject already exists';
+            try {   
+                $insert_message->execute([$user_id, $name, $email, $subject, $message]);
+
+                if ($insert_message->rowCount() > 0) {
+                    $_SESSION['success_msg'] = "Message Sent Successfully";
                 } else {
-                    $insert_message = $conn->prepare("INSERT INTO `message` (message_id, user_id, name, email, subject, message) VALUES(?, ?, ?, ?, ?, ?)");
-                    try {  
-                        $insert_message->execute([$message_id, $user_id, $name, $email, $subject, $message]);
-
-                        if ($insert_message->rowCount() > 0) {
-                            $success_msg[] = "Message Sent Successfully";
-                        } else {
-                            $warning_msg[] = "Failed to Send Message"; 
-                        }
-                    } catch (PDOException $e) {
-                        $warning_msg[] = "Database Error: " . $e->getMessage(); 
-                    }
+                    $_SESSION['warning_msg'] = "Failed to Send Message"; 
                 }
+            } catch (PDOException $e) {
+                $_SESSION['warning_msg'] = "Database Error: " . $e->getMessage(); 
             }
+
+            // Redirect to prevent duplicate submission
+            header("Location: " . $_SERVER['PHP_SELF']);
+            exit;
         } else {
-            $warning_msg[] = 'Please Login First';
+            $_SESSION['warning_msg'] = 'Please Login First';
+            header("Location: " . $_SERVER['PHP_SELF']);
+            exit;
         }
     }
+
+
+
 ?>
+
+
 
 
 <!DOCTYPE html>
@@ -158,7 +160,7 @@
                         </div>
                         <div class="input-field">
                             <label>Email<sup>*</sup></label>
-                            <input type="text" class="box" name="email" required placeholder="Enter your email">
+                            <input type="text" class="box" name="email" value="<?= htmlspecialchars($user_email); ?>" readonly>
                         </div>
                         <div class="input-field">
                             <label>Subject<sup>*</sup></label>
