@@ -166,18 +166,19 @@
                         <form action="" method="post" enctype="multipart/form-data" class="box">
                             <input type="hidden" name="old_img" value="<?= $fetch_products['image']; ?>">
                             <input type="hidden" name="product_id" value="<?= $fetch_products['product_id']; ?>">
-
-                            <div class="input-field">
-                                <p>Product Status<span>*</span></p>
-                                <select name="status" class="box">
-                                    <option value="<?= $fetch_products['status']; ?>" selected><?= $fetch_products['status'] ?></option>
-                                    <option value="active">Active</option>
-                                    <option value="deactive">Deactive</option>
-                                </select>
-                            </div>
-                            <div class="input-field">
-                                <p>Product Name<span>*</span></p>
-                                <input type="text" name="name" value="<?= $fetch_products['name']; ?>" class="box">
+                            <div class="form-box">
+                                <div class="input-field">
+                                    <p>Product Status<span>*</span></p>
+                                    <select name="status" class="box">
+                                        <option value="<?= $fetch_products['status']; ?>" selected><?= $fetch_products['status'] ?></option>
+                                        <option value="active">Active</option>
+                                        <option value="deactive">Deactive</option>
+                                    </select>
+                                </div>
+                                <div class="input-field">
+                                    <p>Product Name<span>*</span></p>
+                                    <input type="text" name="name" value="<?= $fetch_products['name']; ?>" class="box">
+                                </div>
                             </div>
                             <div class="form-box">
                                 <div class="input-field">
@@ -209,14 +210,18 @@
                                     <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box" value="<?= htmlspecialchars($fetch_products['colors'] ?? ''); ?>">
                                 </div>
                             </div>
-                            <div class="input-field">
+                            <div class="input-field product-image-box">
                                 <p>Product Image<span>*</span></p>
-                                <input type="file" name="image" accept="image/*" class="box">
+                                <div class="image-row">
+                                    <input type="file" name="image" accept="image/*" class="box">
+                                    <?php if ($fetch_products['image'] != '') { ?>
+                                        <img src="../uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                                    <?php } ?>
+                                </div>
                                 <?php if ($fetch_products['image'] != '') { ?>
-                                    <img src="../uploaded_files/<?= $fetch_products['image']; ?>" class="image">
                                     <div class="flex-btn">
                                         <input type="submit" name="delete_image" class="btn" value="delete image">
-                                        <a href="view_product.php" class="btn">Go Back</a>
+                                        <input type="button" class="btn" value="Go Back" onclick="window.location.href='view_product.php'">
                                     </div>
                                 <?php } ?>
                             </div>
@@ -225,6 +230,8 @@
                                 <input type="submit" name="delete_post" value="delete product" class="btn">
                             </div>
                         </form>
+                    </div>
+
                     </div>
 
                     <?php 
