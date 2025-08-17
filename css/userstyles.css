@@ -1137,136 +1137,292 @@ header .logo:hover img {
 
 
 
+/* Footer */
+
 footer {
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
+    position: relative;
+    background: linear-gradient(135deg, #902be4 0%, #e9ecef 25%, var(--accent-light) 50%, var(--accent-light) 75%, var(--accent-color) 100%);
     width: 100%;
+    color: var(--text-dark);
+    overflow: hidden;
+    padding: 2rem 0;
+}
+
+.floating-circles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 20s infinite linear;
+}
+
+.circle:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    background: rgba(99, 10, 146, 0.2);
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+}
+
+.circle:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    background: rgba(99, 10, 146, 0.2);
+    left: 20%;
+    animation-delay: -5s;
+    animation-duration: 30s;
+}
+
+.circle:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    background: rgba(99, 10, 146, 0.2);
+    left: 35%;
+    animation-delay: -10s;
+    animation-duration: 22s;
+}
+
+.circle:nth-child(4) {
+    width: 100px;
+    height: 100px;
+    background: rgba(99, 10, 146, 0.2);
+    left: 50%;
+    animation-delay: -15s;
+    animation-duration: 28s;
+}
+
+.circle:nth-child(5) {
+    width: 150px;
+    height: 150px;
+    background: rgba(99, 10, 146, 0.2);
+    left: 70%;
+    animation-delay: -20s;
+    animation-duration: 35s;
+}
+
+.circle:nth-child(6) {
+    width: 90px;
+    height: 90px;
+    background: rgba(99, 10, 146, 0.2);
+    left: 85%;
+    animation-delay: -8s;
+    animation-duration: 26s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 footer .content {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    align-items: center;
-    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 0 2rem;
 }
 
 footer .content .box {
-    margin: 1rem;
-    line-height: 1.7;
+    line-height: 1.8;
+    transition: var(--transition);
+}
+
+footer .content .box:hover {
+    transform: translateY(-5px);
 }
 
 footer .content .box img {
     width: 200px;
+    filter: brightness(1.2);
+    transition: var(--transition);
 }
 
-footer .content .box .btn {
-    text-align: center;
-    padding: .5rem;
-}
-
-footer .content .box .btn:hover {
-    color: #fff;
+footer .content .box img:hover {
+    transform: scale(1.05);
 }
 
 footer .content .box h3 {
     text-transform: capitalize;
-    margin-bottom: .5rem;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--main-color);
+    position: relative;
+}
+
+footer .content .box h3::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--accent-color);
 }
 
 footer .content .box a {
     font-size: 16px;
     display: block;
-    color: #000;
+    color: var(--text-dark);
     text-transform: capitalize;
+    text-decoration: none;
+    padding: 0.3rem 0.5rem;
+    transition: var(--transition);
+    border-radius: 5px;
 }
 
 footer .content .box a:hover {
     color: var(--main-color);
-    text-decoration: underline;
-    /* Accessibility */
+    transform: translateX(10px);
+    background: rgba(122, 28, 172, 0.1);
+    padding-left: 1rem;
 }
 
 footer .content .box i {
-    margin-right: .5rem;
+    margin-right: 0.8rem;
+    transition: var(--transition);
+}
+
+footer .content .box a:hover i {
+    color: var(--main-color);
+    transform: scale(1.2);
 }
 
 footer .content .box p {
-    line-height: 1.5;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
 }
 
-footer .content .box .icons {
-    margin-top: 1rem;
-}
+footer .content .box .icons { 
+    margin-top: 1.5rem; 
+    display: flex; 
+    gap: 1rem; 
+} 
 
-footer .content .box .icons i {
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
-    text-align: center;
+footer .content .box .icons i { 
+    width: 45px; 
+    height: 45px; 
+    line-height: 45px; 
+    text-align: center; 
     border-radius: 50%;
-    background-color: var(--red-opacity);
-    border: 1px solid var(--main-color);
-    color: var(--main-color);
-    cursor: pointer;
+    background: rgba(122, 28, 172, 0.1); 
+    border: 2px solid var(--accent-color); 
+    color: var(--accent-color); 
+    cursor: pointer; 
+    transition: var(--transition); 
+    backdrop-filter: var(--backdrop-filter); 
+} 
+
+footer .content .box .icons i:hover { 
+    background: var(--accent-color); 
+    color: white; 
+    transform: translateY(-3px) scale(1.1); 
+    box-shadow: 0 10px 20px rgba(122, 28, 172, 0.3); 
 }
 
 footer .extra {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    align-items: center;
-    justify-content: center;
+    gap: 2rem;
+    margin: 2rem;
 }
 
-footer .payment {
-    margin-left: 1rem;
-    margin-top: 2rem;
-    display: block;
-}
-
-footer .payment img {
-    margin-top: 0.5rem;
-    width: 300px;
-    height: auto;
-}
-
+footer .payment,
 footer .app {
-    margin-top: 2rem;
+    text-align: center;
 }
 
+footer .payment h3,
+footer .app h3 {
+    color: var(--main-color);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+footer .payment img,
 footer .app img {
     width: 300px;
     height: auto;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    opacity: 0.9;
 }
 
-footer .des {
-    margin-top: 1rem;
-    margin-left: 1rem;
-    margin-right: 1rem;
-}
-
-footer .des h4 {
-    text-transform: capitalize;
-}
-
-footer .des .p {
-    margin-top: 1rem;
+footer .payment img:hover,
+footer .app img:hover {
+    transform: scale(1.02);
+    opacity: 1;
+    box-shadow: var(--box-shadow);
 }
 
 footer .bottom {
-    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    padding: 2rem;
-    border-top: 1px solid #000;
-    line-height: 2;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin: 0;
+}
+
+footer .bottom p {
+    color: var(--text-dark);
 }
 
 footer .bottom a {
     text-transform: capitalize;
-    color: #000;
+    color: var(--main-color);
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--accent-color);
+    border-radius: 25px;
+    transition: var(--transition);
+    font-weight: 500;
 }
+
+footer .bottom a:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(122, 28, 172, 0.4);
+}
+
+        
+            
+            
+
+
+
+
+
 
 
 

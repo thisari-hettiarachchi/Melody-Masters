@@ -102,6 +102,16 @@
 </div>
 
 <footer>
+        
+    <div class="floating-circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
     <div class="content">
         <div class="box">
             <img src="images/logonew.png" alt="Logo">
@@ -116,7 +126,7 @@
         <div class="box">
             <h3>Information</h3>
             <a href=""><i class="bx bx-chevron-right"></i>About Us</a>
-            <a href=""><i class="bx bx-chevron-right"></i>Deliver Information</a>
+            <a href=""><i class="bx bx-chevron-right"></i>Delivery Information</a>
             <a href=""><i class="bx bx-chevron-right"></i>Privacy Policy</a>
             <a href=""><i class="bx bx-chevron-right"></i>Terms & Conditions</a>
         </div>
@@ -141,14 +151,13 @@
         </div>
     </div>
 
-    <div class="extra"> 
+    <div class="extra">
         <div class="payment">
-            <h3>We Accept</h3> <br>
+            <h3>We Accept</h3>
             <img src="images/pay.png" alt="Payment Methods">
         </div>
-
         <div class="app">
-            <h3>Download Our App</h3> <br>
+            <h3>Download Our App</h3>
             <img src="images/app.png" alt="App Download">
         </div>
     </div>
@@ -157,4 +166,5 @@
         <p>&copy; 2025 StepUp Shoes | All Rights Reserved</p>
         <a href="admin panel/login.php">Become A Seller</a>
     </div>
+
 </footer>
