@@ -27,19 +27,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const shoes = [
     {
-      tagline: "Where Quality <br> Meets Your Soul",
+      tagline: "Unleash Your Style,Step Into Confidence",
       alt: "Nike Air Max Black/Red",
       src: "images/hero.png",
       bg: `linear-gradient(135deg, var(--main-color), #5a1aa5, var(--accent-color))`
     },
     {
-      tagline: "Step Into Style, <br> One Step at a Time",
+      tagline: "Step Into Style, One Step at a Time",
       alt: "Nike Air Max Red/White",
       src: "images/hero1.png",
       bg: `linear-gradient(135deg, #6f2ca5, #8a4fff, var(--accent-light))`
     },
     {
-      tagline: "Elevate Comfort, <br> Redefine Performance",
+      tagline: "Elevate Comfort, Redefine Performance",
       alt: "Nike Air Max White/Purple",
       src: "images/hero3.png",
       bg: `linear-gradient(135deg, var(--accent-color), #9933cc, var(--accent-light))`
