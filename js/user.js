@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(() => {
     const next = (currentIndex + 1) % shoes.length;
     changeShoe(next);
-  }, 8000);
+  }, 2000);
   
   mainShoe.classList.add("show");
 });
