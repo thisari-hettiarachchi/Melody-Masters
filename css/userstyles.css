@@ -763,88 +763,193 @@ header .logo:hover img {
 
 
 
-.slide-container {
-    position: relative;
-    width: 100%;
-    min-height: 110vh;
-    margin-bottom: -100px;
-    z-index: 1;
-    margin-top: -90px;
+
+
+
+.hero-section {
+  position: relative;    
+  overflow: hidden;         
+  background: linear-gradient(135deg, #2E073F, #7A1CAC, #EBD3F8);
+  animation: gradientShift 15s ease infinite;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
 }
 
-.slide-container .slider {
-    position: relative;
-    width: 100%;
-    height: 100%;
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-.slide-container .sliderBox {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    display: none;
-    justify-content: center;
-    align-items: center;
+.hero-section .hero-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;          
+  max-width: 1200px;
+  padding: 2rem;
+  position: relative;
+  margin-top: -5rem;
 }
 
-.slide-container .sliderBox.active {
-    display: flex;
-    opacity: 1;
+.hero-section .left-panel {
+  flex: 1.5;          
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 350px;
+}
+.hero-section .main-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.slide-container .textBox {
-    position: absolute;
-    top: 30%;
-    left: 20%;
-    text-align: center;
+.hero-section .main-content h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  line-height: 1.2;
 }
 
-.slide-container .imgBox img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    margin-top: 46rem;
+
+.hero-section .middle-panel {
+  flex: 1;             
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 350px;
+  min-height: 60vh;
+  position: relative;
 }
 
-.slide-container .sliderBox .textBox h1 {
-    font-size: 4rem;
-    color: var(--main-color);
-    text-transform: capitalize;
-    margin-bottom: 2rem;
-    margin-top: 15rem;
-    margin-left: -50px;
-    transition: 0.4s ease;
+.hero-section .shoes-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.slide-container .controls {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
+.hero-section .shoe-image {
+  width: 50rem;        
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: scale(0.97);
 }
 
-.slide-container .controls li {
-    width: 60px;
-    height: 60px;
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
+.hero-section .shoe-image.show {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.slide-container .controls i {
+.hero-section .right-panel {
+  flex: 0.6;           
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5rem;
+  margin-left: 10rem;   
+}
+
+
+.hero-section .variant {
+  width: 70px;        
+  height: 70px;     
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero-section .variant.active {
+  border-color: #7A1CAC;
+  transform: scale(1.1); 
+  box-shadow: 0 8px 25px rgba(122, 28, 172, 0.3);
+}
+
+.hero-section .product-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;        
+  align-items: center;
+  padding: 1rem 0.5rem; 
+}
+
+
+.hero-section .variant img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+
+@media (max-width: 1024px) {
+  .hero-container {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .middle-panel {
+    min-width: 280px;
+    min-height: 50vh;
+  }
+
+  .shoe-image {
+    width: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-content h1 {
     font-size: 2rem;
-    margin-top: -5rem;
-    color: #000;
+  }
+
+  .main-content .btn {
+    padding: 0.6rem 1.5rem;
+  }
+
+  .variant {
+    width: 80px;
+    height: 80px;
+  }
+
+  .variant span {
+    font-size: 0.6rem;
+  }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

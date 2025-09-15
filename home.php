@@ -33,37 +33,37 @@
 
         <?php include('components/user_header.php'); ?>
 
-        <section class="slide-container">
-            <div class="slider">
-                <div class="sliderBox active">
-                    <div class="textBox">
-                        <h1>Where Quality <br> Meets Your Soul</h1>
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="left-panel">
+                    <div class="main-content">
+                        <h1 id="tagline">Elevate Comfort,<br>Redefine Performance</h1>
                         <a href="shop.php" class="btn">Shop Now</a>
-                    </div>
-                    <div class="imgBox">
-                        <img src="images/STEPUP2.jpg" alt="Slide 1">
                     </div>
                 </div>
-                <div class="sliderBox">
-                    <div class="textBox">
-                        <h1>Step Into Style, <br> One Step at a Time</h1>
-                        <a href="shop.php" class="btn">Shop Now</a>
+            
+                <div class="middle-panel">
+                    <div class="shoes-container">
+                        <img id="mainShoe" src="images/hero.png" alt="Nike Air Max Black/Red" class="shoe-image">
                     </div>
-                    <div class="imgBox">
-                        <img src="images/STEPUP3.jpg" alt="Slide 2">
+                </div>
+
+
+                <div class="right-panel">
+                    <div class="product-variants">
+                    <div class="variant active" data-shoe="0">
+                        <img src="images/hero.png" alt="Black variant">
+                    </div>
+                    <div class="variant" data-shoe="1">
+                        <img src="images/hero1.png" alt="Red variant">
+                    </div>
+                    <div class="variant" data-shoe="2">
+                        <img src="images/hero3.png" alt="White variant">
+                    </div>
                     </div>
                 </div>
             </div>
-            <ul class="controls">
-                <li class="slider-prev">
-                    <i class="bx bxs-left-arrow-alt"></i>
-                </li>
-                <li class="slider-next">
-                    <i class="bx bxs-right-arrow-alt"></i>
-                </li>
-            </ul>
         </section>
-
 
         <div class="products">
             <div class="heading">
