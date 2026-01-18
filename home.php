@@ -32,35 +32,56 @@
         <?php include('components/user_header.php'); ?>
 
         <section class="hero-section">
-            <div class="hero-container">
-                <div class="left-panel">
-                    <div class="main-content">
-                        <h1 id="tagline">Create Harmony,<br>Feel the Music</h1>
-                        <a href="shop.php" class="btn">Shop Now</a>
+            <!-- Left Content Panel -->
+            <div class="content-panel">
+                <div class="floating-icon icon-1">♪</div>
+                <div class="floating-icon icon-2">♫</div>
+                
+                <div class="hero-content">
+                    <span class="hero-label">Premium Instruments</span>
+                    <h1 class="hero-title">
+                        Create <span class="highlight">Harmony</span>,<br>
+                        Feel the Music
+                    </h1>
+                    <p class="hero-description">
+                        Discover our curated collection of professional instruments designed to inspire musicians at every level. From classic acoustics to modern electrics.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-primary">Explore Collection</a>
+                        <a href="#" class="btn btn-secondary">Learn More</a>
                     </div>
                 </div>
-            
-                <div class="middle-panel">
-                    <div class="instrument-container">
-                        <img id="mainInstrument" src="images/hero.png" alt="Acoustic Guitar" class="instrument-image">
+            </div>
+
+            <!-- Right Image Panel -->
+            <div class="image-panel">
+                <div class="image-slider">
+                    <div class="slide active">
+                        <img src="images/hero.png" alt="Acoustic Guitar">
+                    </div>
+                    <div class="slide">
+                        <img src="images/hero1.png" alt="Electric Guitar">
+                    </div>
+                    <div class="slide">
+                        <img src="images/hero3.png" alt="Keyboard">
                     </div>
                 </div>
 
-                <div class="right-panel">
-                    <div class="product-variants">
-                        <div class="variant active" data-instrument="0">
-                            <img src="images/hero.png" alt="Acoustic Guitar">
-                        </div>
-                        <div class="variant" data-instrument="1">
-                            <img src="images/hero1.png" alt="Electric Guitar">
-                        </div>
-                        <div class="variant" data-instrument="2">
-                            <img src="images/hero3.png" alt="Keyboard">
-                        </div>
+                <!-- Slide Indicators -->
+                <div class="slide-indicators">
+                    <div class="indicator active" data-slide="0">
+                        <img src="images/hero.png" alt="Acoustic">
+                    </div>
+                    <div class="indicator" data-slide="1">
+                        <img src="images/hero1.png" alt="Electric">
+                    </div>
+                    <div class="indicator" data-slide="2">
+                        <img src="images/hero3.png" alt="Keyboard">
                     </div>
                 </div>
             </div>
         </section>
+
 
         <div class="products">
             <div class="heading">
@@ -198,7 +219,7 @@
             </div>
         </div>
 
-        <img src="images/new.jpg" class="menu-banner">
+        <img src="images/new.png" class="menu-banner">
 
         <div class="service">
             <div class="heading">
