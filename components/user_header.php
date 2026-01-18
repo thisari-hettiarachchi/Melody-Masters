@@ -1,33 +1,20 @@
 <?php 
     include_once 'components/connect.php';
-
     session_start();
 
     $fetch_profile = null;
+    $user_id = '';
 
     if (isset($_SESSION['email'])) {
         $email = $_SESSION['email']; 
 
-        $select_profile = $conn->prepare("SELECT * FROM `users` WHERE email = ?");
+        $select_profile = $conn->prepare("SELECT * FROM users WHERE email = ?");
         $select_profile->execute([$email]);
 
         if ($select_profile->rowCount() > 0) {
             $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_profile['user_id'];
         }
-    }
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email']; 
-        $stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-        $stmt->execute([$email]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        if ($user) {
-            $user_id = $user['user_id']; 
-        } else {
-            $user_id = ''; 
-        }
-    } else {
-        $user_id = ''; 
     }
 ?>
 
@@ -56,30 +43,43 @@
             <div class="bx bx-search-alt-2" id="search-btn"></div>
 
             <?php
-                $count_wishlist_item = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ?");
+                $count_wishlist_item = $conn->prepare("SELECT * FROM wishlist WHERE user_id = ?");
                 $count_wishlist_item->execute([$user_id]);
                 $total_wishlist_items = $count_wishlist_item->rowCount();
             ?>
-            <a href="wishlist.php"><i class="bx bx-heart"></i><sup><?= $total_wishlist_items; ?></sup></a>
+            <a href="wishlist.php">
+                <i class="bx bx-heart"></i>
+                <sup><?= $total_wishlist_items; ?></sup>
+            </a>
 
             <?php
-                $count_cart_item = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
+                $count_cart_item = $conn->prepare("SELECT * FROM cart WHERE user_id = ?");
                 $count_cart_item->execute([$user_id]);
                 $total_cart_items = $count_cart_item->rowCount();
             ?>
-            <a href="cart.php"><i class="bx bx-cart"></i><sup><?= $total_cart_items; ?></sup></a>
+            <a href="cart.php">
+                <i class="bx bx-cart"></i>
+                <sup><?= $total_cart_items; ?></sup>
+            </a>
+
             <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
         </div>
 
         <div class="profile-detail" id="profile-detail">
-            <?php 
-            if (isset($_SESSION['email']) && $fetch_profile) { 
-            ?>
-                <img src="uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
-                <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
+            <?php if ($fetch_profile) { ?>
+                <img src="images/default-user.png" class="logo-img" width="100">
+
+                <p>
+                    <?= htmlspecialchars($fetch_profile['first_name'] . ' ' . $fetch_profile['last_name']); ?>
+                </p>
+
                 <div class="flex-btn">
-                    <a href="profile.php?email=<?= urlencode($_SESSION['email']); ?>" class="btn">View Profile</a>
-                    <a href="components/user_logout.php" onclick="return confirm('Logout from this website');" class="btn">Logout</a>
+                    <a href="profile.php" class="btn">View Profile</a>
+                    <a href="components/user_logout.php"
+                       onclick="return confirm('Logout from this website?');"
+                       class="btn">
+                        Logout
+                    </a>
                 </div>
             <?php } else { ?>
                 <h3 style="margin-bottom: 1rem;">Please Login or Register</h3>
@@ -89,7 +89,6 @@
                 </div>
             <?php } ?>
         </div>
-
 
     </section>
 </header>

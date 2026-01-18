@@ -1,11 +1,16 @@
 <?php
     include 'components/connect.php';
 
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
     $user_id = null;
     $email = '';
 
-    if (isset($_COOKIE['email'])) {
-        $email = $_COOKIE['email'];
+    /* Get logged-in user (PROJECT STANDARD: SESSION, not COOKIE) */
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
 
         $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $query->execute([$email]);
@@ -19,55 +24,80 @@
     $success_msg = [];
     $warning_msg = [];
 
-    // Handle subscription
+    /* Handle subscription */
     if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email']) && !isset($_POST['unsubscribe'])) {
         $email = trim($_POST['email']);
+
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
             $check_subscription = $conn->prepare("SELECT * FROM newsletter WHERE email = ?");
             $check_subscription->execute([$email]);
 
             if ($check_subscription->rowCount() > 0) {
-                $update_subscription = $conn->prepare("UPDATE newsletter SET status = 'subscribed' WHERE email = ?");
+                $update_subscription = $conn->prepare(
+                    "UPDATE newsletter SET status = 'subscribed' WHERE email = ?"
+                );
                 $update_subscription->execute([$email]);
-                $success_msg[] = "Thank you for subscribing!";
             } else {
-                $insert_subscription = $conn->prepare("INSERT INTO newsletter (user_id, email, status) VALUES (?, ?, 'subscribed')");
+                $insert_subscription = $conn->prepare(
+                    "INSERT INTO newsletter (user_id, email, status) VALUES (?, ?, 'subscribed')"
+                );
                 $insert_subscription->execute([$user_id, $email]);
-                $success_msg[] = "Thank you for subscribing!";
             }
+
+            $success_msg[] = "Thank you for subscribing!";
+
         } else {
             $warning_msg[] = "Invalid email address.";
         }
     }
 
-    // Handle unsubscription
-    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe'])) {
-        $update_newsletter = $conn->prepare("UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?");
-        $update_newsletter->execute([$email]);
+    /* Handle unsubscription */
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['unsubscribe']) && isset($_POST['email'])) {
+        $unsubscribe_email = trim($_POST['email']);
+
+        $update_newsletter = $conn->prepare(
+            "UPDATE newsletter SET status = 'unsubscribed' WHERE email = ?"
+        );
+        $update_newsletter->execute([$unsubscribe_email]);
+
         $success_msg[] = "You have been unsubscribed.";
     }
 
-    // Check subscription status
-    $query = $conn->prepare("SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'");
-    $query->execute([$email]);
-    $is_subscribed = $query->rowCount() > 0;
+    /* Check subscription status */
+    $is_subscribed = false;
+    if (!empty($email)) {
+        $query = $conn->prepare(
+            "SELECT * FROM newsletter WHERE email = ? AND status = 'subscribed'"
+        );
+        $query->execute([$email]);
+        $is_subscribed = $query->rowCount() > 0;
+    }
 ?>
 
 <div class="newsletter">
     <div class="content">
         <span>Get Latest StepUp Update</span>
         <h1>Subscribe Our Newsletter</h1>
-        <p>Subscribe to receive the latest updates, exclusive offers, and exciting news delivered straight to your inbox.<br>
-        Be the first to know about new products, special promotions, and much more. Don't miss out. <br>
-        Subscribe Today and Join Our Community</p>
+        <p>
+            Subscribe to receive the latest updates, exclusive offers, and exciting news delivered straight to your inbox.<br>
+            Be the first to know about new products, special promotions, and much more. Don't miss out. <br>
+            Subscribe Today and Join Our Community
+        </p>
 
         <?php if (!empty($warning_msg)): ?>
-            <p class="warning"><?php echo implode('<br>', $warning_msg); ?></p>
+            <p class="warning"><?= implode('<br>', $warning_msg); ?></p>
         <?php endif; ?>
 
         <?php if ($is_subscribed): ?>
-            <p class="success"><?php echo !empty($success_msg) ? implode('<br>', $success_msg) : 'You are already subscribed!'; ?></p>
-            <a href="#" class="btn" style="line-height: 3"><i class='bx bxs-bell-ring'></i> Already Subscribed</a>
+            <p class="success">
+                <?= !empty($success_msg) ? implode('<br>', $success_msg) : 'You are already subscribed!'; ?>
+            </p>
+
+            <a href="#" class="btn" style="line-height: 3">
+                <i class='bx bxs-bell-ring'></i> Already Subscribed
+            </a>
+
             <form method="POST" action="">
                 <input type="hidden" name="email" value="<?= htmlspecialchars($email); ?>">
                 <button type="submit" name="unsubscribe" class="btn">Unsubscribe</button>
@@ -75,13 +105,22 @@
         <?php else: ?>
             <form method="POST" action="">
                 <div class="input-field">
-                    <input type="email" name="email" placeholder="Enter your E-mail" value="<?= htmlspecialchars($email); ?>" required>
-                    <button class="btn" type="submit"><i class='bx bxs-bell bx-tada'></i> Subscribe</button>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your E-mail"
+                        value="<?= htmlspecialchars($email); ?>"
+                        required
+                    >
+                    <button class="btn" type="submit">
+                        <i class='bx bxs-bell bx-tada'></i> Subscribe
+                    </button>
                 </div>
             </form>
         <?php endif; ?>
 
         <p>No ads, No trials, No commitment</p>
+
         <div class="box-container">
             <div class="box">
                 <div class="box-counter">
@@ -100,6 +139,7 @@
         </div>
     </div>
 </div>
+
 
 <footer>
         

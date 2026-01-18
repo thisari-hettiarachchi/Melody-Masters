@@ -3,11 +3,16 @@
 
     $_SESSION = [];
 
+    /* Unset and destroy session */
     session_unset();
     session_destroy();
 
-    setcookie('user_id', '', time() - 3600, '/');
+    /* Remove user_id cookie if exists */
+    if (isset($_COOKIE['user_id'])) {
+        setcookie('user_id', '', time() - 3600, '/');
+    }
 
-    header('Location: ../home.php'); 
+    /* Redirect to home page */
+    header('Location: ../home.php');
     exit();
 ?>
