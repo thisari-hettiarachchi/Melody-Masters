@@ -1,42 +1,33 @@
 <?php
-    include '../components/connect.php';
+include '../components/connect.php';
 
-    if ($_SERVER['REQUEST_METHOD'] == "POST") {
-        $seller_id = unique_id();
-        $name = $_POST['name'];
-        $email = $_POST['email'];
-        $pass = $_POST['pass'];
-        $cpass = $_POST['cpass'];
-        $image = $_FILES['image']['name'];
-        $image_tmp_name = $_FILES['image']['tmp_name'];
-        $image_folder = '../uploaded_files/' . $image;
+if ($_SERVER['REQUEST_METHOD'] == "POST") {
+    $admin_id = unique_id(); // Unique ID for admin
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $pass = $_POST['pass'];
+    $cpass = $_POST['cpass'];
 
-        $stmt = $conn->prepare("SELECT * FROM sellers WHERE email = ?");
-        $stmt->execute([$email]);
-        $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
+    // Check if email already exists
+    $stmt = $conn->prepare("SELECT * FROM admin WHERE email = ?");
+    $stmt->execute([$email]);
+    $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($existing_user) {
-            $warning_msg[] = "Email is already registered.";
+    if ($existing_user) {
+        $warning_msg[] = "Email is already registered.";
+    } else {
+        if ($pass !== $cpass) {
+            $warning_msg[] = "Passwords do not match.";
         } else {
-            if ($pass !== $cpass) {
-                $warning_msg[] = "Passwords do not match.";
-            } else {
-                $allowed_extensions = ['jpg', 'jpeg', 'png', 'gif'];
-                $image_extension = pathinfo($image, PATHINFO_EXTENSION);
-        
-                if (!in_array(strtolower($image_extension), $allowed_extensions)) {
-                    $error_msg[] = "Invalid image type.";
-                } elseif (!move_uploaded_file($image_tmp_name, $image_folder)) {
-                    $error_msg[] = "Failed to upload the image.";
-                } else {
-                    $stmt = $conn->prepare("INSERT INTO sellers (seller_id, name, email, password, image) VALUES (?, ?, ?, ?, ?)");
-                    $stmt->execute([$seller_id, $name, $email, $pass, $image]);
-                    $success_msg[] = "Successfully registered! Please login.";
-                }
-            }
+            $stmt = $conn->prepare("INSERT INTO admin (admin_id, name, email, password, image) VALUES (?, ?, ?, ?, ?)");
+            $stmt->execute([$admin_id, $name, $email, $pass, $image]);
+            $success_msg[] = "Successfully registered! Please login.";
+            
         }
     }
+}
 ?>
+
 
 
 <!DOCTYPE html>
@@ -84,12 +75,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="input-field">
-                    <p>Your Profile <span>*</span></p>
-                    <input type="file" name="image" accept="image/*" required class="box">
-                </div>
-                    <p class="link">Already have an account? <a href="login.php">Login</a></p>
-                    <input type="submit" name="submit" value="register now" class="btn">
+                
+                <p class="link">Already have an account? <a href="login.php">Login</a></p>
+                <input type="submit" name="submit" value="register now" class="btn">
             </form>
         </div>
 

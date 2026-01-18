@@ -7,20 +7,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = isset($_POST['email']) ? trim($_POST['email']) : '';
     $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
     $error_msg = [];
+    $warning_msg = [];
 
     if (empty($email) || empty($pass)) {
         $error_msg[] = "Please fill both email and password.";
     } else {
-        $sql = "SELECT email, password FROM sellers WHERE email = :email";
+        // Query admin table
+        $sql = "SELECT admin_id, email, password FROM admin WHERE email = :email";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            
+
             if ($pass === $row['password']) {
                 $_SESSION['email'] = $row['email'];
+                $_SESSION['admin_id'] = $row['admin_id'];
                 header("Location: dashboard.php");
                 exit();
             } else {
@@ -30,13 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $warning_msg[] = "Email not found. Please register.";
         }
     }
-
-    if (isset($_COOKIE['email'])) {
-        echo "Cookie value: " . $_COOKIE['email']; 
-    } else {
-        echo "Cookie not set";
-    }
-    
 }
 ?>
 

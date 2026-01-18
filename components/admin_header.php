@@ -1,20 +1,21 @@
 <?php 
-    include_once '../components/connect.php';
+include_once '../components/connect.php';
 
-    session_start();
+session_start();
 
-    $fetch_profile = null;
+$fetch_profile = null;
 
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email']; 
+if (isset($_SESSION['email'])) {
+    $email = $_SESSION['email']; 
 
-        $select_profile = $conn->prepare("SELECT * FROM `sellers` WHERE email = ?");
-        $select_profile->execute([$email]);
+    // Fetch admin profile instead of seller
+    $select_profile = $conn->prepare("SELECT * FROM `admin` WHERE email = ?");
+    $select_profile->execute([$email]);
 
-        if ($select_profile->rowCount() > 0) {
-            $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
-        }
+    if ($select_profile->rowCount() > 0) {
+        $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
     }
+}
 ?>
 
 <header>
@@ -27,11 +28,9 @@
     </div>
 
     <div class="profile-detail">
-        <?php 
-            if ($fetch_profile) {
-        ?>
-            <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-            <p><?= $fetch_profile['name']; ?></p>
+        <?php if ($fetch_profile) { ?>
+            <img src="../uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
+            <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
             <div class="flex-btn">
                 <a href="profile.php" class="btn">Profile</a>
                 <a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');" class="btn">Logout</a>
@@ -43,13 +42,12 @@
 
 </header>
 
-
 <div class="sidebar-container">
     <div class="sidebar">
         <?php if ($fetch_profile): ?>
             <div class="profile">
-                <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-                <p><?= $fetch_profile['name']; ?></p>
+                <img src="../uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
+                <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
             </div>
         <?php else: ?>
             <p>Profile not found.</p>
