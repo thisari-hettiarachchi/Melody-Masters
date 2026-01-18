@@ -21,19 +21,16 @@ if ($fetch_user->rowCount() === 0) {
 }
 
 $fetch_profile = $fetch_user->fetch(PDO::FETCH_ASSOC);
-$user_id = $fetch_profile['id']; 
+$user_id = $fetch_profile['user_id'];  // Corrected from 'id' to 'user_id'
 
 $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ?");
 $select_orders->execute([$user_id]);
 $total_orders = $select_orders->rowCount();
 
-$select_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ?");
+$select_message = $conn->prepare("SELECT * FROM `messages` WHERE user_id = ?"); // Corrected table name
 $select_message->execute([$user_id]);
 $total_message = $select_message->rowCount();
 ?>
-
-
-
 
 <!DOCTYPE html>
 <html>
@@ -42,7 +39,7 @@ $total_message = $select_message->rowCount();
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - User Profile Page</title>
+        <title>Melody Master - User Profile Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
@@ -60,39 +57,36 @@ $total_message = $select_message->rowCount();
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-
-            <div class="user-profile">
-                <div class="heading">
-                    <h1>Profile Details</h1>
-                    <img src="images/seperator-img.png">
+        <div class="user-profile">
+            <div class="heading">
+                <h1>Profile Details</h1>
+                <img src="images/seperator-img.png">
+            </div>
+            <div class="details">
+                <div class="user">
+                    <img src="uploaded_files/<?= $fetch_profile['image_url']; ?>" class="logo-img" width="100"> <!-- Corrected column name -->
+                    <h3 class="name"><?= htmlspecialchars($fetch_profile['name']); ?></h3>
+                    <span>Music Enthusiast</span>
+                    <a href="update.php" class="btn">Update Profile</a>
                 </div>
-                <div class="details">
-                    <div class="user">
-                        <img src="uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-                        <h3 class="name"><?= htmlspecialchars($fetch_profile['name']); ?></h3>
-                        <span>User</span>
-                        <a href="update.php" class="btn">Update Profile</a>
-                    </div>
-                    <div class="flex">
-                        <div class="box">
-                            <div class="icon-text">
-                                <i class="bx bxs-folder-minus"></i>
-                                <span><?= $total_orders; ?></span>
-                            </div>
-                            <a href="order.php" class="btn">View Orders</a>
+                <div class="flex">
+                    <div class="box">
+                        <div class="icon-text">
+                            <i class="bx bxs-folder-minus"></i>
+                            <span><?= $total_orders; ?></span>
                         </div>
-                        <div class="box">
-                            <div class="icon-text">
-                                <i class="bx bxs-chat"></i>
-                                <span><?= $total_message; ?></span>
-                            </div>
-                            <a href="message.php" class="btn">View Messages</a>
-                        </div>
+                        <a href="order.php" class="btn">View Purchases</a>
                     </div>
-
+                    <div class="box">
+                        <div class="icon-text">
+                            <i class="bx bxs-chat"></i>
+                            <span><?= $total_message; ?></span>
+                        </div>
+                        <a href="message.php" class="btn">View Messages</a>
+                    </div>
                 </div>
             </div>
-
+        </div>
 
         <script src="js/scripts.js"></script>
         <script src="js/adminscript.js"></script>
@@ -100,5 +94,4 @@ $total_message = $select_message->rowCount();
         <?php include('components/alert.php'); ?>
 
     </body>
-
 </html>

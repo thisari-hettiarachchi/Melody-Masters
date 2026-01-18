@@ -16,7 +16,6 @@
 
     include 'components/add_to_cart.php';
 
-
     if (isset($_POST['delete_item'])) {
         if (isset($_POST['wishlist_id']) && !empty($_POST['wishlist_id'])) {
             $wishlist_id = $_POST['wishlist_id'];
@@ -39,10 +38,7 @@
             $warning_msg[] = 'Invalid item ID';
         }
     }
-       
 ?>
-
-
 <!DOCTYPE html>
 <html>
 
@@ -51,7 +47,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - My Wishlist Page</title>
+        <title>Melody Master - My Wishlist</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
@@ -70,9 +66,9 @@
         <div class="banner">
             <div class="detail">
                 <h1>My Wishlist</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
-                </p>
+                <p>At Melody Master, save your favorite musical instruments and accessories<br>
+                for easy access and future purchase.<br>
+                Discover guitars, keyboards, drums, and more — all at your fingertips.</p>
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a> My Wishlist</span>
             </div>
         </div>
@@ -114,7 +110,7 @@
                         <div class="button">
                             <div>
                                 <h3 class="name"><?= $fetch_products['name']; ?></h3>
-                                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
+                                <h3 class="price">Rs.<?= $fetch_products['price']; ?></h3>
                             </div>
                             <div>
                                 <button type="submit" name="add_to_wishlist"><i class="bx bx-cart"></i></button>
@@ -127,14 +123,13 @@
                 </form>
 
                 <?php
-
-                        $grand_total+= $fetch_wishlist['price'];
+                        $grand_total += $fetch_products['price'];
                             }
                         }
                     } else {
                         echo '
                         <div class="empty">
-                            <p>No products added yet!</p>
+                            <p>No instruments added to your wishlist yet!</p>
                         </div>';
                     }
                 ?>

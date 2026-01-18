@@ -3,11 +3,9 @@
 
     if (isset($_COOKIE['user_id'])) {
         $user_id = $_COOKIE['user_id'];
-    }else{
+    } else {
         $user_id = '';
     }
-
-
 ?>
 
 <!DOCTYPE html>
@@ -17,7 +15,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - Home Page</title>
+        <title>Melody Master - Home Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
@@ -37,29 +35,28 @@
             <div class="hero-container">
                 <div class="left-panel">
                     <div class="main-content">
-                        <h1 id="tagline">Elevate Comfort,<br>Redefine Performance</h1>
+                        <h1 id="tagline">Create Harmony,<br>Feel the Music</h1>
                         <a href="shop.php" class="btn">Shop Now</a>
                     </div>
                 </div>
             
                 <div class="middle-panel">
-                    <div class="shoes-container">
-                        <img id="mainShoe" src="images/hero.png" alt="Nike Air Max Black/Red" class="shoe-image">
+                    <div class="instrument-container">
+                        <img id="mainInstrument" src="images/hero.png" alt="Acoustic Guitar" class="instrument-image">
                     </div>
                 </div>
 
-
                 <div class="right-panel">
                     <div class="product-variants">
-                    <div class="variant active" data-shoe="0">
-                        <img src="images/hero.png" alt="Black variant">
-                    </div>
-                    <div class="variant" data-shoe="1">
-                        <img src="images/hero1.png" alt="Red variant">
-                    </div>
-                    <div class="variant" data-shoe="2">
-                        <img src="images/hero3.png" alt="White variant">
-                    </div>
+                        <div class="variant active" data-instrument="0">
+                            <img src="images/hero.png" alt="Acoustic Guitar">
+                        </div>
+                        <div class="variant" data-instrument="1">
+                            <img src="images/hero1.png" alt="Electric Guitar">
+                        </div>
+                        <div class="variant" data-instrument="2">
+                            <img src="images/hero3.png" alt="Keyboard">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -67,7 +64,7 @@
 
         <div class="products">
             <div class="heading">
-                <h1>Our Latest Products</h1>
+                <h1>Our Latest Instruments</h1>
                 <img src="images/seperator-img.png">
             </div>
             <div class="box-container">
@@ -107,10 +104,10 @@
 
                 <?php
                         }
-                    }else{
+                    } else {
                         echo '
                         <div class="empty">
-                            <p>No products added yet!</p>
+                            <p>No instruments added yet!</p>
                         </div>';
                     }
                 ?>
@@ -123,87 +120,84 @@
                 <img src="images/seperator-img.png" alt="Separator">
             </div>
             <div class="box-container">
-                <a href="shop.php?category=men" class="box category-link" aria-label="Shop Men's Shoes">
+                <a href="shop.php?category=guitar" class="box category-link" aria-label="Shop Guitars">
                     <div class="category-content">
-                        <img src="images/jordan.jpg" alt="Men's Shoes">
-                        <h3 class="btn">Men</h3>
+                        <img src="images/acoustic_guitar.jpg" alt="Acoustic Guitar">
+                        <h3 class="btn">Guitars</h3>
                     </div>
                 </a>
-                <a href="shop.php?category=women" class="box category-link" aria-label="Shop Women's Shoes">
+                <a href="shop.php?category=piano" class="box category-link" aria-label="Shop Pianos">
                     <div class="category-content">
-                        <img src="images/120mm Women's  Heels.jpg" alt="Women's Heels">
-                        <h3 class="btn">Women</h3>
+                        <img src="images/keyboard.jpg" alt="Keyboard">
+                        <h3 class="btn">Keyboards</h3>
                     </div>
                 </a>
-                <a href="shop.php?category=kids" class="box category-link" aria-label="Shop Kids' Shoes">
+                <a href="shop.php?category/drums" class="box category-link" aria-label="Shop Drums">
                     <div class="category-content">
-                        <img src="images/kids.jpg" alt="Kids' Shoes">
-                        <h3 class="btn">Kids</h3>
+                        <img src="images/drumset.jpg" alt="Drums">
+                        <h3 class="btn">Drums</h3>
                     </div>
                 </a>
-                <a href="shop.php?category=sports" class="box category-link" aria-label="Shop Sports Shoes">
+                <a href="shop.php?category/accessories" class="box category-link" aria-label="Shop Accessories">
                     <div class="category-content">
-                        <img src="images/spikes.jpg" alt="Sports Shoes">
-                        <h3 class="btn">Sports</h3>
+                        <img src="images/accessories.jpg" alt="Music Accessories">
+                        <h3 class="btn">Accessories</h3>
                     </div>
                 </a>
             </div>
         </div>
 
-        
-        <div class="shoe-container">
+        <div class="instrument-highlight">
             <div class="overlay">
                 <div class="detail animate-in">
                     <h1>
-                        From Casual to Classy,<br>
-                        <span>We've Got You Covered</span>
+                        From Beginner to Pro,<br>
+                        <span>We Have the Perfect Instrument</span>
                     </h1>
                     <p>
-                        Step into style with our versatile shoe collection, designed for every occasion.<br>
-                        Find the perfect pair for any occasion, from everyday casuals to elegant formals.<br>
-                        At StepUp, we blend style, comfort, and quality to keep you looking and feeling your best with every step.
+                        Explore our collection of musical instruments designed for every skill level.<br>
+                        Find the perfect guitar, keyboard, drum set, or accessory to elevate your music.<br>
+                        At Melody Master, we combine quality, style, and performance to bring your music to life.
                     </p>
                     <a href="shop.php" class="btn">Shop Now</a>
                 </div>
             </div>
         </div>
 
-
-
         <div class="brands">
             <div class="heading">
-                <h1>Shop By Brands</h1>
+                <h1>Shop by Brands</h1>
                 <img src="images/seperator-img.png">
             </div>
             <div class="box-container">
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/nike logo.png">
-                        <h3 class="btn">Nike</h3>
+                        <img src="images/yamaha_logo.png" alt="Yamaha">
+                        <h3 class="btn">Yamaha</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/adidas logo.png">
-                        <h3 class="btn">Adidas</h3>
+                        <img src="images/fender_logo.png" alt="Fender">
+                        <h3 class="btn">Fender</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/jordan logo.png">
-                        <h3 class="btn">Jordan</h3>
+                        <img src="images/roland_logo.png" alt="Roland">
+                        <h3 class="btn">Roland</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/puma logo.png">
-                        <h3 class="btn">Puma</h3>
+                        <img src="images/gibson_logo.png" alt="Gibson">
+                        <h3 class="btn">Gibson</h3>
                     </a>
                 </div>
             </div>
         </div>
 
-        <img src="images/new.jpg" class="menu-banner"></div>
+        <img src="images/new.jpg" class="menu-banner">
 
         <div class="service">
             <div class="heading">
@@ -231,7 +225,7 @@
                         </div>
                         <div class="detail">
                             <h4>Delivery</h4>
-                            <span>100% secure</span>
+                            <span>Fast & Reliable</span>
                         </div>
                     </div>
                     <div class="box">
@@ -242,7 +236,7 @@
                         </div>
                         <div class="detail">
                             <h4>Support</h4>
-                            <span>24*7 hours</span>
+                            <span>24/7 Assistance</span>
                         </div>
                     </div>
                 </div>
@@ -255,7 +249,7 @@
                         </div>
                         <div class="detail">
                             <h4>Returns</h4>
-                            <span>24*7 free return</span>
+                            <span>Easy & Free</span>
                         </div>
                     </div>
                     <div class="box">
@@ -266,7 +260,7 @@
                         </div>
                         <div class="detail">
                             <h4>Gift Service</h4>
-                            <span>Support Gift Service</span>
+                            <span>Perfect for Musicians</span>
                         </div>
                     </div>
                     <div class="box">
@@ -277,7 +271,7 @@
                         </div>
                         <div class="detail">
                             <h4>Discounts</h4>
-                            <span>Promo codes & discounts</span>
+                            <span>Promo codes & deals</span>
                         </div>
                     </div>
                 </div>
@@ -285,15 +279,10 @@
         </div>        
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
         <script src="js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
     
     </body>
-    
 </html>
-
-
-

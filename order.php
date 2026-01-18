@@ -1,18 +1,18 @@
 <?php 
-    include 'components/connect.php';
+include 'components/connect.php';
 
-    $user_id = ''; 
+$user_id = ''; 
 
-    if (isset($_COOKIE['email'])) {
-        $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
+if (isset($_COOKIE['email'])) {
+    $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
 
-        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-        $query->execute([$email]);
-        if ($query->rowCount() > 0) {
-            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-            $user_id = $fetch_user['user_id'];
-        }
+    $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+    $query->execute([$email]);
+    if ($query->rowCount() > 0) {
+        $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+        $user_id = $fetch_user['user_id'];
     }
+}
 ?>
 
 <!DOCTYPE html>
@@ -22,7 +22,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - Order Page</title>
+        <title>Melody Master - My Orders</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
@@ -39,9 +39,9 @@
 
         <div class="banner">
             <div class="detail">
-                <h1>My orders</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                <h1>My Orders</h1>
+                <p>At Melody Master, we’re committed to delivering your favorite <br> musical instruments safely and on time.<br>
+                Track your orders and stay updated with the status of each instrument,<br> ensuring your music journey continues without interruption.
                 </p>
                 <span><a href="home.php">Home<i class="bx bx-right-arrow-alt"></i></a>My Orders</span>
             </div>
@@ -54,30 +54,30 @@
             </div>
             <div class="box-container">
                 <?php
-                    $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ? ORDER BY dates DESC");
+                    $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ? ORDER BY order_date DESC");
                     $select_orders->execute([$user_id]);
 
                     if ($select_orders->rowCount() > 0) {
                         while ($fetch_order = $select_orders->fetch(PDO::FETCH_ASSOC)) {
                             $product_id = $fetch_order['product_id'];
 
-                            $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ?");
+                            $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
                             $select_products->execute([$product_id]);
                 
                             if ($select_products->rowCount() > 0) {
                                 while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
-                                    $product_image = 'uploaded_files/' . $fetch_products['image'];
-                                    $border_style = ($fetch_order['status'] == 'Canceled') ?  : '';
+                                    $product_image = 'uploaded_files/' . $fetch_products['image_url'];
+                                    $border_style = ($fetch_order['status'] == 'Canceled') ? 'style="border: 2px solid red;"' : '';
                 ?>
                 
                 <div class="box" <?= $border_style; ?>>
                     <a href="view_order.php?get_id=<?= $fetch_order['order_id']; ?>">
                         <img src="<?= file_exists($product_image) ? $product_image : 'images/placeholder.png'; ?>" class="image">
                         <div class="content">
-                            <p class="date"><i class="bx bxs-calendar-alt"></i> <?= $fetch_order['dates']; ?></p>
+                            <p class="date"><i class="bx bxs-calendar-alt"></i> <?= $fetch_order['order_date']; ?></p>
                             <img src="images/shape-19.png" alt="" class="shape">
                             <div class="row">
-                                <h3 class="name"><?= htmlspecialchars($fetch_products['name']); ?></h3>
+                                <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
                                 <p class="price">Rs. <?= number_format($fetch_products['price'], 2); ?></p>
                                 <p class="status" style="color:
                                     <?php 

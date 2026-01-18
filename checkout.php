@@ -33,19 +33,18 @@ if (isset($_POST['place_order'])) {
         $product_id = $_GET['get_id'];
         $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
 
-        $get_product = $conn->prepare("SELECT * FROM `product` WHERE product_id = ? LIMIT 1");
+        $get_product = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
         $get_product->execute([$product_id]);
 
         if ($get_product->rowCount() > 0) {
             $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
-            $seller_id = $fetch_product['seller_id'];
+            $seller_id = 0; // No seller_id in schema, default 0
 
             $insert_order = $conn->prepare("INSERT INTO `orders` 
-            (user_id, seller_id, name, number, email, address, address_type, method, product_id, price, qty) 
-            VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
+            VALUES(?, ?, ?, ?, ?, ?, ?)");
             $insert_order->execute([
-                $user_id, $seller_id, $name, $number, $email, $address, $address_type, 
-                $method, $fetch_product['product_id'], $fetch_product['price'], $qty
+                $user_id, $fetch_product['price'] * $qty, $address, '', 'Sri Lanka', $method, 'pending'
             ]);
 
             if ($insert_order) {
@@ -58,21 +57,21 @@ if (isset($_POST['place_order'])) {
         $verify_cart->execute([$user_id]);
 
         if ($verify_cart->rowCount() > 0) {
+            $grand_total = 0;
             while ($fetch_cart = $verify_cart->fetch(PDO::FETCH_ASSOC)) {
-                $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ? LIMIT 1");
+                $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
                 $select_products->execute([$fetch_cart['product_id']]);
                 $fetch_product = $select_products->fetch(PDO::FETCH_ASSOC);
 
-                $seller_id = $fetch_product['seller_id'];
-
-                $insert_order = $conn->prepare("INSERT INTO `orders` 
-                (user_id, seller_id, name, number, email, address, address_type, method, product_id, price, qty) 
-                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                $insert_order->execute([
-                    $user_id, $seller_id, $name, $number, $email, $address, $address_type, 
-                    $method, $fetch_cart['product_id'], $fetch_product['price'], $fetch_cart['qty']
-                ]);
+                $grand_total += $fetch_product['price'] * $fetch_cart['quantity'];
             }
+
+            $insert_order = $conn->prepare("INSERT INTO `orders` 
+            (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
+            VALUES(?, ?, ?, ?, ?, ?, ?)");
+            $insert_order->execute([
+                $user_id, $grand_total, $address, '', 'Sri Lanka', $method, 'pending'
+            ]);
 
             // Clear the cart after placing order
             $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
@@ -98,7 +97,7 @@ include 'components/add_to_cart.php';
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>StepUpShoes - Checkout Page</title>
+    <title>Melody Master - Checkout Page</title>
     <link rel="stylesheet" type="text/css" href="css/userstyles.css">
     <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
@@ -111,8 +110,8 @@ include 'components/add_to_cart.php';
     <div class="banner">
         <div class="detail">
             <h1>Checkout</h1>
-            <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-            Our carefully crafted footwear is designed to support your active lifestyle,<br> offering durability without compromising on style.
+            <p>At Melody Master, we ensure your favorite <br> musical instruments are delivered safely and on time.<br>
+            Track your orders and complete your purchase seamlessly,<br> making your music journey smooth and enjoyable.
             </p>
             <span><a href="home.php">Home<i class="bx bx-right-arrow-alt"></i></a>Checkout</span>
         </div>
@@ -144,7 +143,6 @@ include 'components/add_to_cart.php';
                         <div class="input-field">
                             <p>Your Email</p>
                             <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="input" value="<?= htmlspecialchars($email); ?>">
-
                         </div>
                     </div>
 
@@ -187,7 +185,7 @@ include 'components/add_to_cart.php';
                         $product_id = $_GET['get_id']; 
                         $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
 
-                        $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ?");
+                        $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
                         $select_products->execute([$product_id]);
 
                         while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
@@ -195,9 +193,9 @@ include 'components/add_to_cart.php';
                             $grand_total += $sub_total;
                     ?>
                         <div class="flex">
-                            <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                            <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
                             <div>
-                                <h3 class="name"><?= htmlspecialchars($fetch_products['name']); ?></h3>
+                                <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
                                 <p class="price">
                                     Rs.<?= number_format($fetch_products['price'], 2); ?> x <?= $qty; ?> = Rs.<?= number_format($sub_total, 2); ?>
                                 </p>
@@ -211,18 +209,18 @@ include 'components/add_to_cart.php';
 
                         if ($select_cart->rowCount() > 0) {
                             while ($fetch_cart = $select_cart->fetch(PDO::FETCH_ASSOC)) {
-                                $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ?");
+                                $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
                                 $select_products->execute([$fetch_cart['product_id']]);
                                 $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
 
-                                $qty = $fetch_cart['qty'];
+                                $qty = $fetch_cart['quantity'];
                                 $sub_total = $fetch_products['price'] * $qty;
                                 $grand_total += $sub_total;
                     ?>
                         <div class="flex">
-                            <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                            <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
                             <div>
-                                <h3 class="name"><?= htmlspecialchars($fetch_products['name']); ?></h3>
+                                <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
                                 <p class="price">
                                     Rs.<?= number_format($fetch_products['price'], 2); ?> x <?= $qty; ?> = Rs.<?= number_format($sub_total, 2); ?>
                                 </p>
@@ -231,7 +229,7 @@ include 'components/add_to_cart.php';
                     <?php
                             }
                         } else {
-                            echo '<p class="empty">Your Cart is Empty</p>';
+                            echo '<p class="empty">Your Bag is Empty</p>';
                         }
                     }
                     ?>

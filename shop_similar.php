@@ -20,9 +20,7 @@
         }
     }
 
-
 ?>
-
 
 <div class="products">
     <div class="box-container">
@@ -36,6 +34,7 @@
 
         <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
             <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+            
             <?php  
                 if ($fetch_products['stock'] > 9) { ?>
                 <span class="stock" style="color: green;">In Stock</span>
@@ -47,7 +46,7 @@
 
             <div class="content">
                 <img src="images/shape-19.png" alt="" class="shape">
-                <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                <h3 class="name"><?= htmlspecialchars($fetch_products['name']); ?></h3>
                 <div class="button">
                     <div>
                         <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
@@ -55,7 +54,7 @@
                         <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
                     </div>
                 </div>
-                <h3 class="price">Rs.<?=$fetch_products['price']; ?></h3>
+                <h3 class="price">Rs.<?= number_format($fetch_products['price'], 2); ?></h3>
                 <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
                 <div class="flex-btn">
                     <a href="checkout.php?get_id=<?= $fetch_products['product_id']?>" class="btn">Buy Now</a>
@@ -66,10 +65,10 @@
 
         <?php
                 }
-            }else{
+            } else {
                 echo '
                     <div class="empty">
-                        <p>No products added yet!</p>
+                        <p>No musical instruments added yet!</p>
                     </div>';
             }
         ?>

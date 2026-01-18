@@ -8,7 +8,6 @@
     $user_id = null;
     $email = '';
 
-    /* Get logged-in user (PROJECT STANDARD: SESSION, not COOKIE) */
     if (isset($_SESSION['email'])) {
         $email = $_SESSION['email'];
 
@@ -121,22 +120,6 @@
 
         <p>No ads, No trials, No commitment</p>
 
-        <div class="box-container">
-            <div class="box">
-                <div class="box-counter">
-                    <p class="counter">5000</p><i class="bx bx-plus"></i>
-                </div>
-                <h3>Branded products</h3>
-                <p>Top-quality products from trusted brands</p>
-            </div>
-            <div class="box">
-                <div class="box-counter">
-                    <p class="counter">10000</p><i class="bx bx-plus"></i>
-                </div>
-                <h3>Trusted sellers</h3>
-                <p>Shop with confidence with reputable sellers</p>
-            </div>
-        </div>
     </div>
 </div>
 
@@ -180,7 +163,7 @@
         <div class="box">
             <h3>Contact Us</h3>
             <p><i class="bx bxs-phone"></i>0756984236</p>
-            <p><i class="bx bxs-envelope"></i>stepup@gmail.com</p>
+            <p><i class="bx bxs-envelope"></i>melodymaster@gmail.com</p>
             <p><i class="bx bxs-location-plus"></i>Colombo, Sri Lanka</p>
             <div class="icons">
                 <i class="bx bxl-facebook"></i>
@@ -203,7 +186,7 @@
     </div>
 
     <div class="bottom">
-        <p>&copy; 2025 StepUp Shoes | All Rights Reserved</p>
+        <p>&copy; 2026 Melody Master | All Rights Reserved</p>
         <a href="admin panel/login.php">Become A Seller</a>
     </div>
 

@@ -38,7 +38,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - Order Details</title>
+        <title>Melody Master - Order Details</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
 
@@ -57,8 +57,9 @@
         <div class="banner">
             <div class="detail">
                 <h1>Order Details</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                <p>At Melody Master, we bring you the finest selection of musical instruments and accessories.<br>
+                From guitars and keyboards to studio equipment, every product is carefully curated to ensure quality<br>
+                and enhance your musical journey.
                 </p>
                 <span>Home <i class="bx bxs-right-arrow-alt"></i> Order Details</span>
             </div>
@@ -114,7 +115,7 @@
                             <a href="checkout.php?get_id=<?= htmlspecialchars($fetch_product['product_id']); ?>" class="btn" style="line-height: 3">Order Again</a>
                         <?php } else { ?>
                             <form action="" method="post">
-                                <button type="submit" name="cancel" class="btn" onclick="return confirm('Do You Want To Cancel This Product?');">Cancel</button>
+                                <button type="submit" name="cancel" class="btn" onclick="return confirm('Do You Want To Cancel This Order?');">Cancel</button>
                             </form>
                         <?php } ?>
                     </div>

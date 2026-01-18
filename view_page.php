@@ -26,7 +26,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - Shop Page</title>
+        <title>Melody Master - Product Detail</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
@@ -44,17 +44,18 @@
 
         <div class="banner">
             <div class="detail">
-                <h1>Product Detail</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
-                </p>
-                <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>Product Detail</span>
+                <h1>Instrument Detail</h1>
+                <p>At Melody Master, explore a curated range of musical instruments<br>
+                and accessories to elevate your musical journey.<br>
+                From guitars and keyboards to recording gear, every product is crafted for quality<br>
+                and designed to inspire your creativity.</p>
+                <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>Instrument Detail</span>
             </div>
         </div>
         
         <div class="view_page">
             <div class="heading">
-                <h1>Product Detail</h1>
+                <h1>Instrument Detail</h1>
                 <img src="images/seperator-img.png">
             </div>
 
@@ -87,7 +88,7 @@
 
                     <div class="options-group">
                         <div class="size-group">
-                            <label>Size:</label>
+                            <label>Variant:</label>
                             <div class="size-options">
                                 <?php
                                     $size_list = !empty($fetch_products['sizes']) ? explode(",", $fetch_products['sizes']) : [];
@@ -102,7 +103,7 @@
                                             }
                                         }
                                     } else {
-                                        echo '<p>No sizes available</p>';
+                                        echo '<p>No variants available</p>';
                                     }
                                 ?>
                             </div>
@@ -124,7 +125,7 @@
                                             }
                                         }
                                     } else {
-                                        echo '<p>No colors available</p>';
+                                        echo '<p>No color options available</p>';
                                     }
                                 ?>
                             </div>
@@ -143,7 +144,7 @@
             <?php 
                         }
                     } else {
-                        echo "<p class='error'>Product not found.</p>";
+                        echo "<p class='error'>Instrument not found.</p>";
                     }
                 }
             ?>
@@ -151,16 +152,13 @@
 
         <div class="products">
             <div class="heading">
-                <h1>Similar Products</h1>
+                <h1>Similar Instruments</h1>
                 <img src="images/seperator-img.png">
             </div>
             <?php include('shop_similar.php'); ?>
         </div>
 
-
-        
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
         <script src="js/admin.js"></script>
         <script src="js/user.js"></script>
         

@@ -5,7 +5,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - About Us Page</title>
+        <title>Melody Master - About Us</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
         
@@ -24,8 +24,10 @@
         <div class="banner">
             <div class="detail">
                 <h1>About Us</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                <p>
+                    At Melody Master, we are passionate about bringing music to life.<br>
+                    We offer a wide range of high-quality musical instruments and accessories<br>
+                    designed to inspire musicians of all levels — from beginners to professionals.
                 </p>
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>About Us</span>
             </div>
@@ -42,12 +44,17 @@
                 
                 <div class="story-container">
                     <div class="box">
-                        <p>StepUp Shoes is your go-to destination for premium, authentic footwear from globally trusted brands like <br> 
-                        Nike, Adidas, Jordan, Timberland, Puma, Reebok, AVI, and Fila. <br> 
-                        Whether you’re an athlete, fashion enthusiast, or casual sneaker lover, we’re here to elevate your step — one pair at a time.</p>
+                        <p>
+                            Melody Master is your trusted destination for premium musical instruments and audio equipment
+                            from globally recognized brands such as Yamaha, Fender, Roland, Gibson, Casio, Pearl, and more.<br>
+                            Whether you're a student, performer, producer, or hobbyist, we help you create the perfect sound.
+                        </p>
 
-                        <p>Founded with a passion for sneakers and street culture, StepUp Shoes began as a small retail store and quickly grew into a recognized online destination for quality footwear.<br>
-                        We've since partnered with trusted suppliers and brand distributors to serve customers across Sri Lanka.</p>
+                        <p>
+                            Founded by music enthusiasts, Melody Master began as a local instrument store and grew into
+                            a full-scale online music shop. Today, we proudly serve musicians across Sri Lanka by offering
+                            authentic products, expert guidance, and reliable after-sales support.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -56,16 +63,16 @@
 
         <div class="testimonial">
             <div class="heading">
-                <h1>Testimonial</h1>
+                <h1>Testimonials</h1>
                 <img src="images/seperator-img.png">
             </div>
             <div class="testimonial_container">
                 <div class="slide-row" id="slide">
                     <div class="slide-col">
                         <div class="user-text">
-                            <p>If you are looking for comfort and style, I highly recommend StepUp shoes! You won't regret it!</p>
+                            <p>Melody Master has everything I need as a guitarist. The quality and service are outstanding!</p>
                             <h2>Olivia</h2>
-                            <p>Author</p>
+                            <p>Music Teacher</p>
                         </div>
                         <div class="user-img">
                             <img src="images/testimonial1.jpg">
@@ -73,9 +80,9 @@
                     </div>
                     <div class="slide-col">
                         <div class="user-text">
-                            <p>I've been recommending StepUp to all my friends. The fit is perfect, and they're great for both everyday wear and active lifestyles.</p>
-                            <h2>Deniel</h2>
-                            <p>Author</p>
+                            <p>The keyboard I purchased sounds amazing. Highly recommend Melody Master for musicians.</p>
+                            <h2>Daniel</h2>
+                            <p>Composer</p>
                         </div>
                         <div class="user-img">
                             <img src="images/testimonial2.jpg">
@@ -83,9 +90,9 @@
                     </div>
                     <div class="slide-col">
                         <div class="user-text">
-                            <p>If you are looking for comfort and style, I highly recommend StepUp shoes! You won't regret it!</p>
+                            <p>Fast delivery and excellent product quality. Melody Master never disappoints!</p>
                             <h2>Sophia</h2>
-                            <p>Author</p>
+                            <p>Music Student</p>
                         </div>
                         <div class="user-img">
                             <img src="images/testimonial3.jpg">
@@ -93,9 +100,9 @@
                     </div>
                     <div class="slide-col">
                         <div class="user-text">
-                            <p>I've been recommending StepUp to all my friends. The fit is perfect, and they're great for both everyday wear and active lifestyles.</p>
-                            <h2>Alexa</h2>
-                            <p>Author</p>
+                            <p>Great collection of instruments and accessories. Perfect place for professionals.</p>
+                            <h2>Alex</h2>
+                            <p>Studio Musician</p>
                         </div>
                         <div class="user-img">
                             <img src="images/testimonial4.jpg">
@@ -111,8 +118,6 @@
             </div>
         </div>
 
-
-
         <div class="mission">
             <div class="heading">
                 <h1>Our Mission</h1>
@@ -122,45 +127,53 @@
                 <div class="box">
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/abmen.png">
+                            <img src="images/guitar.jpg">
                         </div>
                         <div>
-                            <h2>Men's Shoes</h2>
-                            <p>Combining modern design with lasting comfort, our men's 
-                            collection is made to suit both casual and active lifesyles, ensuring support and style with every step.</p>
+                            <h2>Guitars</h2>
+                            <p>
+                                From acoustic to electric guitars, our collection offers exceptional tone,
+                                craftsmanship, and playability for musicians of every style.
+                            </p>
                         </div>
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/abwomen.png">
+                            <img src="images/key.jpg">
                         </div>
                         <div>
-                            <h2>Women's Shoes</h2>
-                            <p>Blending elegance with everyday ease, our women’s collection is crafted for confident style 
-                            and all-day comfort, wherever life takes you.</p>
+                            <h2>Keyboards & Pianos</h2>
+                            <p>
+                                Discover digital pianos and keyboards designed for learning, performance,
+                                and professional music production.
+                            </p>
                         </div>
                     </div>
-                    
                 </div>
+
                 <div class="box">
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/abkid.png">
+                            <img src="images/drum.jpg">
                         </div>
                         <div>
-                            <h2>Kids's Shoes</h2>
-                            <p>Designed for growing feet and endless adventures, our kids’ collection offers 
-                            playful designs, reliable support, and durability parents can trust.</p>
+                            <h2>Drums & Percussion</h2>
+                            <p>
+                                Explore acoustic and electronic drum kits built for rhythm, durability,
+                                and expressive performance.
+                            </p>
                         </div>
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/absport.png">
+                            <img src="images/acc.jpg">
                         </div>
                         <div>
-                            <h2>Sport's Shoes</h2>
-                            <p>Engineered for performance and built for movement, our sports collection 
-                            delivers the perfect balance of agility, support, and next-level comfort.</p>
+                            <h2>Accessories & Audio</h2>
+                            <p>
+                                Complete your setup with amplifiers, cables, stands, microphones,
+                                and essential music accessories.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -168,15 +181,10 @@
         </div>
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-
-        <script src="js/testimonial.js"></script>
+        <script src="js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
     
     </body>
-    
 </html>
-
-
-
