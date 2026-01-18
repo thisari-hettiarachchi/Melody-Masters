@@ -7,7 +7,7 @@
     ini_set('display_errors', '1');
 
     if (isset($_SESSION['email'])) {
-        $seller_email = $_SESSION['email'];
+        $admin_email = $_SESSION['email'];
     } else {
         header('location:login.php');
         exit;
@@ -45,17 +45,22 @@
                 <div class="user">
                     <div class="box-container">
                         <?php 
-                            $select_sellers = $conn->prepare("SELECT * FROM `sellers`");
+                            // Fetch all users who are sellers (role = 'admin' or your seller role)
+                            $select_sellers = $conn->prepare("SELECT * FROM `users` WHERE role = 'admin'");
                             $select_sellers->execute(); 
 
                             if ($select_sellers->rowCount() > 0) {
                                 while ($fetch_sellers = $select_sellers->fetch(PDO::FETCH_ASSOC)){
-                                    $seller_id = $fetch_sellers['seller_id'];
+                                    $seller_id = $fetch_sellers['user_id'];
                         ?>
                         <div class="box">
-                            <img src="../uploaded_files/<?= htmlspecialchars($fetch_sellers['image']); ?>" alt="Seller Image">
+                            <?php if(!empty($fetch_sellers['profile_image'] ?? '')): ?>
+                                <img src="../uploaded_files/<?= htmlspecialchars($fetch_sellers['profile_image']); ?>" alt="Seller Image">
+                            <?php else: ?>
+                                <img src="../images/default-user.png" alt="Default Seller Image">
+                            <?php endif; ?>
                             <p>Seller Id: <span><?= htmlspecialchars($seller_id); ?></span></p>
-                            <p>Seller Name: <span><?= htmlspecialchars($fetch_sellers['name']); ?></span></p>
+                            <p>Seller Name: <span><?= htmlspecialchars($fetch_sellers['first_name'] . ' ' . $fetch_sellers['last_name']); ?></span></p>
                             <p>Seller Email: <span><?= htmlspecialchars($fetch_sellers['email']); ?></span></p>
                         </div>
                         <?php
