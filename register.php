@@ -7,9 +7,6 @@
         $email = $_POST['email'];
         $pass = $_POST['pass'];
         $cpass = $_POST['cpass'];
-        $image = $_FILES['image']['name'];
-        $image_tmp_name = $_FILES['image']['tmp_name'];
-        $image_folder = 'uploaded_files/' . $image;
 
         $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
         $stmt->execute([$email]);
@@ -21,18 +18,9 @@
             if ($pass !== $cpass) {
                 $warning_msg[] = "Passwords do not match.";
             } else {
-                $allowed_extensions = ['jpg', 'jpeg', 'png', 'gif'];
-                $image_extension = pathinfo($image, PATHINFO_EXTENSION);
-        
-                if (!in_array(strtolower($image_extension), $allowed_extensions)) {
-                    $error_msg[] = "Invalid image type.";
-                } elseif (!move_uploaded_file($image_tmp_name, $image_folder)) {
-                    $error_msg[] = "Failed to upload the image.";
-                } else {
-                    $stmt = $conn->prepare("INSERT INTO users (user_id, name, email, password, image) VALUES (?, ?, ?, ?, ?)");
-                    $stmt->execute([$user_id, $name, $email, $pass, $image]);
-                    $success_msg[] = "Successfully registered! Please login.";
-                }
+                $stmt = $conn->prepare("INSERT INTO users (user_id, name, email, password) VALUES (?, ?, ?, ?)");
+                $stmt->execute([$user_id, $name, $email, $pass]);
+                $success_msg[] = "Successfully registered! Please login.";
             }
         }
     }
@@ -86,12 +74,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="input-field">
-                    <p>Your Profile <span>*</span></p>
-                    <input type="file" name="image" accept="image/*" required class="box">
-                </div>
-                    <p class="link">Already have an account? <a href="login.php">Login</a></p>
-                    <input type="submit" name="submit" value="register now" class="btn">
+                
+                <p class="link">Already have an account? <a href="login.php">Login</a></p>
+                <input type="submit" name="submit" value="register now" class="btn">
             </form>
         </div>
 

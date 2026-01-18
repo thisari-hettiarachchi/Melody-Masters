@@ -30,7 +30,7 @@
                 $insert_message->execute([$user_id, $name, $email, $subject, $message]);
 
                 if ($insert_message->rowCount() > 0) {
-                    $_SESSION['success_msg'] = "Message Sent Successfully"; // store in session
+                    $_SESSION['success_msg'] = "Message Sent Successfully"; 
                 } else {
                     $_SESSION['warning_msg'] = "Failed to Send Message"; 
                 }
@@ -38,7 +38,7 @@
                 $_SESSION['warning_msg'] = "Database Error: " . $e->getMessage(); 
             }
 
-            header("Location: " . $_SERVER['PHP_SELF']); // redirect
+            header("Location: " . $_SERVER['PHP_SELF']); 
             exit;
         } else {
             $_SESSION['warning_msg'] = 'Please Login First';
@@ -50,8 +50,6 @@
 
 
 
-
-
 <!DOCTYPE html>
 <html>
     <head>
@@ -59,7 +57,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - Contact Us Page</title>
+        <title>MelodyMaster - Contact Us Page</title>
 
         <link rel="stylesheet" type="text/css" href="css/userstyles.css">
 
@@ -78,8 +76,9 @@
         <div class="banner">
             <div class="detail">
                 <h1>Contact Us</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                <p>At Melody Masters, we’re dedicated to providing you with the perfect  <br> harmony of quality, style,
+                and comfort in every instrument you choose. Whether you have questions, <br>  feedback, or need assistance,
+                our team is here to help you create  <br> the music you love. Reach out to us, and let’s make your musical journey unforgettable.
                 </p>
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>Contact Us</span>
             </div>
@@ -122,7 +121,7 @@
                         </div>
                         <div class="detail">
                             <h4>Mail Us</h4>
-                            <span>stepupshoes@gmail.com</span>
+                            <span>melodymaster@gmail.com</span>
                         </div>
                     </div>
                     <div class="box">
@@ -133,7 +132,7 @@
                         </div>
                         <div class="detail">
                             <h4>Website</h4>
-                            <span>www.stepupshoes.com</span>
+                            <span>www.melodymaster.com</span>
                         </div>
                     </div>
                 </div>
