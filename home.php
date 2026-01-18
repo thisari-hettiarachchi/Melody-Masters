@@ -123,25 +123,25 @@
             <div class="box-container">
                 <a href="shop.php?category=guitar" class="box category-link" aria-label="Shop Guitars">
                     <div class="category-content">
-                        <img src="images/acoustic_guitar.jpg" alt="Acoustic Guitar">
+                        <img src="images/guitar.jpg" alt="Acoustic Guitar">
                         <h3 class="btn">Guitars</h3>
                     </div>
                 </a>
                 <a href="shop.php?category=piano" class="box category-link" aria-label="Shop Pianos">
                     <div class="category-content">
-                        <img src="images/keyboard.jpg" alt="Keyboard">
+                        <img src="images/key.jpg" alt="Keyboard">
                         <h3 class="btn">Keyboards</h3>
                     </div>
                 </a>
                 <a href="shop.php?category/drums" class="box category-link" aria-label="Shop Drums">
                     <div class="category-content">
-                        <img src="images/drumset.jpg" alt="Drums">
+                        <img src="images/drum.jpg" alt="Drums">
                         <h3 class="btn">Drums</h3>
                     </div>
                 </a>
                 <a href="shop.php?category/accessories" class="box category-link" aria-label="Shop Accessories">
                     <div class="category-content">
-                        <img src="images/accessories.jpg" alt="Music Accessories">
+                        <img src="images/acc.jpg" alt="Music Accessories">
                         <h3 class="btn">Accessories</h3>
                     </div>
                 </a>
