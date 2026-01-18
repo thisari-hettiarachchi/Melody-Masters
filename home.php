@@ -69,26 +69,27 @@
             </div>
             <div class="box-container">
                 <?php
-                    $select_products = $conn->prepare("SELECT * FROM `product` WHERE status = ?");
+                    // Fixed table name and added status column
+                    $select_products = $conn->prepare("SELECT * FROM `products` WHERE status = ?");
                     $select_products->execute(['active']);
 
                     if ($select_products->rowCount() > 0) {
                         while($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)){
                 ?>
 
-                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
-                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                <form action="" method="post" class="box <?php if($fetch_products['stock_quantity'] == 0){echo"disabled";}?>">
+                    <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
                     <?php  
-                        if ($fetch_products['stock'] > 9) { ?>
+                        if ($fetch_products['stock_quantity'] > 9) { ?>
                             <span class="stock" style="color: green;">In Stock</span>
-                        <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                        <?php } elseif ($fetch_products['stock_quantity'] == 0) { ?>
                             <span class="stock" style="color: red;">Out Of Stock</span>
                         <?php } else { ?>
                             <span class="stock" style="color: red;">Only Few Left</span>
                         <?php } ?>
 
                     <div class="content">
-                        <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                        <h3 class="name"><?= $fetch_products['product_name']; ?></h3>
                         <div class="button">
                             <div class="button-row">
                                 <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
@@ -172,25 +173,25 @@
             <div class="box-container">
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/yamaha_logo.png" alt="Yamaha">
+                        <img src="images/yamaha.png" alt="Yamaha">
                         <h3 class="btn">Yamaha</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/fender_logo.png" alt="Fender">
+                        <img src="images/fender.png" alt="Fender">
                         <h3 class="btn">Fender</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/roland_logo.png" alt="Roland">
+                        <img src="images/roland.png" alt="Roland">
                         <h3 class="btn">Roland</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/gibson_logo.png" alt="Gibson">
+                        <img src="images/gibson.png" alt="Gibson">
                         <h3 class="btn">Gibson</h3>
                     </a>
                 </div>
