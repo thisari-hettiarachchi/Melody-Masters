@@ -47,8 +47,7 @@
                         Discover our curated collection of professional instruments designed to inspire musicians at every level. From classic acoustics to modern electrics.
                     </p>
                     <div class="hero-actions">
-                        <a href="#" class="btn btn-primary">Explore Collection</a>
-                        <a href="#" class="btn btn-secondary">Learn More</a>
+                        <a href="shop.php" class="btn btn-primary">Explore Collection</a>
                     </div>
                 </div>
             </div>

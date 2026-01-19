@@ -72,7 +72,6 @@ foreach ($categories as $category) {
 
     <div class="box-container">
         <?php
-        // ✅ FIXED: removed non-existing `status` column
         $select_products = $conn->prepare("SELECT * FROM `products`");
         $select_products->execute();
 
