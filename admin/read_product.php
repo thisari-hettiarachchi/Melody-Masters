@@ -1,5 +1,5 @@
-<?php  
-include '../components/connect.php';
+<?php 
+include '../config/connect.php';
 session_start();
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -12,7 +12,7 @@ if (!isset($_SESSION['email'])) {
 }
 
 $email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT admin_id, name FROM admin WHERE email = ?");
+$stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
 $stmt->execute([$email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 $admin_id = $admin['admin_id'] ?? null;
@@ -64,8 +64,8 @@ if (isset($_POST['delete'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>StepUpShoes - Show Product</title>
-    <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
-    <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
 </head>
@@ -75,7 +75,7 @@ if (isset($_POST['delete'])) {
     <section class="read-post">
         <div class="heading">
             <h1>Product Details</h1>
-            <img src="../images/seperator-img.png">
+            <img src="../assets/images/seperator-img.png">
         </div>
         <div class="box-container">
             <?php if (isset($product)) { ?>
@@ -116,7 +116,7 @@ if (isset($_POST['delete'])) {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-<script src="../js/admin.js"></script>
+<script src="../assets/js/admin.js"></script>
 <?php include('../components/alert.php'); ?>
 </body>
 </html>

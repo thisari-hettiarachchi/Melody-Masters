@@ -84,8 +84,8 @@
             <?php } else { ?>
                 <h3 style="margin-bottom: 1rem;">Please Login or Register</h3>
                 <div class="flex-btn">
-                    <a href="login.php" class="btn">Login</a>
-                    <a href="register.php" class="btn">Register</a>
+                    <a href="./auth/login.php" class="btn">Login</a>
+                    <a href="./auth/register.php" class="btn">Register</a>
                 </div>
             <?php } ?>
         </div>

@@ -1,0 +1,72 @@
+<?php 
+include_once '../config/connect.php';
+
+session_start();
+
+$fetch_profile = null;
+
+if (isset($_SESSION['email'])) {
+    $email = $_SESSION['email']; 
+
+    // Fetch staff profile
+    $select_profile = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
+    $select_profile->execute([$email]);
+
+    if ($select_profile->rowCount() > 0) {
+        $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
+    }
+}
+?>
+
+<header>
+    <div class="logo">
+        <img src="../assets/images/logonew.png" width="200">
+    </div>
+    <div class="right">
+        <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
+        <div class="toggle-btn"><i class="bx bx-menu"></i></div>
+    </div>
+
+    <div class="profile-detail">
+        <?php if ($fetch_profile) { ?>
+            <p><?= htmlspecialchars($fetch_profile['first_name'] . ' ' . $fetch_profile['last_name']); ?></p>
+            <div class="flex-btn">
+                <a href="profile.php" class="btn">Profile</a>
+                <a href="../auth/logout.php" onclick="return confirm('Logout from this website?');" class="btn">Logout</a>
+            </div>
+        <?php } else { ?>
+            <p>Profile not found.</p>
+        <?php } ?>
+    </div>
+
+</header>
+
+<div class="sidebar-container">
+    <div class="sidebar">
+        <?php if ($fetch_profile): ?>
+            <div class="profile">
+                <p><?= htmlspecialchars($fetch_profile['first_name'] . ' ' . $fetch_profile['last_name']); ?></p>
+                <span>Staff Member</span>
+            </div>
+        <?php else: ?>
+            <p>Profile not found.</p>
+        <?php endif; ?>
+        <h5>Menu</h5>
+        <div class="navbar">
+            <ul>
+                <li><a href="dahboard.php"><i class="bx bxs-home-smile"></i>Dashboard</a></li>
+                <li><a href="manage_products.php"><i class="bx bxs-shopping-bags"></i>Manage Products</a></li>
+                <li><a href="manage_orders.php"><i class="bx bxs-food-menu"></i>Manage Orders</a></li>
+                <li><a href="profile.php"><i class="bx bxs-user-detail"></i>My Profile</a></li>
+                <li><a href="../auth/logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i>Logout</a></li>
+            </ul>
+        </div>
+        <h5>Find Us</h5>
+        <div class="social-links">
+            <i class="bx bxl-facebook"></i>
+            <i class="bx bxl-instagram-alt"></i>
+            <i class="bx bxl-linkedin"></i>
+            <i class="bx bxl-twitter"></i>
+        </div>
+    </div>
+</div>

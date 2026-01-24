@@ -79,7 +79,7 @@
                     <?php } ?>
 
                     <div class="content">
-                        <img src="images/shape-19.png" alt="" class="shape">
+                        <img src="assets/images/shape-19.png" alt="" class="shape">
                         <h3 class="name"><?= htmlspecialchars($fetch_products['name']); ?></h3>
 
                         <div class="button">

@@ -1,5 +1,5 @@
 <?php 
-include '../components/connect.php';
+include '../config/connect.php';
 session_start();
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -11,7 +11,7 @@ if (!isset($_SESSION['email'])) {
 }
 
 $email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT admin_id, name FROM admin WHERE email = ?");
+$stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
 $stmt->execute([$email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 $admin_id = $admin['admin_id'] ?? null;
@@ -110,9 +110,9 @@ if (isset($_POST['delete_image'])) {
 
     <title>StepUpShoes - Edit Products</title>
 
-    <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
-
-    <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+<link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
+    
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
@@ -125,7 +125,7 @@ if (isset($_POST['delete_image'])) {
         <section class="post-editor">
             <div class="heading">
                 <h1>Edit Products</h1>
-                <img src="../images/seperator-img.png">
+                <img src="../assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php 
@@ -221,7 +221,7 @@ if (isset($_POST['delete_image'])) {
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-    <script src="../js/admin.js"></script>
+    <script src="../assets/js/admin.js"></script>
     <?php include('../components/alert.php'); ?>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <?php 
-include '../components/connect.php';
+include '../config/connect.php';
 
 session_start();
 
@@ -15,12 +15,12 @@ if (isset($_SESSION['email'])) {
 }
 
 // Fetch admin profile
-$fetch_admin = $conn->prepare("SELECT * FROM `admin` WHERE email = ?");
+$fetch_admin = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'admin'");
 $fetch_admin->execute([$admin_email]);
 
 if ($fetch_admin->rowCount() > 0) {
     $fetch_profile = $fetch_admin->fetch(PDO::FETCH_ASSOC);
-    $admin_id = $fetch_profile['admin_id']; 
+    $admin_id = $fetch_profile['user_id']; 
 } else {
     header('location:login.php'); 
     exit;
@@ -46,9 +46,9 @@ $number_of_orders = $select_orders->rowCount();
 
     <title>StepUpShoes - Admin Profile Page</title>
 
-    <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     
-    <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -63,16 +63,12 @@ $number_of_orders = $select_orders->rowCount();
         <div class="seller-profile">
             <div class="heading">
                 <h1>Profile Details</h1>
-                <img src="../images/seperator-img.png">
+                <img src="../assets/images/seperator-img.png">
             </div>
             <div class="details">
                 <div class="seller">
-                    <?php if(!empty($fetch_profile['image'])): ?>
-                        <img src="../uploaded_files/<?= $fetch_profile['image']; ?>" class="logo-img" width="100">
-                    <?php else: ?>
-                        <img src="../images/default-avatar.png" class="logo-img" width="100">
-                    <?php endif; ?>
-                    <h3 class="name"><?= htmlspecialchars($fetch_profile['name']); ?></h3>
+                    <img src="../assets/images/default-avatar.png" class="logo-img" width="100">
+                    <h3 class="name"><?= htmlspecialchars(($fetch_profile['first_name'] ?? '') . ' ' . ($fetch_profile['last_name'] ?? '')); ?></h3>
                     <span>Admin</span>
                     <a href="update.php" class="btn">Update Profile</a>
                 </div>
@@ -94,7 +90,7 @@ $number_of_orders = $select_orders->rowCount();
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
     
-    <script src="../js/admin.js"></script>
+    <script src="../assets/js/admin.js"></script>
 
     <?php include('../components/alert.php'); ?>
 

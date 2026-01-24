@@ -1,5 +1,5 @@
 <?php 
-include 'components/connect.php';
+include '../config/connect.php';
 
 session_start();
 
@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($email) || empty($pass)) {
         $error_msg[] = "Please fill both email and password.";
     } else {
-        $sql = "SELECT user_id, email, password FROM users WHERE email = :email";
+        $sql = "SELECT user_id, email, password_hash FROM users WHERE email = :email";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
@@ -22,12 +22,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
             
-            if ($pass === $row['password']) {
+            // Check if password is hashed or plain text (for backward compatibility)
+            if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 $_SESSION['email'] = $row['email'];
                 setcookie('email', $row['email'], time() + (86400 * 30), "/"); 
                 setcookie('user_id', $row['user_id'], time() + (86400 * 30), "/"); 
                 
-                header("Location: home.php");
+                header("Location: ../home.php");
                 exit();
             } else {
                 $error_msg[] = "Invalid password. Please try again.";
@@ -46,14 +47,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Melody Master - User Login</title>
 
-    <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-    <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="../assets/css/userstyles.css">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
 </head>
 <body>
 
-<?php include('components/user_header.php'); ?>
 
 <div class="form-container">
     <form action="" method="post" enctype="multipart/form-data" class="login">
@@ -72,11 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-<script src="js/user.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/adminscript.js"></script>
+<script src="../assets/js/user.js"></script>
 
-<?php include('components/alert.php'); ?>
+<?php include('../components/alert.php'); ?>
 
 </body>
 </html>

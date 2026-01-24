@@ -19,32 +19,25 @@
 
     if (isset($_POST['send_message'])) {
         if (!empty($user_id)) {
-            $name = htmlspecialchars($_POST['name']);
-            $email = $user_email; 
             $subject = htmlspecialchars($_POST['subject']);
-            $message = htmlspecialchars($_POST['message']);
+            $message_text = htmlspecialchars($_POST['message']);
 
-            // Corrected table name to 'messages'
-            $insert_message = $conn->prepare("INSERT INTO `messages` (user_id, name, email, subject, message) VALUES(?, ?, ?, ?, ?)");
+            // Insert into message table (as per DB schema)
+            $insert_message = $conn->prepare("INSERT INTO `message` (user_id, subject, message) VALUES(?, ?, ?)");
 
             try {   
-                $insert_message->execute([$user_id, $name, $email, $subject, $message]);
+                $insert_message->execute([$user_id, $subject, $message_text]);
 
                 if ($insert_message->rowCount() > 0) {
-                    $_SESSION['success_msg'] = "Message Sent Successfully"; 
+                    $success_msg[] = "Message Sent Successfully"; 
                 } else {
-                    $_SESSION['warning_msg'] = "Failed to Send Message"; 
+                    $warning_msg[] = "Failed to Send Message"; 
                 }
             } catch (PDOException $e) {
-                $_SESSION['warning_msg'] = "Database Error: " . $e->getMessage(); 
+                $warning_msg[] = "Database Error: " . $e->getMessage(); 
             }
-
-            header("Location: " . $_SERVER['PHP_SELF']); 
-            exit;
         } else {
-            $_SESSION['warning_msg'] = 'Please Login First';
-            header("Location: " . $_SERVER['PHP_SELF']);
-            exit;
+            $warning_msg[] = 'Please Login First';
         }
     }
 ?>
@@ -152,20 +145,12 @@
                 <div class="contact-form-container">
                     <form action="" method="post" class="register">
                         <div class="input-field">
-                            <label>Name<sup>*</sup></label>
-                            <input type="text" class="box" name="name" required placeholder="Enter your name">
-                        </div>
-                        <div class="input-field">
-                            <label>Email<sup>*</sup></label>
-                            <input type="text" class="box" name="email"  placeholder="Enter your email" value="<?= htmlspecialchars($user_email); ?>" readonly>
-                        </div>
-                        <div class="input-field">
                             <label>Subject<sup>*</sup></label>
-                            <input type="text" class="box" name="subject" required placeholder="Enter your reason">
+                            <input type="text" class="box" name="subject" required placeholder="Enter your subject">
                         </div>
                         <div class="input-field">
                             <label>Message<sup>*</sup></label>
-                            <textarea class="box" name="message" cols="30" rows="4" required placeholder="Enter message"></textarea>
+                            <textarea class="box" name="message" cols="30" rows="6" required placeholder="Enter your message"></textarea>
                         </div>
                         <button type="submit" name="send_message" class="btn">Send Message</button>
                     </form>

@@ -1,8 +1,6 @@
 <?php 
 
-include '../components/connect.php';
-
-session_start();
+include '../config/connect.php';
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
@@ -10,12 +8,12 @@ ini_set('display_errors', '1');
 if (isset($_SESSION['email'])) {
     $email = $_SESSION['email'];
 
-    $stmt = $conn->prepare("SELECT admin_id FROM admin WHERE email = ?");
+    $stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ? AND role = 'admin'");
     $stmt->execute([$email]);
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($admin) {
-        $admin_id = $admin['admin_id'];
+        $admin_id = $admin['user_id'];
     } else {
         $admin_id = null;
     }
@@ -62,7 +60,7 @@ if (isset($_POST['delete'])) {
     
     <title>StepUpShoes - Show Products Page</title>
 
-    <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     
     <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
 
@@ -80,7 +78,7 @@ if (isset($_POST['delete'])) {
         <section class="show-post">
             <div class="heading">
                 <h1>Your Products</h1>
-                <img src="../images/seperator-img.png">
+                <img src="../assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php 
@@ -123,7 +121,7 @@ if (isset($_POST['delete'])) {
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-    <script src="../js/admin.js"></script>
+    <script src="../assets/js/admin.js"></script>
     
     <?php include('../components/alert.php'); ?>
 

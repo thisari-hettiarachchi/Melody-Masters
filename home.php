@@ -56,26 +56,26 @@
             <div class="image-panel">
                 <div class="image-slider">
                     <div class="slide active">
-                        <img src="images/hero.png" alt="Acoustic Guitar">
+                        <img src="assets/images/hero.png" alt="Acoustic Guitar">
                     </div>
                     <div class="slide">
-                        <img src="images/hero1.png" alt="Electric Guitar">
+                        <img src="assets/images/hero1.png" alt="Electric Guitar">
                     </div>
                     <div class="slide">
-                        <img src="images/hero3.png" alt="Keyboard">
+                        <img src="assets/images/hero3.png" alt="Keyboard">
                     </div>
                 </div>
 
                 <!-- Slide Indicators -->
                 <div class="slide-indicators">
                     <div class="indicator active" data-slide="0">
-                        <img src="images/hero.png" alt="Acoustic">
+                        <img src="assets/images/hero.png" alt="Acoustic">
                     </div>
                     <div class="indicator" data-slide="1">
-                        <img src="images/hero1.png" alt="Electric">
+                        <img src="assets/images/hero1.png" alt="Electric">
                     </div>
                     <div class="indicator" data-slide="2">
-                        <img src="images/hero3.png" alt="Keyboard">
+                        <img src="assets/images/hero3.png" alt="Keyboard">
                     </div>
                 </div>
             </div>
@@ -85,7 +85,7 @@
         <div class="products">
             <div class="heading">
                 <h1>Our Latest Instruments</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php
@@ -138,30 +138,30 @@
         <div class="categories">
             <div class="heading">
                 <h1>Shop by Category</h1>
-                <img src="images/seperator-img.png" alt="Separator">
+                <img src="assets/images/seperator-img.png" alt="Separator">
             </div>
             <div class="box-container">
                 <a href="shop.php?category=guitar" class="box category-link" aria-label="Shop Guitars">
                     <div class="category-content">
-                        <img src="images/guitar.jpg" alt="Acoustic Guitar">
+                        <img src="assets/images/guitar.jpg" alt="Acoustic Guitar">
                         <h3 class="btn">Guitars</h3>
                     </div>
                 </a>
                 <a href="shop.php?category=piano" class="box category-link" aria-label="Shop Pianos">
                     <div class="category-content">
-                        <img src="images/key.jpg" alt="Keyboard">
+                        <img src="assets/images/key.jpg" alt="Keyboard">
                         <h3 class="btn">Keyboards</h3>
                     </div>
                 </a>
                 <a href="shop.php?category/drums" class="box category-link" aria-label="Shop Drums">
                     <div class="category-content">
-                        <img src="images/drum.jpg" alt="Drums">
+                        <img src="assets/images/drum.jpg" alt="Drums">
                         <h3 class="btn">Drums</h3>
                     </div>
                 </a>
                 <a href="shop.php?category/accessories" class="box category-link" aria-label="Shop Accessories">
                     <div class="category-content">
-                        <img src="images/acc.jpg" alt="Music Accessories">
+                        <img src="assets/images/acc.jpg" alt="Music Accessories">
                         <h3 class="btn">Accessories</h3>
                     </div>
                 </a>
@@ -188,30 +188,30 @@
         <div class="brands">
             <div class="heading">
                 <h1>Shop by Brands</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/yamaha.png" alt="Yamaha">
+                        <img src="assets/images/yamaha.png" alt="Yamaha">
                         <h3 class="btn">Yamaha</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/fender.png" alt="Fender">
+                        <img src="assets/images/fender.png" alt="Fender">
                         <h3 class="btn">Fender</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/roland.png" alt="Roland">
+                        <img src="assets/images/roland.png" alt="Roland">
                         <h3 class="btn">Roland</h3>
                     </a>
                 </div>
                 <div class="box">
                     <a href="shop.php" class="brand-content">
-                        <img src="images/gibson.png" alt="Gibson">
+                        <img src="assets/images/gibson.png" alt="Gibson">
                         <h3 class="btn">Gibson</h3>
                     </a>
                 </div>

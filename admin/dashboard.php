@@ -1,5 +1,5 @@
 <?php
-include '../components/connect.php';
+include '../config/connect.php';
 session_start();
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -8,14 +8,14 @@ ini_set('display_errors', '1');
 if (isset($_SESSION['email'])) {
     $email = $_SESSION['email'];
 
-    $stmt = $conn->prepare("SELECT admin_id, name, image FROM admin WHERE email = ?");
+    $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
     $stmt->execute([$email]);
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($admin) {
-        $admin_id = $admin['admin_id'];
-        $admin_name = $admin['name'];
-        $admin_image = $admin['image'];
+        $admin_id = $admin['user_id'];
+        $admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
+        $admin_image = '../assets/images/default-avatar.png';
     } else {
         $admin_id = null;
         $admin_name = null;
@@ -45,8 +45,8 @@ $number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE o
 
     <title>StepUpShoes - Admin Dashboard</title>
 
-    <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
-    <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
 </head>
@@ -58,7 +58,7 @@ $number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE o
         <section class="dashboard">
             <div class="heading">
                 <h1>Dashboard</h1>
-                <img src="../images/seperator-img.png">
+                <img src="../assets/images/seperator-img.png">
             </div>
 
             <!-- Logged-in Admin Info -->
@@ -126,7 +126,7 @@ $number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE o
     </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-<script src="../js/admin.js"></script>
+<script src="../assets/js/admin.js"></script>
 <?php include('../components/alert.php'); ?>
 
 </body>

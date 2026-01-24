@@ -1,5 +1,5 @@
 <?php 
-include '../components/connect.php';
+include '../config/connect.php';
 session_start();
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -14,7 +14,7 @@ if (!isset($_SESSION['email'])) {
 $email = $_SESSION['email'];
 
 // Fetch admin profile
-$select_admin = $conn->prepare("SELECT * FROM `admin` WHERE email = ? LIMIT 1");
+$select_admin = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'admin' LIMIT 1");
 $select_admin->execute([$email]);
 $fetch_admin = $select_admin->fetch(PDO::FETCH_ASSOC);
 
@@ -23,9 +23,9 @@ if (!$fetch_admin) {
     exit();
 }
 
-$admin_id = $fetch_admin['admin_id'];
-$prev_pass = $fetch_admin['password'];
-$prev_image = $fetch_admin['image'];
+$admin_id = $fetch_admin['user_id'];
+$prev_pass = $fetch_admin['password_hash'];
+$prev_image = null;
 
 if (isset($_POST['submit'])) {
     $name = $_POST['name'];
@@ -34,48 +34,31 @@ if (isset($_POST['submit'])) {
     $email_input = $_POST['email'];
     $email_input = filter_var($email_input, FILTER_SANITIZE_EMAIL);
 
-    // Update name
+    // Update name fields
     if (!empty($name)) {
-        $update_name = $conn->prepare("UPDATE `admin` SET name = ? WHERE admin_id = ?");
-        $update_name->execute([$name, $admin_id]);
-        $success_msg[] = 'Username Updated Successfully';
+        $parts = explode(' ', $name, 2);
+        $first = $parts[0] ?? '';
+        $last = $parts[1] ?? '';
+        $update_name = $conn->prepare("UPDATE `users` SET first_name = ?, last_name = ? WHERE user_id = ?");
+        $update_name->execute([$first, $last, $admin_id]);
+        $success_msg[] = 'Name Updated Successfully';
     }
 
     // Update email
     if (!empty($email_input)) {
-        $select_email = $conn->prepare("SELECT * FROM `admin` WHERE email = ? AND admin_id != ?");
+        $select_email = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND user_id != ?");
         $select_email->execute([$email_input, $admin_id]);
 
         if ($select_email->rowCount() > 0) {
             $warning_msg[] = 'Email Already Exist';
         } else {
-            $update_email = $conn->prepare("UPDATE `admin` SET email = ? WHERE admin_id = ?");
+            $update_email = $conn->prepare("UPDATE `users` SET email = ? WHERE user_id = ?");
             $update_email->execute([$email_input, $admin_id]);
             $success_msg[] = 'Email Updated Successfully';
         }
     }
 
-    // Update image
-    $image = $_FILES['image']['name'];
-    $image = filter_var($image, FILTER_SANITIZE_STRING);
-    $image_size = $_FILES['image']['size'];
-    $image_tmp_name = $_FILES['image']['tmp_name'];
-    $image_folder = '../uploaded_files/' . $image;
-
-    if ($image) {
-        if ($image_size > 2000000) {
-            $warning_msg[] = 'Image Size Is Too Large';
-        } else {
-            $update_image = $conn->prepare("UPDATE `admin` SET image = ? WHERE admin_id = ?");
-            $update_image->execute([$image, $admin_id]);
-            move_uploaded_file($image_tmp_name, $image_folder);
-
-            if ($prev_image != '' && $prev_image != $image) {
-                unlink('../uploaded_files/' . $prev_image);
-            }
-            $success_msg[] = 'Image Updated Successfully';
-        }
-    }
+    // Image update removed (users table has no image field). Optional user avatar could be added later.
 
     // Update password
     $old_pass = $_POST['old_pass'];
@@ -90,7 +73,7 @@ if (isset($_POST['submit'])) {
         } else {
             if (!empty($new_pass)) {
                 $hashed_pass = password_hash($new_pass, PASSWORD_DEFAULT);
-                $update_pass = $conn->prepare("UPDATE `admin` SET password = ? WHERE admin_id = ?");
+                $update_pass = $conn->prepare("UPDATE `users` SET password_hash = ? WHERE user_id = ?");
                 $update_pass->execute([$hashed_pass, $admin_id]);
                 $success_msg[] = 'Password Updated Successfully';
             } else {
@@ -107,8 +90,8 @@ if (isset($_POST['submit'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>StepUpShoes - Admin Profile Page</title>
-    <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
-    <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
+    <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
 </head>
@@ -120,7 +103,7 @@ if (isset($_POST['submit'])) {
             <div class="form-container">
                 <div class="heading">
                     <h1>Update Profile Details</h1>
-                    <img src="../images/seperator-img.png">
+                    <img src="../assets/images/seperator-img.png">
                 </div>
                 <form action="" method="post" enctype="multipart/form-data" class="register">
                     <div class="img-box">
@@ -163,7 +146,7 @@ if (isset($_POST['submit'])) {
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-    <script src="../js/admin.js"></script>
+    <script src="../assets/js/admin.js"></script>
     <?php include('../components/alert.php'); ?>
 </body>
 </html>

@@ -106,7 +106,7 @@ if (isset($_COOKIE['email'])) {
                         <?= $fetch_order['order_date']; ?>
                     </p>
 
-                    <img src="images/shape-19.png" alt="" class="shape">
+                    <img src="assets/images/shape-19.png" alt="" class="shape">
 
                     <div class="row">
                         <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>

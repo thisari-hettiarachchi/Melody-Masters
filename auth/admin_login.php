@@ -1,5 +1,5 @@
 <?php 
-include '../components/connect.php';
+include '../config/connect.php';
 
 session_start();
 
@@ -12,8 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($email) || empty($pass)) {
         $error_msg[] = "Please fill both email and password.";
     } else {
-        // Query admin table
-        $sql = "SELECT admin_id, email, password FROM admin WHERE email = :email";
+        // Authenticate via users table for admin role
+        $sql = "SELECT user_id, email, password_hash, role FROM users WHERE email = :email AND role = 'admin'";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
@@ -21,16 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            if ($pass === $row['password']) {
+            if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 $_SESSION['email'] = $row['email'];
-                $_SESSION['admin_id'] = $row['admin_id'];
-                header("Location: dashboard.php");
+                $_SESSION['user_id'] = $row['user_id'];
+                $_SESSION['role'] = 'admin';
+                header("Location: ../admin/dashboard.php");
                 exit();
             } else {
                 $error_msg[] = "Invalid password. Please try again.";
             }
         } else {
-            $warning_msg[] = "Email not found. Please register.";
+            $warning_msg[] = "Admin account not found.";
         }
     }
 }
@@ -47,9 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         <title>StepUpShoes - Seller login page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
+        <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
         
-        <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+        <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
         
@@ -69,14 +70,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
                     </div>
                         
-                <p class="link">Don't have an account? <a href="register.php">Register Now</a></p>
+                <p class="link">Don't have an account? <a href="admin_register.php">Register Admin</a></p>
                 <input type="submit" name="submit" value="login now" class="btn">
             </form>
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="../js/admin.js"></script>
+        <script src="../assets/js/admin.js"></script>
 
         <?php include('../components/alert.php'); ?>
         

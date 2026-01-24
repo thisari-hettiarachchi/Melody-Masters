@@ -1,5 +1,5 @@
 <?php
-    include 'config/connect.php';
+    include '../config/connect.php';
 
     session_start();
 
@@ -35,14 +35,14 @@
             if ($verify_wishlist->rowCount() > 0) {
                 $warning_msg[] = 'Product already exists in your wishlist';
             } else {
-                $select_price = $conn->prepare("SELECT price FROM `product` WHERE product_id = ? LIMIT 1");
-                $select_price->execute([$product_id]);
-                $fetch_price = $select_price->fetch(PDO::FETCH_ASSOC);
+                // Ensure product exists
+                $select_product = $conn->prepare("SELECT product_id FROM `products` WHERE product_id = ? LIMIT 1");
+                $select_product->execute([$product_id]);
+                $product_exists = $select_product->fetch(PDO::FETCH_ASSOC);
 
-                if ($fetch_price) {
-                    $insert_wishlist = $conn->prepare("INSERT INTO `wishlist` (id, user_id, product_id, price) VALUES (?, ?, ?, ?)");
-                    $insert_wishlist->execute([$id, $user_id, $product_id, $fetch_price['price']]);
-
+                if ($product_exists) {
+                    $insert_wishlist = $conn->prepare("INSERT INTO `wishlist` (user_id, product_id) VALUES (?, ?)");
+                    $insert_wishlist->execute([$user_id, $product_id]);
                     $success_msg[] = 'Product added to wishlist successfully';
                 } else {
                     $warning_msg[] = 'Product not found!';

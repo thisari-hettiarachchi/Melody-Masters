@@ -47,7 +47,7 @@
             <?php } ?>
 
             <div class="content">
-                <img src="images/shape-19.png" alt="" class="shape">
+                <img src="assets/images/shape-19.png" alt="" class="shape">
 
                 <!-- ✅ FIXED NAME COLUMN -->
                 <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>

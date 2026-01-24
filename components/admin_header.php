@@ -8,8 +8,8 @@ $fetch_profile = null;
 if (isset($_SESSION['email'])) {
     $email = $_SESSION['email']; 
 
-    // Fetch admin profile instead of seller
-    $select_profile = $conn->prepare("SELECT * FROM `admin` WHERE email = ?");
+    // Fetch admin profile from users table
+    $select_profile = $conn->prepare("SELECT user_id, username, first_name, last_name, email FROM users WHERE email = ? AND role = 'admin'");
     $select_profile->execute([$email]);
 
     if ($select_profile->rowCount() > 0) {
@@ -20,7 +20,7 @@ if (isset($_SESSION['email'])) {
 
 <header>
     <div class="logo">
-        <img src="../images/logonew.png" width="200">
+        <img src="../assets/images/logonew.png" width="200">
     </div>
     <div class="right">
         <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
@@ -29,8 +29,8 @@ if (isset($_SESSION['email'])) {
 
     <div class="profile-detail">
         <?php if ($fetch_profile) { ?>
-            <img src="../uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
-            <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
+            <img src="../assets/images/default-avatar.png" class="logo-img" width="100">
+            <p><?= htmlspecialchars(($fetch_profile['first_name'] ?? '') . ' ' . ($fetch_profile['last_name'] ?? '')); ?></p>
             <div class="flex-btn">
                 <a href="profile.php" class="btn">Profile</a>
                 <a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');" class="btn">Logout</a>
@@ -46,8 +46,8 @@ if (isset($_SESSION['email'])) {
     <div class="sidebar">
         <?php if ($fetch_profile): ?>
             <div class="profile">
-                <img src="../uploaded_files/<?= htmlspecialchars($fetch_profile['image']); ?>" class="logo-img" width="100">
-                <p><?= htmlspecialchars($fetch_profile['name']); ?></p>
+                <img src="../assets/images/default-avatar.png" class="logo-img" width="100">
+                <p><?= htmlspecialchars(($fetch_profile['first_name'] ?? '') . ' ' . ($fetch_profile['last_name'] ?? '')); ?></p>
             </div>
         <?php else: ?>
             <p>Profile not found.</p>

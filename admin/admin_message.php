@@ -1,5 +1,5 @@
 <?php 
-    include '../components/connect.php';
+    include '../config/connect.php';
 
     session_start();
 
@@ -41,9 +41,9 @@
         
         <title>StepUpShoes - Admin Dashboard Page</title>
 
-        <link rel="stylesheet" type="text/css" href="../css/adminstyles.css">
+        <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
         
-        <link rel="shortcut icon" href="../images/favicon.png" type="image/svg+xml">
+        <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
         
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
         
@@ -57,7 +57,7 @@
             <section class="message-container">
                 <div class="heading">
                     <h1>Unread Messages</h1>
-                    <img src="../images/seperator-img.png">
+                    <img src="../assets/images/seperator-img.png">
                 </div>
                 <div class="box-container">
                     <?php
@@ -92,7 +92,7 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="../js/admin.js"></script>
+        <script src="../assets/js/admin.js"></script>
         
         <?php include('../components/alert.php'); ?>
     </body>

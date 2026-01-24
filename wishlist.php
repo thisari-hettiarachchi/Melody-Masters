@@ -106,7 +106,7 @@
                         <?php } ?>
 
                     <div class="content">
-                        <img src="images/shape-19.png" alt="" class="shape">
+                        <img src="assets/images/shape-19.png" alt="" class="shape">
                         <div class="button">
                             <div>
                                 <h3 class="name"><?= $fetch_products['name']; ?></h3>
