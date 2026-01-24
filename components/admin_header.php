@@ -33,7 +33,7 @@ if (isset($_SESSION['email'])) {
             <p><?= htmlspecialchars(($fetch_profile['first_name'] ?? '') . ' ' . ($fetch_profile['last_name'] ?? '')); ?></p>
             <div class="flex-btn">
                 <a href="profile.php" class="btn">Profile</a>
-                <a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');" class="btn">Logout</a>
+                <a href="../auth/admin_logout.php" onclick="return confirm('Logout from this website?');" class="btn">Logout</a>
             </div>
         <?php } else { ?>
             <p>Profile not found.</p>

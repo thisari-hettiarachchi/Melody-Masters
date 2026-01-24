@@ -113,7 +113,7 @@ if (isset($_POST['submit'])) {
                         <div class="col">
                             <div class="input-field">
                                 <p>Your Name<span>*</span></p>
-                                <input type="text" name="name" placeholder="<?= $fetch_admin['name']; ?>" class="box">
+                                <input type="text" name="name" placeholder="<?= $fetch_admin['first_name']; ?> <?= $fetch_admin['last_name']; ?>" class="box">
                             </div>
                             <div class="input-field">
                                 <p>Your Email<span>*</span></p>
