@@ -68,19 +68,29 @@ if (isset($_POST['delete_order'])) {
         <?php include '../components/admin_header.php'; ?>
         <section class="order-container">
             <div class="heading">
-                <h1>Total Orders Placed</h1>
+                <h1>Orders</h1>
                 <img src="../assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php
-                // Select orders joined with users to get user info
-                $select_orders = $conn->prepare("
+                // Filter by order status if provided
+                $query = "
                     SELECT o.*, u.first_name, u.last_name, u.username, u.email
                     FROM orders o
-                    LEFT JOIN users u ON o.user_id = u.user_id
-                    ORDER BY o.order_id DESC
-                ");
-                $select_orders->execute();
+                    LEFT JOIN users u ON o.user_id = u.user_id";
+                $params = [];
+                
+                if (isset($_GET['status']) && $_GET['status'] !== '') {
+                    $order_status = filter_var($_GET['status'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                    $query .= " WHERE o.order_status = ?";
+                    $params[] = $order_status;
+                }
+                
+                $query .= " ORDER BY o.order_id DESC";
+                
+                // Select orders joined with users to get user info
+                $select_orders = $conn->prepare($query);
+                $select_orders->execute($params);
 
                 if ($select_orders->rowCount() > 0) {
                     while($fetch_order = $select_orders->fetch(PDO::FETCH_ASSOC)) {

@@ -84,7 +84,7 @@ $number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE o
                 <div class="box">
                     <h3><?= $number_of_active_products; ?></h3>
                     <p>Total Active Products</p>
-                    <a href="view_product.php" class="btn">Active Products</a>
+                    <a href="view_product.php?status=active" class="btn">Active Products</a>
                 </div>
             </div>
 
@@ -104,21 +104,18 @@ $number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE o
             <div class="box_container">
                 <div class="box">
                     <h3><?= $number_of_orders; ?></h3>
-                    <p>Total Orders Placed</p>
-                    <a href="admin_order.php" class="btn">Total Orders</a>
+                    <p>All Orders</p>
+                    <a href="admin_order.php" class="btn">View All</a>
                 </div>
                 <div class="box">
                     <h3><?= $number_of_confirm_orders; ?></h3>
                     <p>Processing Orders</p>
-                    <a href="admin_order.php?status=processing" class="btn">Confirm Orders</a>
+                    <a href="admin_order.php?status=processing" class="btn">View Processing</a>
                 </div>
-            </div>
-
-            <div class="box_container">
                 <div class="box">
                     <h3><?= $number_of_canceled_orders; ?></h3>
-                    <p>Total Canceled Orders</p>
-                    <a href="admin_order.php?status=cancelled" class="btn">View Canceled Orders</a>
+                    <p>Canceled Orders</p>
+                    <a href="admin_order.php?status=cancelled" class="btn">View Canceled</a>
                 </div>
             </div>
 

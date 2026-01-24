@@ -107,7 +107,7 @@ if (isset($_POST['submit'])) {
                 </div>
                 <form action="" method="post" enctype="multipart/form-data" class="register">
                     <div class="img-box">
-                        <img src="../uploaded_files/<?= $fetch_admin['image']; ?>" class="logo-img" width="100">
+                        <img src="../assets/images/default-avatar.png" class="logo-img" width="100">
                     </div>
                     <div class="flex">
                         <div class="col">
@@ -118,10 +118,6 @@ if (isset($_POST['submit'])) {
                             <div class="input-field">
                                 <p>Your Email<span>*</span></p>
                                 <input type="text" name="email" placeholder="<?= $fetch_admin['email']; ?>" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Select Pic<span>*</span></p>
-                                <input type="file" name="image" accept="image/*" class="box">
                             </div>
                         </div>
                         <div class="col">

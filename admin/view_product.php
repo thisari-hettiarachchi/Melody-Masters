@@ -83,8 +83,19 @@ if (isset($_POST['delete'])) {
             </div>
             <div class="box-container">
                 <?php 
-                    $select_products = $conn->prepare("SELECT * FROM products ORDER BY product_id DESC");
-                    $select_products->execute();
+                    // Filter by status if provided
+                    $query = "SELECT * FROM products";
+                    $params = [];
+                    
+                    if (isset($_GET['status']) && $_GET['status'] !== '') {
+                        $status = filter_var($_GET['status'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                        $query .= " WHERE status = ?";
+                        $params[] = $status;
+                    }
+                    
+                    $query .= " ORDER BY product_id DESC";
+                    $select_products = $conn->prepare($query);
+                    $select_products->execute($params);
 
                     if ($select_products->rowCount() > 0) {
                         while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {

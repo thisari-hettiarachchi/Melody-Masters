@@ -20,7 +20,7 @@ if (isset($_SESSION['email'])) {
 
 <header>
     <div class="logo">
-        <img src="../assets/images/logonew.png" width="200">
+        <img src="../assets/images/logonew.png" width="120">
     </div>
     <div class="right">
         <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
@@ -59,7 +59,7 @@ if (isset($_SESSION['email'])) {
                 <li><a href="add_product.php"><i class="bx bxs-shopping-bags"></i>Add Products</a></li>
                 <li><a href="view_product.php"><i class="bx bxs-food-menu"></i>View Products</a></li>
                 <li><a href="user_account.php"><i class="bx bxs-user-detail"></i>Accounts</a></li>
-                <li><a href="../components/admin_logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i>Logout</a></li>
+                <li><a href="../auth/admin_logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i>Logout</a></li>
             </ul>
         </div>
         <h5>Find Us</h5>
