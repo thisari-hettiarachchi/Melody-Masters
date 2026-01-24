@@ -1,5 +1,5 @@
 <?php
-include '../config/connect.php';
+include __DIR__ . '/../config/connect.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

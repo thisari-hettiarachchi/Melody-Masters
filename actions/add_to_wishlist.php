@@ -1,10 +1,15 @@
 <?php
-    include '../config/connect.php';
+    include __DIR__ . '/../config/connect.php';
 
     session_start();
 
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
+
+    $user_id = '';
+    $success_msg = [];
+    $warning_msg = [];
+    $error_msg = [];
 
     if (isset($_SESSION['email'])) {
         $email = $_SESSION['email']; 
@@ -23,29 +28,29 @@
 
     if (isset($_POST['add_to_wishlist'])) {
         if (!empty($user_id)) { 
-            $id = unique_id(); 
-            $product_id = $_POST['product_id'];
+            $product_id = filter_var($_POST['product_id'], FILTER_SANITIZE_NUMBER_INT);
 
-            $verify_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ? AND product_id = ?");
-            $verify_wishlist->execute([$user_id, $product_id]);
-
-            $cart_num = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ? AND product_id = ?");
-            $cart_num->execute([$user_id, $product_id]);
-
-            if ($verify_wishlist->rowCount() > 0) {
-                $warning_msg[] = 'Product already exists in your wishlist';
+            if (empty($product_id)) {
+                $error_msg[] = 'Invalid product ID';
             } else {
-                // Ensure product exists
-                $select_product = $conn->prepare("SELECT product_id FROM `products` WHERE product_id = ? LIMIT 1");
-                $select_product->execute([$product_id]);
-                $product_exists = $select_product->fetch(PDO::FETCH_ASSOC);
+                $verify_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ? AND product_id = ?");
+                $verify_wishlist->execute([$user_id, $product_id]);
 
-                if ($product_exists) {
-                    $insert_wishlist = $conn->prepare("INSERT INTO `wishlist` (user_id, product_id) VALUES (?, ?)");
-                    $insert_wishlist->execute([$user_id, $product_id]);
-                    $success_msg[] = 'Product added to wishlist successfully';
+                if ($verify_wishlist->rowCount() > 0) {
+                    $warning_msg[] = 'Product already exists in your wishlist';
                 } else {
-                    $warning_msg[] = 'Product not found!';
+                    // Ensure product exists
+                    $select_product = $conn->prepare("SELECT product_id FROM `products` WHERE product_id = ? LIMIT 1");
+                    $select_product->execute([$product_id]);
+                    $product_exists = $select_product->fetch(PDO::FETCH_ASSOC);
+
+                    if ($product_exists) {
+                        $insert_wishlist = $conn->prepare("INSERT INTO `wishlist` (user_id, product_id) VALUES (?, ?)");
+                        $insert_wishlist->execute([$user_id, $product_id]);
+                        $success_msg[] = 'Product added to wishlist successfully';
+                    } else {
+                        $warning_msg[] = 'Product not found!';
+                    }
                 }
             }
         } else {

@@ -1,7 +1,10 @@
 <?php 
-    include 'config/connect.php';
+    include __DIR__ . '/config/connect.php';
 
     $user_id = ''; 
+    $success_msg = [];
+    $warning_msg = [];
+    $error_msg = [];
 
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
@@ -87,19 +90,19 @@
 
                     if ($select_wishlist->rowCount() > 0) {
                         while ($fetch_wishlist = $select_wishlist->fetch(PDO::FETCH_ASSOC)) {
-                            $select_products = $conn->prepare("SELECT * FROM `product` WHERE product_id = ?");
+                            $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
                             $select_products->execute([$fetch_wishlist['product_id']]);
 
                             if ($select_products->rowCount() > 0) {
                                 $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
                 ?>
-                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo"disabled";}?>">
-                    <img src="uploaded_files/<?= $fetch_products['image']; ?>" class="image">
+                <form action="" method="post" class="box <?php if($fetch_products['stock_quantity'] == 0){echo"disabled";}?>">
+                    <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
                     
                     <?php  
-                        if ($fetch_products['stock'] > 9) { ?>
+                        if ($fetch_products['stock_quantity'] > 9) { ?>
                             <span class="stock" style="color: green;">In Stock</span>
-                        <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                        <?php } elseif ($fetch_products['stock_quantity'] == 0) { ?>
                             <span class="stock" style="color: red;">Out Of Stock</span>
                         <?php } else { ?>
                             <span class="stock" style="color: red;">Only Few Left</span>
@@ -109,7 +112,7 @@
                         <img src="assets/images/shape-19.png" alt="" class="shape">
                         <div class="button">
                             <div>
-                                <h3 class="name"><?= $fetch_products['name']; ?></h3>
+                                <h3 class="name"><?= $fetch_products['product_name']; ?></h3>
                                 <h3 class="price">Rs.<?= $fetch_products['price']; ?></h3>
                             </div>
                             <div>

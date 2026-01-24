@@ -1,7 +1,10 @@
 <?php 
-include 'config/connect.php';
+include __DIR__ . '/config/connect.php';
 
 $user_id = ''; 
+$success_msg = [];
+$warning_msg = [];
+$error_msg = [];
 
 if (isset($_COOKIE['email'])) {
     $email = $_COOKIE['email'];
@@ -76,8 +79,15 @@ foreach ($categories as $category) {
 
     <div class="box-container">
         <?php
-        $select_products = $conn->prepare("SELECT * FROM `products`");
-        $select_products->execute();
+        // Join with categories table to filter by category name
+        $select_products = $conn->prepare("
+            SELECT p.* FROM `products` p 
+            INNER JOIN `categories` c ON p.category_id = c.category_id 
+            WHERE c.category_name = ? OR c.parent_category_id IN (
+                SELECT category_id FROM `categories` WHERE category_name = ?
+            )
+        ");
+        $select_products->execute([$category, $category]);
 
         if ($select_products->rowCount() > 0) {
             while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
