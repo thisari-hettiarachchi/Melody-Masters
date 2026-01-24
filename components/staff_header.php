@@ -54,7 +54,7 @@ if (isset($_SESSION['email'])) {
         <h5>Menu</h5>
         <div class="navbar">
             <ul>
-                <li><a href="dahboard.php"><i class="bx bxs-home-smile"></i>Dashboard</a></li>
+                <li><a href="dashboard.php"><i class="bx bxs-home-smile"></i>Dashboard</a></li>
                 <li><a href="manage_products.php"><i class="bx bxs-shopping-bags"></i>Manage Products</a></li>
                 <li><a href="manage_orders.php"><i class="bx bxs-food-menu"></i>Manage Orders</a></li>
                 <li><a href="profile.php"><i class="bx bxs-user-detail"></i>My Profile</a></li>

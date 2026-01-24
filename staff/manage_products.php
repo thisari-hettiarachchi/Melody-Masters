@@ -44,7 +44,7 @@ $select_products->execute();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Melody Master - Manage Products</title>
 
-    <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/staffstyles.css">
     <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">

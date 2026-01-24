@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 $_SESSION['email'] = $row['email'];
                 $_SESSION['user_id'] = $row['user_id'];
-                header("Location: ../staff/dahboard.php");
+                header("Location: ../staff/dashboard.php");
                 exit();
             } else {
                 $error_msg[] = "Invalid password. Please try again.";

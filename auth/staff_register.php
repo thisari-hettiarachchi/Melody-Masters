@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $warning_msg[] = 'Passwords do not match.';
         } else {
             $hashed = password_hash($pass, PASSWORD_DEFAULT);
-            $ins = $conn->prepare('INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, ?, \"staff\")');
+            $ins = $conn->prepare("INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, ?, 'staff')");
             $ins->execute([$username, $first_name, $last_name, $email, $hashed]);
             $success_msg[] = 'Staff registered successfully. You can log in now.';
         }
