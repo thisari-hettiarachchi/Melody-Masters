@@ -14,12 +14,28 @@ $email = $_SESSION['email'];
 $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
 $stmt->execute([$email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
-$admin_id = $admin['admin_id'] ?? null;
-$admin_name = $admin['name'] ?? 'Admin';
+$admin_id = $admin['user_id'] ?? null;
+$admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? '')); 
+
+// Require a product id to edit
+$product_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+if ($product_id <= 0) {
+    header("Location: view_product.php");
+    exit();
+}
+
+// Fetch the selected product once
+$product_stmt = $conn->prepare("SELECT * FROM products WHERE product_id = ? LIMIT 1");
+$product_stmt->execute([$product_id]);
+$product = $product_stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$product) {
+    header("Location: view_product.php");
+    exit();
+}
 
 // Update product
 if (isset($_POST['update'])) {
-    $product_id = $_POST['product_id'] ?? null;
     $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
     $price = htmlspecialchars($_POST['price'], ENT_QUOTES, 'UTF-8');
     $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
@@ -59,11 +75,10 @@ if (isset($_POST['update'])) {
 
 // Delete product
 if (isset($_POST['delete'])) {
-    $product_id = $_POST['product_id'];
-    $product_id = filter_var($product_id, FILTER_SANITIZE_NUMBER_INT);
+    $delete_id = $product_id;
 
     $check_product = $conn->prepare('SELECT * FROM products WHERE product_id = ?');
-    $check_product->execute([$product_id]);
+    $check_product->execute([$delete_id]);
     $product = $check_product->fetch(PDO::FETCH_ASSOC);
 
     if ($product) {
@@ -72,7 +87,7 @@ if (isset($_POST['delete'])) {
         }
 
         $delete_product = $conn->prepare('DELETE FROM products WHERE product_id = ?');
-        $delete_product->execute([$product_id]);
+        $delete_product->execute([$delete_id]);
 
         $success_msg[] = 'Product deleted successfully.';
     } else {
@@ -82,9 +97,6 @@ if (isset($_POST['delete'])) {
 
 // Delete image only
 if (isset($_POST['delete_image'])) {
-    $product_id = $_POST['product_id'];
-    $product_id = filter_var($product_id, FILTER_SANITIZE_NUMBER_INT);
-
     $select_product = $conn->prepare('SELECT * FROM products WHERE product_id = ?');
     $select_product->execute([$product_id]);
     $product = $select_product->fetch(PDO::FETCH_ASSOC);
@@ -124,67 +136,60 @@ if (isset($_POST['delete_image'])) {
         <?php include '../components/admin_header.php'; ?>
         <section class="post-editor">
             <div class="heading">
-                <h1>Edit Products</h1>
+                <h1>Edit Product</h1>
                 <img src="../assets/images/seperator-img.png">
             </div>
             <div class="box-container">
-                <?php 
-                $select_products = $conn->prepare("SELECT * FROM `products` ORDER BY product_id DESC");
-                $select_products->execute();
-
-                if ($select_products->rowCount() > 0) {
-                    while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
-                ?>
                 <div class="form-container">
                     <form action="" method="post" enctype="multipart/form-data" class="box">
-                        <input type="hidden" name="old_img" value="<?= $fetch_products['image_url']; ?>">
-                        <input type="hidden" name="product_id" value="<?= $fetch_products['product_id']; ?>">
+                        <input type="hidden" name="old_img" value="<?= $product['image_url']; ?>">
+                        <input type="hidden" name="product_id" value="<?= $product['product_id']; ?>">
 
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Product Status<span>*</span></p>
                                 <select name="status" class="box">
-                                    <option value="<?= $fetch_products['status']; ?>" selected><?= $fetch_products['status'] ?></option>
+                                    <option value="<?= $product['status']; ?>" selected><?= $product['status'] ?></option>
                                     <option value="active">Active</option>
                                     <option value="inactive">Inactive</option>
                                 </select>
                             </div>
                             <div class="input-field">
                                 <p>Product Name<span>*</span></p>
-                                <input type="text" name="name" value="<?= $fetch_products['product_name']; ?>" class="box">
+                                <input type="text" name="name" value="<?= $product['product_name']; ?>" class="box">
                             </div>
                         </div>
 
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Product Price <span>*</span></p>
-                                <input type="number" name="price" value="<?= $fetch_products['price']; ?>" placeholder="Add product price" required class="box">
+                                <input type="number" name="price" value="<?= $product['price']; ?>" placeholder="Add product price" required class="box">
                             </div>
                             <div class="input-field">
                                 <p>Product Stock <span>*</span></p>
-                                <input type="number" name="stock" value="<?= $fetch_products['stock_quantity']; ?>" min="0" max="999999999" placeholder="Add product stock" required class="box">
+                                <input type="number" name="stock" value="<?= $product['stock_quantity']; ?>" min="0" max="999999999" placeholder="Add product stock" required class="box">
                             </div>
                         </div>
 
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Product Category <span>*</span></p>
-                                <input type="text" name="category" value="<?= $fetch_products['category_id']; ?>" placeholder="Add product category" required class="box">
+                                <input type="text" name="category" value="<?= $product['category_id']; ?>" placeholder="Add product category" required class="box">
                             </div>
                             <div class="input-field">
                                 <p>Product Brand <span>*</span></p>
-                                <input type="text" name="brand" value="<?= $fetch_products['brand']; ?>" placeholder="Add product brand" required class="box">
+                                <input type="text" name="brand" value="<?= $product['brand']; ?>" placeholder="Add product brand" required class="box">
                             </div>
                         </div>
 
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Available Sizes <span>*</span></p>
-                                <input type="text" name="sizes" value="<?= htmlspecialchars($fetch_products['specifications'] ?? ''); ?>" placeholder="Add available sizes" required class="box">
+                                <input type="text" name="sizes" value="<?= htmlspecialchars($product['specifications'] ?? ''); ?>" placeholder="Add available sizes" required class="box">
                             </div>
                             <div class="input-field">
                                 <p>Available Colors <span>*</span></p>
-                                <input type="text" name="colors" value="<?= htmlspecialchars($fetch_products['product_type'] ?? ''); ?>" placeholder="Add available colors" required class="box">
+                                <input type="text" name="colors" value="<?= htmlspecialchars($product['product_type'] ?? ''); ?>" placeholder="Add available colors" required class="box">
                             </div>
                         </div>
 
@@ -192,11 +197,11 @@ if (isset($_POST['delete_image'])) {
                             <p>Product Image<span>*</span></p>
                             <div class="image-row">
                                 <input type="file" name="image" accept="image/*" class="box">
-                                <?php if ($fetch_products['image_url'] != ''): ?>
-                                    <img src="../uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
+                                <?php if ($product['image_url'] != ''): ?>
+                                    <img src="../uploaded_files/<?= $product['image_url']; ?>" class="image">
                                 <?php endif; ?>
                             </div>
-                            <?php if ($fetch_products['image_url'] != ''): ?>
+                            <?php if ($product['image_url'] != ''): ?>
                                 <div class="flex-btn">
                                     <input type="submit" name="delete_image" class="btn" value="Delete Image">
                                     <input type="button" class="btn" value="Go Back" onclick="window.location.href='view_product.php'">
@@ -210,12 +215,6 @@ if (isset($_POST['delete_image'])) {
                         </div>
                     </form>
                 </div>
-                <?php 
-                    }
-                } else {
-                    echo '<div class="empty"><p>No products added yet! <br> <a href="add_product.php" class="btn" style="margin-top: 1.5rem">Add Products</a></p></div>';
-                }
-                ?>
             </div>
         </section>
     </div>
