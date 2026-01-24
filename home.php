@@ -1,5 +1,5 @@
 <?php 
-    include 'components/connect.php';
+    include 'config/connect.php';
 
     if (isset($_COOKIE['user_id'])) {
         $user_id = $_COOKIE['user_id'];
@@ -17,9 +17,9 @@
 
         <title>Melody Master - Home Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
         
-        <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -218,19 +218,19 @@
             </div>
         </div>
 
-        <img src="images/new.png" class="menu-banner">
+        <img src="assets/images/new.png" class="menu-banner">
 
         <div class="service">
             <div class="heading">
                 <h1>Our Services</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="service-container">
                 <div class="service-row">
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <img src="images/services (5).png" class="img">
+                                <img src="assets/images/services (5).png" class="img">
                             </div>
                         </div>
                         <div class="detail">
@@ -241,7 +241,7 @@
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <img src="images/services.png" class="img">
+                                <img src="assets/images/services.png" class="img">
                             </div>
                         </div>
                         <div class="detail">
@@ -252,7 +252,7 @@
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <img src="images/services (2).png" class="img">
+                                <img src="assets/images/services (2).png" class="img">
                             </div>
                         </div>
                         <div class="detail">
@@ -265,7 +265,7 @@
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <img src="images/service.png" class="img">
+                                <img src="assets/images/service.png" class="img">
                             </div>
                         </div>
                         <div class="detail">
@@ -276,7 +276,7 @@
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <img src="images/services (7).png" class="img">
+                                <img src="assets/images/services (7).png" class="img">
                             </div>
                         </div>
                         <div class="detail">
@@ -287,7 +287,7 @@
                     <div class="box">
                         <div class="icon">
                             <div class="icon-box">
-                                <img src="images/discount.png" class="img">
+                                <img src="assets/images/discount.png" class="img">
                             </div>
                         </div>
                         <div class="detail">
@@ -300,7 +300,7 @@
         </div>        
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-        <script src="js/user.js"></script>
+        <script src="assets/js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

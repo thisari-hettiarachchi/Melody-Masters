@@ -1,5 +1,5 @@
 <?php 
-include 'components/connect.php';
+include 'config/connect.php';
 session_start();
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -20,7 +20,7 @@ if (!$fetch_users) {
     exit();
 }
 
-$user_id = $fetch_users['user_id']; // Correct column name
+$user_id = $fetch_users['user_id']; 
 $prev_pass = $fetch_users['password'];
 $prev_image = $fetch_users['image'];
 
@@ -103,8 +103,9 @@ if (isset($_POST['submit'])) {
 
     <title>Melody Master - Update Profile</title>
 
-    <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-    <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
+        
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
@@ -117,7 +118,7 @@ if (isset($_POST['submit'])) {
         <div class="form-container">
             <div class="heading">
                 <h1>Update Your Profile</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <form action="" method="post" enctype="multipart/form-data" class="register">
                 <div class="img-box">
@@ -159,7 +160,7 @@ if (isset($_POST['submit'])) {
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-    <script src="js/admin_script.js"></script>
+    <script src="assets/js/admin_script.js"></script>
 
     <?php include('components/alert.php'); ?>
 

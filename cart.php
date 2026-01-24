@@ -1,5 +1,5 @@
 <?php 
-    include 'components/connect.php';
+    include 'config/connect.php';
 
     session_start();
 
@@ -55,13 +55,17 @@
 
     <head>
         <meta charset="utf-8">
+
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
         <title>Melody Master - Cart Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-        <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+        <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
+        
+        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
+        
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+        
         <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
     </head>
     
@@ -82,7 +86,7 @@
         <div class="products">
             <div class="heading">
                 <h1>My Cart</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php
@@ -112,7 +116,7 @@
                         <?php } ?>
 
                     <div class="content">
-                        <img src="images/shape-19.png" alt="" class="shape">
+                        <img src="assets/images/shape-19.png" alt="" class="shape">
                         <h3 class="name"><?= $fetch_products['product_name']; ?></h3>
                         <div class="flex-btn">
                             <h3 class="price">Rs. <?= $fetch_products['price']; ?></h3>
@@ -152,9 +156,8 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="js/user.js"></script>
-        <script src="js/scripts.js"></script>
-        <script src="js/adminscript.js"></script>
+        <script src="assets/js/user.js"></script>
+        <script src="assets/js/admin.js"></script>
         
         <?php include('components/alert.php'); ?>
     

@@ -7,9 +7,9 @@
 
         <title>Melody Master - About Us</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
         
-        <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -36,11 +36,11 @@
         <div class="story">
             <div class="heading">
                 <h1>Our Story</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
 
             <div class="story-content">
-                <img src="images/story.png" alt="Story Image" class="story-image">
+                <img src="assets/images/story.png" alt="Story Image" class="story-image">
                 
                 <div class="story-container">
                     <div class="box">
@@ -64,7 +64,7 @@
         <div class="testimonial">
             <div class="heading">
                 <h1>Testimonials</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="testimonial_container">
                 <div class="slide-row" id="slide">
@@ -75,7 +75,7 @@
                             <p>Music Teacher</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial1.jpg">
+                            <img src="assets/images/testimonial1.jpg">
                         </div>
                     </div>
                     <div class="slide-col">
@@ -85,7 +85,7 @@
                             <p>Composer</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial2.jpg">
+                            <img src="assets/images/testimonial2.jpg">
                         </div>
                     </div>
                     <div class="slide-col">
@@ -95,7 +95,7 @@
                             <p>Music Student</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial3.jpg">
+                            <img src="assets/images/testimonial3.jpg">
                         </div>
                     </div>
                     <div class="slide-col">
@@ -105,7 +105,7 @@
                             <p>Studio Musician</p>
                         </div>
                         <div class="user-img">
-                            <img src="images/testimonial4.jpg">
+                            <img src="assets/images/testimonial4.jpg">
                         </div>
                     </div>
                 </div>
@@ -121,13 +121,13 @@
         <div class="mission">
             <div class="heading">
                 <h1>Our Mission</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <div class="box">
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/guitar.jpg">
+                            <img src="assets/images/guitar.jpg">
                         </div>
                         <div>
                             <h2>Guitars</h2>
@@ -139,7 +139,7 @@
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/key.jpg">
+                            <img src="assets/images/key.jpg">
                         </div>
                         <div>
                             <h2>Keyboards & Pianos</h2>
@@ -154,7 +154,7 @@
                 <div class="box">
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/drum.jpg">
+                            <img src="assets/images/drum.jpg">
                         </div>
                         <div>
                             <h2>Drums & Percussion</h2>
@@ -166,7 +166,7 @@
                     </div>
                     <div class="detail">
                         <div class="img-box">
-                            <img src="images/acc.jpg">
+                            <img src="assets/images/acc.jpg">
                         </div>
                         <div>
                             <h2>Accessories & Audio</h2>
@@ -181,7 +181,7 @@
         </div>
         
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-        <script src="js/user.js"></script>
+        <script src="assets/js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

@@ -1,5 +1,5 @@
 <?php  
-    include 'components/connect.php';
+    include 'config/connect.php';
 
     $user_id = ''; 
 
@@ -40,9 +40,9 @@
 
         <title>Melody Master - Order Details</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-
-        <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+        <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
+        
+        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -68,7 +68,7 @@
         <div class="order-detail">
             <div class="heading">
                 <h1>My Order Details</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php
@@ -130,8 +130,8 @@
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-        <script src="js/scripts.js"></script>
-        <script src="js/adminscript.js"></script>
+        <script src="assets/js/scripts.js"></script>
+        <script src="assets/js/adminscript.js"></script>
 
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

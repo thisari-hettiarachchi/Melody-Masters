@@ -1,5 +1,5 @@
 <?php
-    include 'components/connect.php';
+    include 'config/connect.php';
 
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
@@ -137,7 +137,7 @@
 
     <div class="content">
         <div class="box">
-            <img src="images/logonew.png" alt="Logo">
+            <img src="assets/images/logonew.png" alt="Logo">
         </div>
         <div class="box">
             <h3>My Account</h3>
@@ -177,17 +177,17 @@
     <div class="extra">
         <div class="payment">
             <h3>We Accept</h3>
-            <img src="images/pay.png" alt="Payment Methods">
+            <img src="assets/images/pay.png" alt="Payment Methods">
         </div>
         <div class="app">
             <h3>Download Our App</h3>
-            <img src="images/app.png" alt="App Download">
+            <img src="assets/images/app.png" alt="App Download">
         </div>
     </div>
 
     <div class="bottom">
         <p>&copy; 2026 Melody Master | All Rights Reserved</p>
-        <a href="admin panel/login.php">Become A Seller</a>
+        <a href="auth/admin_login.php">Become A Seller</a>
     </div>
 
 </footer>

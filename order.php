@@ -1,5 +1,5 @@
 <?php 
-include 'components/connect.php';
+include 'config/connect.php';
 
 $user_id = ''; 
 
@@ -24,10 +24,12 @@ if (isset($_COOKIE['email'])) {
 
     <title>Melody Master - My Orders</title>
 
-    <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-    <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
+
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
 
 </head>
@@ -54,7 +56,7 @@ if (isset($_COOKIE['email'])) {
 <div class="orders">
     <div class="heading">
         <h1>My Orders</h1>
-        <img src="images/seperator-img.png">
+        <img src="assets/images/seperator-img.png">
     </div>
 
     <div class="box-container">
@@ -136,7 +138,7 @@ if (isset($_COOKIE['email'])) {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-<script src="js/user.js"></script>
+<script src="assets/js/user.js"></script>
 
 <?php include('components/alert.php'); ?>
 

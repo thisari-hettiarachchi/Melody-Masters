@@ -1,5 +1,5 @@
 <?php 
-include 'components/connect.php';
+include 'config/connect.php';
 session_start();
 
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
@@ -41,9 +41,9 @@ $total_message = $select_message->rowCount();
 
         <title>Melody Master - User Profile Page</title>
 
-        <link rel="stylesheet" type="text/css" href="css/userstyles.css">
+        <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
         
-        <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
+        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
 
@@ -60,7 +60,7 @@ $total_message = $select_message->rowCount();
         <div class="user-profile">
             <div class="heading">
                 <h1>Profile Details</h1>
-                <img src="images/seperator-img.png">
+                <img src="assets/images/seperator-img.png">
             </div>
             <div class="details">
                 <div class="user">
@@ -88,8 +88,8 @@ $total_message = $select_message->rowCount();
             </div>
         </div>
 
-        <script src="js/scripts.js"></script>
-        <script src="js/adminscript.js"></script>
+        <script src="assets/js/scripts.js"></script>
+        <script src="assets/js/adminscript.js"></script>
 
         <?php include('components/alert.php'); ?>
 

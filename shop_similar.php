@@ -1,5 +1,5 @@
 <?php 
-    include 'components/connect.php';
+    include 'config/connect.php';
 
     session_start();
 

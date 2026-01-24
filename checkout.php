@@ -1,107 +1,112 @@
 <?php 
-include 'components/connect.php';
+    include 'config/connect.php';
 
-$user_id = ''; 
+    $user_id = ''; 
 
-if (isset($_COOKIE['email'])) {
-    $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
+    if (isset($_COOKIE['email'])) {
+        $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
 
-    $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-    $query->execute([$email]);
-    if ($query->rowCount() > 0) {
-        $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-        $user_id = $fetch_user['user_id'];
-    }
-}
-
-if (isset($_POST['place_order'])) {
-    $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
-    $number = filter_var($_POST['number'], FILTER_SANITIZE_STRING);
-    $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
-    $address = filter_var($_POST['address'], FILTER_SANITIZE_STRING);
-    $address_type = filter_var($_POST['address_type'], FILTER_SANITIZE_STRING);
-    $method = filter_var($_POST['method'], FILTER_SANITIZE_STRING);
-
-    if (!preg_match('/^[0-9]{10}$/', $number)) {
-        die("Error: Invalid mobile number. It should be 10 digits.");
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
+        }
     }
 
-    $order_success = false;
+    if (isset($_POST['place_order'])) {
+        $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
+        $number = filter_var($_POST['number'], FILTER_SANITIZE_STRING);
+        $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+        $address = filter_var($_POST['address'], FILTER_SANITIZE_STRING);
+        $address_type = filter_var($_POST['address_type'], FILTER_SANITIZE_STRING);
+        $method = filter_var($_POST['method'], FILTER_SANITIZE_STRING);
 
-    // Single product Buy Now
-    if (isset($_GET['get_id'])) {
-        $product_id = $_GET['get_id'];
-        $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
+        if (!preg_match('/^[0-9]{10}$/', $number)) {
+            die("Error: Invalid mobile number. It should be 10 digits.");
+        }
 
-        $get_product = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
-        $get_product->execute([$product_id]);
+        $order_success = false;
 
-        if ($get_product->rowCount() > 0) {
-            $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
-            $seller_id = 0; // No seller_id in schema, default 0
+        // Single product Buy Now
+        if (isset($_GET['get_id'])) {
+            $product_id = $_GET['get_id'];
+            $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
 
-            $insert_order = $conn->prepare("INSERT INTO `orders` 
-            (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
-            VALUES(?, ?, ?, ?, ?, ?, ?)");
-            $insert_order->execute([
-                $user_id, $fetch_product['price'] * $qty, $address, '', 'Sri Lanka', $method, 'pending'
-            ]);
+            $get_product = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
+            $get_product->execute([$product_id]);
 
-            if ($insert_order) {
+            if ($get_product->rowCount() > 0) {
+                $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
+                $seller_id = 0; // No seller_id in schema, default 0
+
+                $insert_order = $conn->prepare("INSERT INTO `orders` 
+                (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
+                VALUES(?, ?, ?, ?, ?, ?, ?)");
+                $insert_order->execute([
+                    $user_id, $fetch_product['price'] * $qty, $address, '', 'Sri Lanka', $method, 'pending'
+                ]);
+
+                if ($insert_order) {
+                    $order_success = true;
+                }
+            }
+        } elseif (!empty($user_id)) {
+            // Checkout cart
+            $verify_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
+            $verify_cart->execute([$user_id]);
+
+            if ($verify_cart->rowCount() > 0) {
+                $grand_total = 0;
+                while ($fetch_cart = $verify_cart->fetch(PDO::FETCH_ASSOC)) {
+                    $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
+                    $select_products->execute([$fetch_cart['product_id']]);
+                    $fetch_product = $select_products->fetch(PDO::FETCH_ASSOC);
+
+                    $grand_total += $fetch_product['price'] * $fetch_cart['quantity'];
+                }
+
+                $insert_order = $conn->prepare("INSERT INTO `orders` 
+                (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
+                VALUES(?, ?, ?, ?, ?, ?, ?)");
+                $insert_order->execute([
+                    $user_id, $grand_total, $address, '', 'Sri Lanka', $method, 'pending'
+                ]);
+
+                // Clear the cart after placing order
+                $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
+                $delete_cart->execute([$user_id]);
+
                 $order_success = true;
             }
         }
-    } elseif (!empty($user_id)) {
-        // Checkout cart
-        $verify_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
-        $verify_cart->execute([$user_id]);
 
-        if ($verify_cart->rowCount() > 0) {
-            $grand_total = 0;
-            while ($fetch_cart = $verify_cart->fetch(PDO::FETCH_ASSOC)) {
-                $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
-                $select_products->execute([$fetch_cart['product_id']]);
-                $fetch_product = $select_products->fetch(PDO::FETCH_ASSOC);
-
-                $grand_total += $fetch_product['price'] * $fetch_cart['quantity'];
-            }
-
-            $insert_order = $conn->prepare("INSERT INTO `orders` 
-            (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
-            VALUES(?, ?, ?, ?, ?, ?, ?)");
-            $insert_order->execute([
-                $user_id, $grand_total, $address, '', 'Sri Lanka', $method, 'pending'
-            ]);
-
-            // Clear the cart after placing order
-            $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
-            $delete_cart->execute([$user_id]);
-
-            $order_success = true;
+        if ($order_success) {
+            header('Location: order.php?success=1');
+            exit();
         }
     }
 
-    if ($order_success) {
-        header('Location: order.php?success=1');
-        exit();
-    }
-}
-
-include 'components/add_to_wishlist.php';
-include 'components/add_to_cart.php';
+    include 'actions/add_to_wishlist.php';
+    include 'actions/add_to_cart.php';
 ?>
 
 
 <!DOCTYPE html>
 <html lang="en">
     <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Melody Master - Checkout Page</title>
-    <link rel="stylesheet" type="text/css" href="css/userstyles.css">
-    <link rel="shortcut icon" href="images/favicon.png" type="image/svg+xml">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-    <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Melody Master - Checkout Page</title>
+
+        <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
+
+        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/svg+xml">
+        
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+        
+        <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
     </head>
 
     <body>
@@ -120,7 +125,7 @@ include 'components/add_to_cart.php';
     <div class="checkout">
         <div class="heading">
             <h1>Checkout</h1>
-            <img src="images/seperator-img.png">
+            <img src="assets/images/seperator-img.png">
         </div>
 
         <div class="row">
@@ -243,7 +248,7 @@ include 'components/add_to_cart.php';
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-    <script src="js/user.js"></script>
+    <script src="assets/js/user.js"></script>
 
     <?php include('components/footer.php'); ?>
     <?php include('components/alert.php'); ?>
