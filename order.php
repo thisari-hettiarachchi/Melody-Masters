@@ -61,7 +61,7 @@ if (isset($_COOKIE['email'])) {
 
     <div class="box-container">
     <?php
-        // ❌ User not logged in
+        // User not logged in
         if (empty($user_id)) {
             echo '<p class="empty">Please login to view your orders.</p>';
         } else {
@@ -73,63 +73,85 @@ if (isset($_COOKIE['email'])) {
             ");
             $select_orders->execute([$user_id]);
 
-            // ❌ Logged in but no orders
+            // Logged in but no orders
             if ($select_orders->rowCount() == 0) {
                 echo '<p class="empty">No orders placed yet!</p>';
             } else {
 
-                // ✅ Orders exist
+                // Orders exist
                 while ($fetch_order = $select_orders->fetch(PDO::FETCH_ASSOC)) {
-
-                    $product_id = $fetch_order['product_id'];
-
-                    $select_products = $conn->prepare("
-                        SELECT * FROM `products` WHERE product_id = ?
+                    $order_id = $fetch_order['order_id'];
+                    
+                    // Get order items with product details
+                    $select_items = $conn->prepare("
+                        SELECT oi.*, p.product_name, p.price, p.image_url, p.product_type
+                        FROM `order_items` oi
+                        JOIN `products` p ON oi.product_id = p.product_id
+                        WHERE oi.order_id = ?
                     ");
-                    $select_products->execute([$product_id]);
-
-                    if ($select_products->rowCount() > 0) {
-                        while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
-
-                            $product_image = 'uploaded_files/' . $fetch_products['image_url'];
-                            $border_style = ($fetch_order['status'] == 'Canceled')
-                                ? 'style="border: 2px solid red;"'
-                                : '';
+                    $select_items->execute([$order_id]);
+                    
+                    $status_color = 'orange';
+                    if ($fetch_order['order_status'] == 'delivered') $status_color = 'green';
+                    elseif ($fetch_order['order_status'] == 'cancelled') $status_color = 'red';
+                    
+                    $border_style = ($fetch_order['order_status'] == 'cancelled') ? 'border: 2px solid red;' : '';
     ?>
-        <div class="box" <?= $border_style; ?>>
-            <a href="view_order.php?get_id=<?= $fetch_order['order_id']; ?>">
-                <img src="<?= file_exists($product_image) ? $product_image : 'images/placeholder.png'; ?>" class="image">
-
-                <div class="content">
-                    <p class="date">
-                        <i class="bx bxs-calendar-alt"></i>
-                        <?= $fetch_order['order_date']; ?>
-                    </p>
-
-                    <img src="assets/images/shape-19.png" alt="" class="shape">
-
-                    <div class="row">
-                        <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
-
-                        <p class="price">
-                            Rs. <?= number_format($fetch_products['price'], 2); ?>
-                        </p>
-
-                        <p class="status" style="color:
-                            <?php 
-                                if ($fetch_order['status'] == 'Delivered') echo "green";
-                                elseif ($fetch_order['status'] == 'Canceled') echo "red";
-                                else echo "orange";
-                            ?>">
-                            <?= $fetch_order['status']; ?>
-                        </p>
-                    </div>
+        <div class="box order-card" style="<?= $border_style; ?>">
+            <div class="order-header">
+                <div class="order-info">
+                    <p class="order-id"><i class="bx bx-receipt"></i> Order #<?= $order_id; ?></p>
+                    <p class="date"><i class="bx bxs-calendar-alt"></i> <?= date('d M Y, h:i A', strtotime($fetch_order['order_date'])); ?></p>
                 </div>
-            </a>
+                <div class="order-status">
+                    <span class="status-badge" style="background-color: <?= $status_color; ?>;">
+                        <?= ucfirst($fetch_order['order_status']); ?>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="order-items">
+                <?php while ($item = $select_items->fetch(PDO::FETCH_ASSOC)): ?>
+                    <div class="order-item">
+                        <img src="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" class="item-image" alt="<?= htmlspecialchars($item['product_name']); ?>">
+                        <div class="item-details">
+                            <h4><?= htmlspecialchars($item['product_name']); ?></h4>
+                            <p class="quantity">Qty: <?= $item['quantity']; ?></p>
+                            <p class="item-price">£<?= number_format($item['subtotal'], 2); ?></p>
+                            
+                            <?php if ($item['product_type'] === 'digital'): ?>
+                                <span class="badge digital"><i class="bx bx-download"></i> Digital</span>
+                                <?php if ($fetch_order['payment_status'] === 'completed'): ?>
+                                    <a href="download.php?product_id=<?= $item['product_id']; ?>" class="download-btn">
+                                        <i class="bx bx-download"></i> Download
+                                    </a>
+                                <?php else: ?>
+                                    <span class="download-pending">Available after payment</span>
+                                <?php endif; ?>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                <?php endwhile; ?>
+            </div>
+            
+            <div class="order-footer">
+                <div class="order-totals">
+                    <?php if ($fetch_order['shipping_cost'] > 0): ?>
+                        <p class="shipping">Shipping: £<?= number_format($fetch_order['shipping_cost'], 2); ?></p>
+                    <?php elseif ($fetch_order['shipping_cost'] == 0): ?>
+                        <p class="shipping free">Shipping: FREE</p>
+                    <?php endif; ?>
+                    <p class="total">Total: £<?= number_format($fetch_order['total_amount'], 2); ?></p>
+                </div>
+                <div class="order-actions">
+                    <a href="view_order.php?get_id=<?= $order_id; ?>" class="btn btn-sm">View Details</a>
+                    <?php if ($fetch_order['tracking_number']): ?>
+                        <p class="tracking"><i class="bx bx-package"></i> Tracking: <?= htmlspecialchars($fetch_order['tracking_number']); ?></p>
+                    <?php endif; ?>
+                </div>
+            </div>
         </div>
     <?php
-                        }
-                    }
                 }
             }
         }
