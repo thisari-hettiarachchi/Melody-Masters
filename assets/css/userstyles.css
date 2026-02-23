@@ -2986,18 +2986,66 @@ footer .bottom a:hover {
     border-radius: .5rem;
     box-shadow: var(--box-shadow);
     display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    font-size: 2rem;
+    flex-direction: column;
+    font-size: 1.4rem;
     margin-top: 1rem;
     text-transform: capitalize;
-    padding: .5rem 0;
+    padding: 1rem 1.5rem;
+    background: var(--white-alpha-25);
 }
 
-.checkout .summary .grand_total p {
-    color: blueviolet;
-    margin-left: .5rem;
+.checkout .summary .grand_total .subtotal-row,
+.checkout .summary .grand_total .shipping-row,
+.checkout .summary .grand_total .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0.5rem 0;
+}
+
+.checkout .summary .grand_total .subtotal-row span,
+.checkout .summary .grand_total .shipping-row span,
+.checkout .summary .grand_total .total-row span {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.checkout .summary .grand_total .subtotal-row p,
+.checkout .summary .grand_total .shipping-row p {
+    color: var(--text-dark);
+    margin: 0;
+    font-weight: 600;
+}
+
+.checkout .summary .grand_total .total-row {
+    border-top: 2px solid var(--accent-color);
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+}
+
+.checkout .summary .grand_total .total-row span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.checkout .summary .grand_total .total-row p {
+    color: var(--accent-color);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.checkout .summary .grand_total .shipping-notice {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    background: var(--accent-light);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 

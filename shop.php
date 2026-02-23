@@ -196,11 +196,9 @@ $total_products = count($products);
             <div class="sort-options">
                 <label for="sort">Sort by:</label>
                 <select name="sort" id="sort" onchange="updateSort(this.value)">
-                    <option value="newest" <?= $sort_by === 'newest' ? 'selected' : ''; ?>>Newest First</option>
-                    <option value="price_low" <?= $sort_by === 'price_low' ? 'selected' : ''; ?>>Price: Low to High</option>
-                    <option value="price_high" <?= $sort_by === 'price_high' ? 'selected' : ''; ?>>Price: High to Low</option>
-                    <option value="name_asc" <?= $sort_by === 'name_asc' ? 'selected' : ''; ?>>Name: A to Z</option>
-                    <option value="name_desc" <?= $sort_by === 'name_desc' ? 'selected' : ''; ?>>Name: Z to A</option>
+                    <option value="price_low" <?= $sort_by === 'price_low' ? 'selected' : ''; ?>>Price (Low–High)</option>
+                    <option value="price_high" <?= $sort_by === 'price_high' ? 'selected' : ''; ?>>Price (High–Low)</option>
+                    <option value="newest" <?= $sort_by === 'newest' ? 'selected' : ''; ?>>Newest</option>
                 </select>
             </div>
         </div>

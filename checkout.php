@@ -16,7 +16,7 @@
 
     // Shipping cost constant - Free shipping for orders over £100
     define('FREE_SHIPPING_THRESHOLD', 100.00);
-    define('STANDARD_SHIPPING_COST', 5.99);
+    define('STANDARD_SHIPPING_COST', 10.00);
 
     if (isset($_POST['place_order'])) {
         $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
@@ -339,25 +339,25 @@
                         }
                     }
                     
-                    // Calculate shipping
+                    // Calculate shipping - £10 for orders under £100, FREE for orders over £100
                     $shipping = 0.00;
-                    if ($has_physical && $subtotal < 100.00) {
-                        $shipping = 5.99;
+                    if ($has_physical && $subtotal < FREE_SHIPPING_THRESHOLD) {
+                        $shipping = STANDARD_SHIPPING_COST;
                     }
                     $grand_total = $subtotal + $shipping;
                     ?>
                 </div>
                 <div class="grand_total">
                     <div class="subtotal-row">
-                        <span>Subtotal: </span>
+                        <span>Subtotal:</span>
                         <p>£<?= number_format($subtotal, 2); ?></p>
                     </div>
                     <div class="shipping-row">
-                        <span>Shipping: </span>
+                        <span>Shipping:</span>
                         <?php if (!$has_physical): ?>
                             <p>N/A (Digital Only)</p>
                         <?php elseif ($shipping == 0): ?>
-                            <p style="color: green;">FREE (Orders over £100)</p>
+                            <p style="color: green;">FREE</p>
                         <?php else: ?>
                             <p>£<?= number_format($shipping, 2); ?></p>
                         <?php endif; ?>
@@ -366,7 +366,7 @@
                         <p class="shipping-notice"><i class='bx bx-info-circle'></i> Add £<?= number_format(100 - $subtotal, 2); ?> more for FREE shipping!</p>
                     <?php endif; ?>
                     <div class="total-row">
-                        <span>Total Amount Payable: </span>
+                        <span>Total Amount Payable:</span>
                         <p>£<?= number_format($grand_total, 2); ?></p>
                     </div>
                 </div>
