@@ -161,13 +161,157 @@ if (isset($_GET['product_id'])) {
 </form>
 
 <?php
+        // Store product_id for reviews section
+        $current_product_id = $fetch_products['product_id'];
         }
     } else {
         echo "<p class='error'>Instrument not found.</p>";
+        $current_product_id = null;
     }
 }
 ?>
 </div>
+
+<!-- Product Reviews Section -->
+<?php if (isset($current_product_id) && $current_product_id): ?>
+<div class="reviews-section">
+    <div class="heading">
+        <h1>Customer Reviews</h1>
+        <img src="assets/images/seperator-img.png">
+    </div>
+    
+    <?php
+    // Check if current user has purchased this product (for review eligibility)
+    $can_review = false;
+    $has_reviewed = false;
+    
+    if (!empty($user_id)) {
+        // Check if user has purchased this product with completed payment
+        $check_purchase = $conn->prepare("
+            SELECT o.order_id FROM orders o
+            JOIN order_items oi ON o.order_id = oi.order_id
+            WHERE o.user_id = ? AND oi.product_id = ? AND o.payment_status = 'completed'
+            LIMIT 1
+        ");
+        $check_purchase->execute([$user_id, $current_product_id]);
+        $can_review = $check_purchase->rowCount() > 0;
+        
+        // Check if user has already reviewed
+        $check_reviewed = $conn->prepare("SELECT review_id FROM reviews WHERE user_id = ? AND product_id = ?");
+        $check_reviewed->execute([$user_id, $current_product_id]);
+        $has_reviewed = $check_reviewed->rowCount() > 0;
+    }
+    
+    // Handle review submission
+    if (isset($_POST['submit_review']) && $can_review && !$has_reviewed) {
+        $rating = filter_var($_POST['rating'], FILTER_VALIDATE_INT);
+        $review_text = htmlspecialchars(trim($_POST['review_text']), ENT_QUOTES, 'UTF-8');
+        
+        if ($rating >= 1 && $rating <= 5) {
+            $insert_review = $conn->prepare("
+                INSERT INTO reviews (product_id, user_id, rating, review_text) 
+                VALUES (?, ?, ?, ?)
+            ");
+            $insert_review->execute([$current_product_id, $user_id, $rating, $review_text]);
+            $success_msg[] = "Thank you for your review!";
+            $has_reviewed = true;
+            
+            // Refresh page to show the new review
+            header("Location: view_page.php?product_id=" . $current_product_id . "&review_success=1");
+            exit();
+        } else {
+            $error_msg[] = "Please select a valid rating.";
+        }
+    }
+    
+    // Get all reviews for this product
+    $get_reviews = $conn->prepare("
+        SELECT r.*, u.first_name, u.last_name, u.username
+        FROM reviews r
+        JOIN users u ON r.user_id = u.user_id
+        WHERE r.product_id = ?
+        ORDER BY r.created_at DESC
+    ");
+    $get_reviews->execute([$current_product_id]);
+    
+    // Calculate average rating
+    $avg_query = $conn->prepare("SELECT AVG(rating) as avg_rating, COUNT(*) as total_reviews FROM reviews WHERE product_id = ?");
+    $avg_query->execute([$current_product_id]);
+    $avg_data = $avg_query->fetch(PDO::FETCH_ASSOC);
+    $avg_rating = round($avg_data['avg_rating'], 1);
+    $total_reviews = $avg_data['total_reviews'];
+    ?>
+    
+    <!-- Average Rating Display -->
+    <div class="rating-summary">
+        <div class="avg-rating">
+            <span class="rating-number"><?= $avg_rating ?: '0.0'; ?></span>
+            <div class="stars">
+                <?php for ($i = 1; $i <= 5; $i++): ?>
+                    <i class="bx <?= $i <= round($avg_rating) ? 'bxs-star' : 'bx-star'; ?>"></i>
+                <?php endfor; ?>
+            </div>
+            <span class="total-reviews">(<?= $total_reviews; ?> reviews)</span>
+        </div>
+    </div>
+    
+    <!-- Review Form (only for verified purchasers who haven't reviewed) -->
+    <?php if ($can_review && !$has_reviewed): ?>
+        <div class="review-form-container">
+            <h3>Write a Review</h3>
+            <form action="" method="post" class="review-form">
+                <div class="rating-input">
+                    <p>Your Rating: <span class="required">*</span></p>
+                    <div class="star-rating">
+                        <?php for ($i = 5; $i >= 1; $i--): ?>
+                            <input type="radio" name="rating" value="<?= $i; ?>" id="star<?= $i; ?>" required>
+                            <label for="star<?= $i; ?>"><i class="bx bxs-star"></i></label>
+                        <?php endfor; ?>
+                    </div>
+                </div>
+                <div class="review-text-input">
+                    <p>Your Review:</p>
+                    <textarea name="review_text" rows="4" placeholder="Share your experience with this product..." maxlength="1000"></textarea>
+                </div>
+                <button type="submit" name="submit_review" class="btn">Submit Review</button>
+            </form>
+        </div>
+    <?php elseif ($has_reviewed): ?>
+        <p class="review-notice"><i class="bx bx-check-circle"></i> You have already reviewed this product.</p>
+    <?php elseif (!empty($user_id) && !$can_review): ?>
+        <p class="review-notice"><i class="bx bx-info-circle"></i> Purchase this product to leave a review.</p>
+    <?php else: ?>
+        <p class="review-notice"><i class="bx bx-user"></i> <a href="auth/login.php">Login</a> to write a review.</p>
+    <?php endif; ?>
+    
+    <!-- Display Reviews -->
+    <div class="reviews-list">
+        <?php if ($get_reviews->rowCount() > 0): ?>
+            <?php while ($review = $get_reviews->fetch(PDO::FETCH_ASSOC)): ?>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <span class="reviewer-name"><?= htmlspecialchars($review['first_name'] . ' ' . substr($review['last_name'], 0, 1) . '.'); ?></span>
+                            <span class="review-date"><?= date('d M Y', strtotime($review['created_at'])); ?></span>
+                        </div>
+                        <div class="review-rating">
+                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <i class="bx <?= $i <= $review['rating'] ? 'bxs-star' : 'bx-star'; ?>"></i>
+                            <?php endfor; ?>
+                        </div>
+                    </div>
+                    <?php if (!empty($review['review_text'])): ?>
+                        <p class="review-text"><?= nl2br(htmlspecialchars($review['review_text'])); ?></p>
+                    <?php endif; ?>
+                    <span class="verified-badge"><i class="bx bx-check-shield"></i> Verified Purchase</span>
+                </div>
+            <?php endwhile; ?>
+        <?php else: ?>
+            <p class="no-reviews">No reviews yet. Be the first to review this product!</p>
+        <?php endif; ?>
+    </div>
+</div>
+<?php endif; ?>
 
 <div class="products">
     <div class="heading">
