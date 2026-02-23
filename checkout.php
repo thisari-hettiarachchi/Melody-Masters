@@ -14,11 +14,18 @@
         }
     }
 
+    // Shipping cost constant - Free shipping for orders over £100
+    define('FREE_SHIPPING_THRESHOLD', 100.00);
+    define('STANDARD_SHIPPING_COST', 5.99);
+
     if (isset($_POST['place_order'])) {
         $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
         $number = filter_var($_POST['number'], FILTER_SANITIZE_STRING);
         $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
         $address = filter_var($_POST['address'], FILTER_SANITIZE_STRING);
+        $city = filter_var($_POST['city'] ?? '', FILTER_SANITIZE_STRING);
+        $postal_code = filter_var($_POST['postal_code'] ?? '', FILTER_SANITIZE_STRING);
+        $country = filter_var($_POST['country'] ?? 'United Kingdom', FILTER_SANITIZE_STRING);
         $address_type = filter_var($_POST['address_type'], FILTER_SANITIZE_STRING);
         $method = filter_var($_POST['method'], FILTER_SANITIZE_STRING);
 
@@ -27,6 +34,7 @@
         }
 
         $order_success = false;
+        $order_id = null;
 
         // Single product Buy Now
         if (isset($_GET['get_id'])) {
@@ -38,16 +46,36 @@
 
             if ($get_product->rowCount() > 0) {
                 $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
-                $seller_id = 0; // No seller_id in schema, default 0
+                $subtotal = $fetch_product['price'] * $qty;
+                
+                // Calculate shipping cost - Free for orders over £100
+                $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
+                
+                // Digital products don't require shipping
+                if ($fetch_product['product_type'] === 'digital') {
+                    $shipping_cost = 0.00;
+                }
+                
+                $total_amount = $subtotal + $shipping_cost;
 
                 $insert_order = $conn->prepare("INSERT INTO `orders` 
-                (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
-                VALUES(?, ?, ?, ?, ?, ?, ?)");
+                (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
                 $insert_order->execute([
-                    $user_id, $fetch_product['price'] * $qty, $address, '', 'Sri Lanka', $method, 'pending'
+                    $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
                 ]);
 
                 if ($insert_order) {
+                    $order_id = $conn->lastInsertId();
+                    
+                    // Insert order item
+                    $insert_item = $conn->prepare("INSERT INTO `order_items` 
+                    (order_id, product_id, quantity, unit_price, subtotal) 
+                    VALUES(?, ?, ?, ?, ?)");
+                    $insert_item->execute([
+                        $order_id, $product_id, $qty, $fetch_product['price'], $subtotal
+                    ]);
+                    
                     $order_success = true;
                 }
             }
@@ -57,21 +85,62 @@
             $verify_cart->execute([$user_id]);
 
             if ($verify_cart->rowCount() > 0) {
-                $grand_total = 0;
-                while ($fetch_cart = $verify_cart->fetch(PDO::FETCH_ASSOC)) {
-                    $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
-                    $select_products->execute([$fetch_cart['product_id']]);
-                    $fetch_product = $select_products->fetch(PDO::FETCH_ASSOC);
-
-                    $grand_total += $fetch_product['price'] * $fetch_cart['quantity'];
+                $subtotal = 0;
+                $cart_items = [];
+                $has_physical_product = false;
+                
+                // First pass: calculate totals and store cart items
+                $cart_data = $conn->prepare("SELECT c.*, p.* FROM `cart` c 
+                    JOIN `products` p ON c.product_id = p.product_id 
+                    WHERE c.user_id = ?");
+                $cart_data->execute([$user_id]);
+                
+                while ($item = $cart_data->fetch(PDO::FETCH_ASSOC)) {
+                    $item_subtotal = $item['price'] * $item['quantity'];
+                    $subtotal += $item_subtotal;
+                    $cart_items[] = [
+                        'product_id' => $item['product_id'],
+                        'quantity' => $item['quantity'],
+                        'unit_price' => $item['price'],
+                        'subtotal' => $item_subtotal,
+                        'product_type' => $item['product_type']
+                    ];
+                    if ($item['product_type'] === 'physical') {
+                        $has_physical_product = true;
+                    }
                 }
+                
+                // Calculate shipping cost - Free for orders over £100, no shipping for digital-only orders
+                $shipping_cost = 0.00;
+                if ($has_physical_product) {
+                    $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
+                }
+                
+                $total_amount = $subtotal + $shipping_cost;
 
                 $insert_order = $conn->prepare("INSERT INTO `orders` 
-                (user_id, total_amount, shipping_address_line1, shipping_city, shipping_country, payment_method, payment_status) 
-                VALUES(?, ?, ?, ?, ?, ?, ?)");
+                (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
+                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
                 $insert_order->execute([
-                    $user_id, $grand_total, $address, '', 'Sri Lanka', $method, 'pending'
+                    $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
                 ]);
+                
+                $order_id = $conn->lastInsertId();
+                
+                // Insert all order items
+                $insert_item = $conn->prepare("INSERT INTO `order_items` 
+                (order_id, product_id, quantity, unit_price, subtotal) 
+                VALUES(?, ?, ?, ?, ?)");
+                
+                foreach ($cart_items as $item) {
+                    $insert_item->execute([
+                        $order_id, 
+                        $item['product_id'], 
+                        $item['quantity'], 
+                        $item['unit_price'], 
+                        $item['subtotal']
+                    ]);
+                }
 
                 // Clear the cart after placing order
                 $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
@@ -82,7 +151,7 @@
         }
 
         if ($order_success) {
-            header('Location: order.php?success=1');
+            header('Location: order.php?success=1&order_id=' . $order_id);
             exit();
         }
     }
@@ -159,6 +228,29 @@
                     </div>
                     <div class="box">
                         <div class="input-field">
+                            <p>City</p>
+                            <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Postal Code</p>
+                            <input type="text" name="postal_code" required maxlength="20" placeholder="Enter Postal Code" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Country</p>
+                            <select name="country" class="input">
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Sri Lanka">Sri Lanka</option>
+                                <option value="United States">United States</option>
+                                <option value="India">India</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
                             <p>Payment Method<span>*</span></p>
                             <select name="method" class="input">
                                 <option value="cash on delivery">Cash On Delivery</option>
@@ -183,7 +275,8 @@
                 <h3>My Bag</h3>
                 <div class="box-container">
                     <?php
-                    $grand_total = 0;
+                    $subtotal = 0;
+                    $has_physical = false;
 
                     // Single product Buy Now
                     if (isset($_GET['get_id'])) {
@@ -195,40 +288,48 @@
 
                         while ($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)) {
                             $sub_total = $fetch_products['price'] * $qty;
-                            $grand_total += $sub_total;
+                            $subtotal += $sub_total;
+                            if ($fetch_products['product_type'] === 'physical') {
+                                $has_physical = true;
+                            }
                     ?>
                         <div class="flex">
                             <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
                             <div>
                                 <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
                                 <p class="price">
-                                    Rs.<?= number_format($fetch_products['price'], 2); ?> x <?= $qty; ?> = Rs.<?= number_format($sub_total, 2); ?>
+                                    £<?= number_format($fetch_products['price'], 2); ?> x <?= $qty; ?> = £<?= number_format($sub_total, 2); ?>
                                 </p>
+                                <?php if ($fetch_products['product_type'] === 'digital'): ?>
+                                    <span class="badge digital">Digital Download</span>
+                                <?php endif; ?>
                             </div>
                         </div>
                     <?php
                         }
                     } elseif (!empty($user_id)) {
-                        $select_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
+                        $select_cart = $conn->prepare("SELECT c.*, p.* FROM `cart` c JOIN `products` p ON c.product_id = p.product_id WHERE c.user_id = ?");
                         $select_cart->execute([$user_id]);
 
                         if ($select_cart->rowCount() > 0) {
-                            while ($fetch_cart = $select_cart->fetch(PDO::FETCH_ASSOC)) {
-                                $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
-                                $select_products->execute([$fetch_cart['product_id']]);
-                                $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
-
-                                $qty = $fetch_cart['quantity'];
+                            while ($fetch_products = $select_cart->fetch(PDO::FETCH_ASSOC)) {
+                                $qty = $fetch_products['quantity'];
                                 $sub_total = $fetch_products['price'] * $qty;
-                                $grand_total += $sub_total;
+                                $subtotal += $sub_total;
+                                if ($fetch_products['product_type'] === 'physical') {
+                                    $has_physical = true;
+                                }
                     ?>
                         <div class="flex">
                             <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
                             <div>
                                 <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
                                 <p class="price">
-                                    Rs.<?= number_format($fetch_products['price'], 2); ?> x <?= $qty; ?> = Rs.<?= number_format($sub_total, 2); ?>
+                                    £<?= number_format($fetch_products['price'], 2); ?> x <?= $qty; ?> = £<?= number_format($sub_total, 2); ?>
                                 </p>
+                                <?php if ($fetch_products['product_type'] === 'digital'): ?>
+                                    <span class="badge digital">Digital Download</span>
+                                <?php endif; ?>
                             </div>
                         </div>
                     <?php
@@ -237,11 +338,37 @@
                             echo '<p class="empty">Your Bag is Empty</p>';
                         }
                     }
+                    
+                    // Calculate shipping
+                    $shipping = 0.00;
+                    if ($has_physical && $subtotal < 100.00) {
+                        $shipping = 5.99;
+                    }
+                    $grand_total = $subtotal + $shipping;
                     ?>
                 </div>
                 <div class="grand_total">
-                    <span>Total Amount Payable: </span>
-                    <p>Rs.<?= number_format($grand_total, 2); ?>/-</p>
+                    <div class="subtotal-row">
+                        <span>Subtotal: </span>
+                        <p>£<?= number_format($subtotal, 2); ?></p>
+                    </div>
+                    <div class="shipping-row">
+                        <span>Shipping: </span>
+                        <?php if (!$has_physical): ?>
+                            <p>N/A (Digital Only)</p>
+                        <?php elseif ($shipping == 0): ?>
+                            <p style="color: green;">FREE (Orders over £100)</p>
+                        <?php else: ?>
+                            <p>£<?= number_format($shipping, 2); ?></p>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($has_physical && $subtotal < 100.00): ?>
+                        <p class="shipping-notice"><i class='bx bx-info-circle'></i> Add £<?= number_format(100 - $subtotal, 2); ?> more for FREE shipping!</p>
+                    <?php endif; ?>
+                    <div class="total-row">
+                        <span>Total Amount Payable: </span>
+                        <p>£<?= number_format($grand_total, 2); ?></p>
+                    </div>
                 </div>
             </div>
         </div>
