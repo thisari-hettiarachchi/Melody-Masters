@@ -2,6 +2,7 @@
     include 'config/connect.php';
 
     $user_id = ''; 
+    $error_msg = [];
 
     if (isset($_COOKIE['email'])) {
         $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
@@ -19,15 +20,21 @@
     define('STANDARD_SHIPPING_COST', 10.00);
 
     if (isset($_POST['place_order'])) {
-        $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
-        $number = filter_var($_POST['number'], FILTER_SANITIZE_STRING);
+        // Check if user is logged in
+        if (empty($user_id)) {
+            header('Location: auth/login.php?message=Please login to place an order');
+            exit();
+        }
+
+        $name = htmlspecialchars(trim($_POST['name']), ENT_QUOTES, 'UTF-8');
+        $number = htmlspecialchars(trim($_POST['number']), ENT_QUOTES, 'UTF-8');
         $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
-        $address = filter_var($_POST['address'], FILTER_SANITIZE_STRING);
-        $city = filter_var($_POST['city'] ?? '', FILTER_SANITIZE_STRING);
-        $postal_code = filter_var($_POST['postal_code'] ?? '', FILTER_SANITIZE_STRING);
-        $country = filter_var($_POST['country'] ?? 'United Kingdom', FILTER_SANITIZE_STRING);
-        $address_type = filter_var($_POST['address_type'], FILTER_SANITIZE_STRING);
-        $method = filter_var($_POST['method'], FILTER_SANITIZE_STRING);
+        $address = htmlspecialchars(trim($_POST['address']), ENT_QUOTES, 'UTF-8');
+        $city = htmlspecialchars(trim($_POST['city'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $postal_code = htmlspecialchars(trim($_POST['postal_code'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $country = htmlspecialchars(trim($_POST['country'] ?? 'United Kingdom'), ENT_QUOTES, 'UTF-8');
+        $address_type = htmlspecialchars(trim($_POST['address_type']), ENT_QUOTES, 'UTF-8');
+        $method = htmlspecialchars(trim($_POST['method']), ENT_QUOTES, 'UTF-8');
 
         if (!preg_match('/^[0-9]{10}$/', $number)) {
             die("Error: Invalid mobile number. It should be 10 digits.");
@@ -35,37 +42,38 @@
 
         $order_success = false;
         $order_id = null;
+        $error_message = '';
 
-        // Single product Buy Now
-        if (isset($_GET['get_id'])) {
-            $product_id = $_GET['get_id'];
-            $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
+        try {
+            // Single product Buy Now
+            if (isset($_GET['get_id'])) {
+                $product_id = $_GET['get_id'];
+                $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
 
-            $get_product = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
-            $get_product->execute([$product_id]);
+                $get_product = $conn->prepare("SELECT * FROM `products` WHERE product_id = ? LIMIT 1");
+                $get_product->execute([$product_id]);
 
-            if ($get_product->rowCount() > 0) {
-                $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
-                $subtotal = $fetch_product['price'] * $qty;
-                
-                // Calculate shipping cost - Free for orders over £100
-                $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
-                
-                // Digital products don't require shipping
-                if ($fetch_product['product_type'] === 'digital') {
-                    $shipping_cost = 0.00;
-                }
-                
-                $total_amount = $subtotal + $shipping_cost;
+                if ($get_product->rowCount() > 0) {
+                    $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
+                    $subtotal = $fetch_product['price'] * $qty;
+                    
+                    // Calculate shipping cost - Free for orders over £100
+                    $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
+                    
+                    // Digital products don't require shipping
+                    if ($fetch_product['product_type'] === 'digital') {
+                        $shipping_cost = 0.00;
+                    }
+                    
+                    $total_amount = $subtotal + $shipping_cost;
 
-                $insert_order = $conn->prepare("INSERT INTO `orders` 
-                (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
-                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                $insert_order->execute([
-                    $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
-                ]);
+                    $insert_order = $conn->prepare("INSERT INTO `orders` 
+                    (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
+                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $insert_order->execute([
+                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
+                    ]);
 
-                if ($insert_order) {
                     $order_id = $conn->lastInsertId();
                     
                     // Insert order item
@@ -77,82 +85,90 @@
                     ]);
                     
                     $order_success = true;
+                } else {
+                    $error_message = 'Product not found.';
                 }
-            }
-        } elseif (!empty($user_id)) {
-            // Checkout cart
-            $verify_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
-            $verify_cart->execute([$user_id]);
+            } else {
+                // Checkout cart
+                $verify_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
+                $verify_cart->execute([$user_id]);
 
-            if ($verify_cart->rowCount() > 0) {
-                $subtotal = 0;
-                $cart_items = [];
-                $has_physical_product = false;
-                
-                // First pass: calculate totals and store cart items
-                $cart_data = $conn->prepare("SELECT c.*, p.* FROM `cart` c 
-                    JOIN `products` p ON c.product_id = p.product_id 
-                    WHERE c.user_id = ?");
-                $cart_data->execute([$user_id]);
-                
-                while ($item = $cart_data->fetch(PDO::FETCH_ASSOC)) {
-                    $item_subtotal = $item['price'] * $item['quantity'];
-                    $subtotal += $item_subtotal;
-                    $cart_items[] = [
-                        'product_id' => $item['product_id'],
-                        'quantity' => $item['quantity'],
-                        'unit_price' => $item['price'],
-                        'subtotal' => $item_subtotal,
-                        'product_type' => $item['product_type']
-                    ];
-                    if ($item['product_type'] === 'physical') {
-                        $has_physical_product = true;
+                if ($verify_cart->rowCount() > 0) {
+                    $subtotal = 0;
+                    $cart_items = [];
+                    $has_physical_product = false;
+                    
+                    // First pass: calculate totals and store cart items
+                    $cart_data = $conn->prepare("SELECT c.*, p.* FROM `cart` c 
+                        JOIN `products` p ON c.product_id = p.product_id 
+                        WHERE c.user_id = ?");
+                    $cart_data->execute([$user_id]);
+                    
+                    while ($item = $cart_data->fetch(PDO::FETCH_ASSOC)) {
+                        $item_subtotal = $item['price'] * $item['quantity'];
+                        $subtotal += $item_subtotal;
+                        $cart_items[] = [
+                            'product_id' => $item['product_id'],
+                            'quantity' => $item['quantity'],
+                            'unit_price' => $item['price'],
+                            'subtotal' => $item_subtotal,
+                            'product_type' => $item['product_type']
+                        ];
+                        if ($item['product_type'] === 'physical') {
+                            $has_physical_product = true;
+                        }
                     }
-                }
-                
-                // Calculate shipping cost - Free for orders over £100, no shipping for digital-only orders
-                $shipping_cost = 0.00;
-                if ($has_physical_product) {
-                    $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
-                }
-                
-                $total_amount = $subtotal + $shipping_cost;
+                    
+                    // Calculate shipping cost - Free for orders over £100, no shipping for digital-only orders
+                    $shipping_cost = 0.00;
+                    if ($has_physical_product) {
+                        $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
+                    }
+                    
+                    $total_amount = $subtotal + $shipping_cost;
 
-                $insert_order = $conn->prepare("INSERT INTO `orders` 
-                (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
-                VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                $insert_order->execute([
-                    $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
-                ]);
-                
-                $order_id = $conn->lastInsertId();
-                
-                // Insert all order items
-                $insert_item = $conn->prepare("INSERT INTO `order_items` 
-                (order_id, product_id, quantity, unit_price, subtotal) 
-                VALUES(?, ?, ?, ?, ?)");
-                
-                foreach ($cart_items as $item) {
-                    $insert_item->execute([
-                        $order_id, 
-                        $item['product_id'], 
-                        $item['quantity'], 
-                        $item['unit_price'], 
-                        $item['subtotal']
+                    $insert_order = $conn->prepare("INSERT INTO `orders` 
+                    (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
+                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $insert_order->execute([
+                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
                     ]);
+                    
+                    $order_id = $conn->lastInsertId();
+                    
+                    // Insert all order items
+                    $insert_item = $conn->prepare("INSERT INTO `order_items` 
+                    (order_id, product_id, quantity, unit_price, subtotal) 
+                    VALUES(?, ?, ?, ?, ?)");
+                    
+                    foreach ($cart_items as $item) {
+                        $insert_item->execute([
+                            $order_id, 
+                            $item['product_id'], 
+                            $item['quantity'], 
+                            $item['unit_price'], 
+                            $item['subtotal']
+                        ]);
+                    }
+
+                    // Clear the cart after placing order
+                    $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
+                    $delete_cart->execute([$user_id]);
+
+                    $order_success = true;
+                } else {
+                    $error_message = 'Your cart is empty.';
                 }
-
-                // Clear the cart after placing order
-                $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
-                $delete_cart->execute([$user_id]);
-
-                $order_success = true;
             }
+        } catch (PDOException $e) {
+            $error_message = 'Database error: ' . $e->getMessage();
         }
 
         if ($order_success) {
             header('Location: order.php?success=1&order_id=' . $order_id);
             exit();
+        } elseif (!empty($error_message)) {
+            $error_msg[] = $error_message;
         }
     }
 
@@ -198,79 +214,6 @@
         </div>
 
         <div class="row">
-            <form action="" method="post" class="register">
-                <h3>Billing Details</h3>
-                <div class="flex">
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Your Name</p>
-                            <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Your Mobile Number</p>
-                            <input type="tel" name="number" required pattern="^\d{10}$" placeholder="Enter Your Mobile Number" class="input" title="Please enter a valid 10-digit mobile number">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Your Email</p>
-                            <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="input" value="<?= htmlspecialchars($email); ?>">
-                        </div>
-                    </div>
-
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Address</p>
-                            <input type="text" name="address" required maxlength="100" placeholder="Enter Your Address" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>City</p>
-                            <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Postal Code</p>
-                            <input type="text" name="postal_code" required maxlength="20" placeholder="Enter Postal Code" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Country</p>
-                            <select name="country" class="input">
-                                <option value="United Kingdom">United Kingdom</option>
-                                <option value="Sri Lanka">Sri Lanka</option>
-                                <option value="United States">United States</option>
-                                <option value="India">India</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Payment Method<span>*</span></p>
-                            <select name="method" class="input">
-                                <option value="cash on delivery">Cash On Delivery</option>
-                                <option value="credit or debit card">Credit or Debit Card</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Address Type<span>*</span></p>
-                            <select name="address_type" class="input">
-                                <option value="home">Home</option>
-                                <option value="office">Office</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <button type="submit" name="place_order" class="btn">Place Order</button>
-            </form>
-
             <div class="summary">
                 <h3>My Bag</h3>
                 <div class="box-container">
@@ -371,6 +314,79 @@
                     </div>
                 </div>
             </div>
+
+            <form action="" method="post" class="register">
+                <h3>Billing Details</h3>
+                <div class="flex">
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Name</p>
+                            <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Mobile Number</p>
+                            <input type="tel" name="number" required pattern="^\d{10}$" placeholder="Enter Your Mobile Number" class="input" title="Please enter a valid 10-digit mobile number">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Email</p>
+                            <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="input" value="<?= htmlspecialchars($email ?? ''); ?>">
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Address</p>
+                            <input type="text" name="address" required maxlength="100" placeholder="Enter Your Address" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>City</p>
+                            <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Postal Code</p>
+                            <input type="text" name="postal_code" required maxlength="20" placeholder="Enter Postal Code" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Country</p>
+                            <select name="country" class="input">
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Sri Lanka">Sri Lanka</option>
+                                <option value="United States">United States</option>
+                                <option value="India">India</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Payment Method<span>*</span></p>
+                            <select name="method" class="input">
+                                <option value="cash on delivery">Cash On Delivery</option>
+                                <option value="credit or debit card">Credit or Debit Card</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Address Type<span>*</span></p>
+                            <select name="address_type" class="input">
+                                <option value="home">Home</option>
+                                <option value="office">Office</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" name="place_order" class="btn">Place Order</button>
+            </form>
         </div>
     </div>
 
