@@ -56,8 +56,8 @@
 
             <div class="box-container">
                 <?php
-                    if (isset($_POST['search_product']) && !empty(trim($_POST['search_product']))) {
-                        $search_product = trim($_POST['search_product']);
+                    if (isset($_POST['search-product']) && !empty(trim($_POST['search-product']))) {
+                        $search_product = trim($_POST['search-product']);
                         $search_product = "%$search_product%";
 
                         $select_product = $conn->prepare("SELECT * FROM `products` WHERE LOWER(product_name) LIKE LOWER(?) AND status = ?");
