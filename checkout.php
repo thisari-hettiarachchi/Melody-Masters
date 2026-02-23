@@ -214,8 +214,81 @@
         </div>
 
         <div class="row">
+            <form action="" method="post" class="billing">
+                <h3>Billing Details</h3>
+                <div class="flex">
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Name</p>
+                            <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Mobile Number</p>
+                            <input type="tel" name="number" required pattern="^\d{10}$" placeholder="Enter Your Mobile Number" class="input" title="Please enter a valid 10-digit mobile number">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Your Email</p>
+                            <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="input" value="<?= htmlspecialchars($email ?? ''); ?>">
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Address</p>
+                            <input type="text" name="address" required maxlength="100" placeholder="Enter Your Address" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>City</p>
+                            <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Postal Code</p>
+                            <input type="text" name="postal_code" required maxlength="20" placeholder="Enter Postal Code" class="input">
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Country</p>
+                            <select name="country" class="input">
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Sri Lanka">Sri Lanka</option>
+                                <option value="United States">United States</option>
+                                <option value="India">India</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Payment Method<span>*</span></p>
+                            <select name="method" class="input">
+                                <option value="cash on delivery">Cash On Delivery</option>
+                                <option value="credit or debit card">Credit or Debit Card</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="input-field">
+                            <p>Address Type<span>*</span></p>
+                            <select name="address_type" class="input">
+                                <option value="home">Home</option>
+                                <option value="office">Office</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" name="place_order" class="btn">Place Order</button>
+            </form>
+
             <div class="summary">
-                <h3>My Bag</h3>
+                <h3>Review Your Order</h3>
                 <div class="box-container">
                     <?php
                     $subtotal = 0;
@@ -314,79 +387,6 @@
                     </div>
                 </div>
             </div>
-
-            <form action="" method="post" class="register">
-                <h3>Billing Details</h3>
-                <div class="flex">
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Your Name</p>
-                            <input type="text" name="name" required maxlength="50" placeholder="Enter Your Name" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Your Mobile Number</p>
-                            <input type="tel" name="number" required pattern="^\d{10}$" placeholder="Enter Your Mobile Number" class="input" title="Please enter a valid 10-digit mobile number">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Your Email</p>
-                            <input type="email" name="email" required maxlength="50" placeholder="Enter Your Email" class="input" value="<?= htmlspecialchars($email ?? ''); ?>">
-                        </div>
-                    </div>
-
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Address</p>
-                            <input type="text" name="address" required maxlength="100" placeholder="Enter Your Address" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>City</p>
-                            <input type="text" name="city" required maxlength="50" placeholder="Enter Your City" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Postal Code</p>
-                            <input type="text" name="postal_code" required maxlength="20" placeholder="Enter Postal Code" class="input">
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Country</p>
-                            <select name="country" class="input">
-                                <option value="United Kingdom">United Kingdom</option>
-                                <option value="Sri Lanka">Sri Lanka</option>
-                                <option value="United States">United States</option>
-                                <option value="India">India</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Payment Method<span>*</span></p>
-                            <select name="method" class="input">
-                                <option value="cash on delivery">Cash On Delivery</option>
-                                <option value="credit or debit card">Credit or Debit Card</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="box">
-                        <div class="input-field">
-                            <p>Address Type<span>*</span></p>
-                            <select name="address_type" class="input">
-                                <option value="home">Home</option>
-                                <option value="office">Office</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <button type="submit" name="place_order" class="btn">Place Order</button>
-            </form>
         </div>
     </div>
 

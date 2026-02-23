@@ -92,6 +92,7 @@
                         elseif ($fetch_order['order_status'] == 'cancelled') $status_color = 'red';
                 ?>
                 <div class="order-details-card">
+                    <!-- Order Header -->
                     <div class="order-header-info">
                         <div class="order-meta">
                             <p class="order-date"><i class="bx bxs-calendar-alt"></i> <?= date('d M Y, h:i A', strtotime($fetch_order['order_date'])); ?></p>
@@ -99,77 +100,94 @@
                                 <?= ucfirst($fetch_order['order_status']); ?>
                             </span>
                         </div>
-                        
                         <?php if ($fetch_order['tracking_number']): ?>
                         <p class="tracking-info"><i class="bx bx-package"></i> Tracking: <?= htmlspecialchars($fetch_order['tracking_number']); ?></p>
                         <?php endif; ?>
                     </div>
                     
+                    <!-- Order Items - Image and Details Side by Side -->
                     <div class="order-items-list">
-                        <h3>Order Items</h3>
+                        <h3><i class="bx bx-package"></i> Order Items</h3>
                         <?php while ($item = $select_items->fetch(PDO::FETCH_ASSOC)): ?>
                         <div class="order-item-row">
-                            <img src="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" alt="<?= htmlspecialchars($item['product_name']); ?>" class="item-thumb">
+                            <div class="item-image-wrapper">
+                                <img src="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" alt="<?= htmlspecialchars($item['product_name']); ?>" class="item-thumb">
+                            </div>
                             <div class="item-info">
                                 <h4><?= htmlspecialchars($item['product_name']); ?></h4>
-                                <p>Qty: <?= $item['quantity']; ?> × £<?= number_format($item['unit_price'], 2); ?></p>
+                                <div class="item-meta">
+                                    <p class="quantity"><i class="bx bx-cube"></i> Quantity: <?= $item['quantity']; ?></p>
+                                    <p class="unit-price"><i class="bx bx-pound"></i> Unit Price: £<?= number_format($item['unit_price'], 2); ?></p>
+                                </div>
                                 <?php if ($item['product_type'] === 'digital'): ?>
-                                    <span class="badge digital"><i class="bx bx-download"></i> Digital</span>
+                                    <span class="badge digital"><i class="bx bx-download"></i> Digital Product</span>
                                     <?php if ($fetch_order['payment_status'] === 'completed'): ?>
                                         <a href="download.php?product_id=<?= $item['product_id']; ?>" class="download-btn">
-                                            <i class="bx bx-download"></i> Download
+                                            <i class="bx bx-download"></i> Download Now
                                         </a>
                                     <?php endif; ?>
                                 <?php endif; ?>
                             </div>
-                            <p class="item-subtotal">£<?= number_format($item['subtotal'], 2); ?></p>
+                            <div class="item-subtotal-wrapper">
+                                <span class="subtotal-label">Subtotal</span>
+                                <p class="item-subtotal">£<?= number_format($item['subtotal'], 2); ?></p>
+                            </div>
                         </div>
                         <?php endwhile; ?>
                     </div>
                     
+                    <!-- Two Column Layout: Shipping & Summary -->
                     <div class="order-summary-section">
                         <div class="shipping-address">
                             <h3><i class="bx bx-map"></i> Shipping Address</h3>
-                            <p><?= htmlspecialchars($fetch_order['shipping_address_line1']); ?></p>
-                            <?php if ($fetch_order['shipping_address_line2']): ?>
-                                <p><?= htmlspecialchars($fetch_order['shipping_address_line2']); ?></p>
-                            <?php endif; ?>
-                            <p><?= htmlspecialchars($fetch_order['shipping_city'] . ', ' . $fetch_order['shipping_postal_code']); ?></p>
-                            <p><?= htmlspecialchars($fetch_order['shipping_country']); ?></p>
+                            <div class="address-content">
+                                <p><?= htmlspecialchars($fetch_order['shipping_address_line1']); ?></p>
+                                <?php if ($fetch_order['shipping_address_line2']): ?>
+                                    <p><?= htmlspecialchars($fetch_order['shipping_address_line2']); ?></p>
+                                <?php endif; ?>
+                                <p><?= htmlspecialchars($fetch_order['shipping_city'] . ', ' . $fetch_order['shipping_postal_code']); ?></p>
+                                <p class="country"><?= htmlspecialchars($fetch_order['shipping_country']); ?></p>
+                            </div>
                         </div>
                         
                         <div class="order-totals-section">
                             <h3><i class="bx bx-receipt"></i> Order Summary</h3>
-                            <div class="total-row">
-                                <span>Subtotal:</span>
-                                <span>£<?= number_format($fetch_order['total_amount'] - $fetch_order['shipping_cost'], 2); ?></span>
+                            <div class="totals-content">
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span>£<?= number_format($fetch_order['total_amount'] - $fetch_order['shipping_cost'], 2); ?></span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Shipping:</span>
+                                    <span class="<?= $fetch_order['shipping_cost'] == 0 ? 'free-shipping' : ''; ?>">
+                                        <?= $fetch_order['shipping_cost'] > 0 ? '£' . number_format($fetch_order['shipping_cost'], 2) : 'FREE'; ?>
+                                    </span>
+                                </div>
+                                <div class="total-row grand-total">
+                                    <span>Total:</span>
+                                    <span>£<?= number_format($fetch_order['total_amount'], 2); ?></span>
+                                </div>
+                                <div class="payment-info">
+                                    <p class="payment-method"><i class="bx bx-credit-card"></i> <?= ucfirst($fetch_order['payment_method']); ?></p>
+                                    <p class="payment-status <?= $fetch_order['payment_status']; ?>"><i class="bx bx-check-circle"></i> Payment: <?= ucfirst($fetch_order['payment_status']); ?></p>
+                                </div>
                             </div>
-                            <div class="total-row">
-                                <span>Shipping:</span>
-                                <span><?= $fetch_order['shipping_cost'] > 0 ? '£' . number_format($fetch_order['shipping_cost'], 2) : 'FREE'; ?></span>
-                            </div>
-                            <div class="total-row grand-total">
-                                <span>Total:</span>
-                                <span>£<?= number_format($fetch_order['total_amount'], 2); ?></span>
-                            </div>
-                            <p class="payment-method"><i class="bx bx-credit-card"></i> <?= ucfirst($fetch_order['payment_method']); ?></p>
-                            <p class="payment-status">Payment: <?= ucfirst($fetch_order['payment_status']); ?></p>
                         </div>
                     </div>
                     
+                    <!-- Order Actions -->
                     <div class="order-actions">
                         <?php if ($fetch_order['order_status'] == 'cancelled'): ?>
                             <p class="cancelled-notice"><i class="bx bx-x-circle"></i> This order has been cancelled.</p>
                         <?php elseif ($fetch_order['order_status'] == 'pending'): ?>
                             <form action="" method="post" style="display: inline;">
-                                <button type="submit" name="cancel" class="btn btn-danger" onclick="return confirm('Are you sure you want to cancel this order?');">
+                                <button type="submit" name="cancel" class="btn" onclick="return confirm('Are you sure you want to cancel this order?');">
                                     <i class="bx bx-x"></i> Cancel Order
                                 </button>
                             </form>
                         <?php elseif ($fetch_order['order_status'] == 'delivered'): ?>
                             <p class="delivered-notice"><i class="bx bx-check-circle"></i> Order delivered successfully!</p>
                         <?php endif; ?>
-                        <a href="order.php" class="btn"><i class="bx bx-arrow-back"></i> Back to Orders</a>
                     </div>
                 </div>
                 <?php
