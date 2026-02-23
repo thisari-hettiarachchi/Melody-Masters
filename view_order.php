@@ -22,8 +22,8 @@
     }
 
     if (isset($_POST['cancel'])) {
-        $update_order = $conn->prepare("UPDATE `orders` SET status = 'Canceled' WHERE order_id = ?");
-        $update_order->execute([$get_id]);
+        $update_order = $conn->prepare("UPDATE `orders` SET order_status = 'cancelled' WHERE order_id = ? AND user_id = ?");
+        $update_order->execute([$get_id, $user_id]);
 
         header('location:view_order.php?get_id=' . $get_id);
         exit();
@@ -61,77 +61,127 @@
                 From guitars and keyboards to studio equipment, every product is carefully curated to ensure quality<br>
                 and enhance your musical journey.
                 </p>
-                <span>Home <i class="bx bxs-right-arrow-alt"></i> Order Details</span>
+                <span><a href="home.php">Home</a> <i class="bx bxs-right-arrow-alt"></i> <a href="order.php">Orders</a> <i class="bx bxs-right-arrow-alt"></i> Order Details</span>
             </div>
         </div>
 
         <div class="order-detail">
             <div class="heading">
-                <h1>My Order Details</h1>
+                <h1>Order #<?= htmlspecialchars($get_id); ?></h1>
                 <img src="assets/images/seperator-img.png">
             </div>
             <div class="box-container">
                 <?php
-                    $grand_total = 0;
-                    $select_order = $conn->prepare("SELECT * FROM `orders` WHERE order_id = ? LIMIT 1");
-                    $select_order->execute([$get_id]);
+                    $select_order = $conn->prepare("SELECT * FROM `orders` WHERE order_id = ? AND user_id = ? LIMIT 1");
+                    $select_order->execute([$get_id, $user_id]);
 
                     if ($select_order->rowCount() > 0) {
                         $fetch_order = $select_order->fetch(PDO::FETCH_ASSOC);
-
-                        $select_product = $conn->prepare("SELECT * FROM `product` WHERE product_id = ? LIMIT 1");
-                        $select_product->execute([$fetch_order['product_id']]);
-
-                        if ($select_product->rowCount() > 0) {
-                            $fetch_product = $select_product->fetch(PDO::FETCH_ASSOC);
-                            $sub_total = $fetch_product['price'] * $fetch_order['qty'];
-                            $grand_total += $sub_total;
+                        
+                        // Get order items
+                        $select_items = $conn->prepare("
+                            SELECT oi.*, p.product_name, p.price, p.image_url, p.product_type
+                            FROM order_items oi
+                            JOIN products p ON oi.product_id = p.product_id
+                            WHERE oi.order_id = ?
+                        ");
+                        $select_items->execute([$get_id]);
+                        
+                        $status_color = 'orange';
+                        if ($fetch_order['order_status'] == 'delivered') $status_color = 'green';
+                        elseif ($fetch_order['order_status'] == 'cancelled') $status_color = 'red';
                 ?>
-                <div class="box">
-                    <div class="col">
-                        <p class="title"><i class="bx bxs-calendar-alt"></i> <?= htmlspecialchars($fetch_order['dates']); ?></p>
-                        <img src="uploaded_files/<?= htmlspecialchars($fetch_product['image']); ?>" class="image">
-                        <p class="price">Rs. <?= htmlspecialchars($fetch_product['price']); ?></p>
-                        <h3 class="name"><?= htmlspecialchars($fetch_product['name']); ?></h3>
-                        <p class="grand-total">Total Amount Payable: <span>Rs. <?= number_format($grand_total, 2); ?></span></p>
+                <div class="order-details-card">
+                    <div class="order-header-info">
+                        <div class="order-meta">
+                            <p class="order-date"><i class="bx bxs-calendar-alt"></i> <?= date('d M Y, h:i A', strtotime($fetch_order['order_date'])); ?></p>
+                            <span class="status-badge" style="background-color: <?= $status_color; ?>;">
+                                <?= ucfirst($fetch_order['order_status']); ?>
+                            </span>
+                        </div>
+                        
+                        <?php if ($fetch_order['tracking_number']): ?>
+                        <p class="tracking-info"><i class="bx bx-package"></i> Tracking: <?= htmlspecialchars($fetch_order['tracking_number']); ?></p>
+                        <?php endif; ?>
                     </div>
-                    <div class="col">
-                        <p class="title">Billing Address</p>
-                        <p class="user"><i class="bx bx-user"></i> <?= htmlspecialchars($fetch_order['name']); ?></p>
-                        <p class="user"><i class="bx bx-phone"></i> <?= htmlspecialchars($fetch_order['number']); ?></p>
-                        <p class="user"><i class="bx bx-envelope"></i> <?= htmlspecialchars($fetch_order['email']); ?></p>
-                        <p class="user"><i class="bx bx-map"></i> <?= htmlspecialchars($fetch_order['address']); ?></p>
-                        <p class="status" style="color:<?php 
-                            if ($fetch_order['status'] == 'Delivered') {
-                                echo "green";
-                            } elseif ($fetch_order['status'] == 'Canceled') {
-                                echo "red";
-                            } else {
-                                echo "orange";
-                            }
-                        ?>"><?= htmlspecialchars($fetch_order['status']); ?></p>
-
-                        <?php if ($fetch_order['status'] == 'Canceled') { ?>
-                            <a href="checkout.php?get_id=<?= htmlspecialchars($fetch_product['product_id']); ?>" class="btn" style="line-height: 3">Order Again</a>
-                        <?php } else { ?>
-                            <form action="" method="post">
-                                <button type="submit" name="cancel" class="btn" onclick="return confirm('Do You Want To Cancel This Order?');">Cancel</button>
+                    
+                    <div class="order-items-list">
+                        <h3>Order Items</h3>
+                        <?php while ($item = $select_items->fetch(PDO::FETCH_ASSOC)): ?>
+                        <div class="order-item-row">
+                            <img src="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" alt="<?= htmlspecialchars($item['product_name']); ?>" class="item-thumb">
+                            <div class="item-info">
+                                <h4><?= htmlspecialchars($item['product_name']); ?></h4>
+                                <p>Qty: <?= $item['quantity']; ?> × £<?= number_format($item['unit_price'], 2); ?></p>
+                                <?php if ($item['product_type'] === 'digital'): ?>
+                                    <span class="badge digital"><i class="bx bx-download"></i> Digital</span>
+                                    <?php if ($fetch_order['payment_status'] === 'completed'): ?>
+                                        <a href="download.php?product_id=<?= $item['product_id']; ?>" class="download-btn">
+                                            <i class="bx bx-download"></i> Download
+                                        </a>
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                            </div>
+                            <p class="item-subtotal">£<?= number_format($item['subtotal'], 2); ?></p>
+                        </div>
+                        <?php endwhile; ?>
+                    </div>
+                    
+                    <div class="order-summary-section">
+                        <div class="shipping-address">
+                            <h3><i class="bx bx-map"></i> Shipping Address</h3>
+                            <p><?= htmlspecialchars($fetch_order['shipping_address_line1']); ?></p>
+                            <?php if ($fetch_order['shipping_address_line2']): ?>
+                                <p><?= htmlspecialchars($fetch_order['shipping_address_line2']); ?></p>
+                            <?php endif; ?>
+                            <p><?= htmlspecialchars($fetch_order['shipping_city'] . ', ' . $fetch_order['shipping_postal_code']); ?></p>
+                            <p><?= htmlspecialchars($fetch_order['shipping_country']); ?></p>
+                        </div>
+                        
+                        <div class="order-totals-section">
+                            <h3><i class="bx bx-receipt"></i> Order Summary</h3>
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span>£<?= number_format($fetch_order['total_amount'] - $fetch_order['shipping_cost'], 2); ?></span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping:</span>
+                                <span><?= $fetch_order['shipping_cost'] > 0 ? '£' . number_format($fetch_order['shipping_cost'], 2) : 'FREE'; ?></span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <span>Total:</span>
+                                <span>£<?= number_format($fetch_order['total_amount'], 2); ?></span>
+                            </div>
+                            <p class="payment-method"><i class="bx bx-credit-card"></i> <?= ucfirst($fetch_order['payment_method']); ?></p>
+                            <p class="payment-status">Payment: <?= ucfirst($fetch_order['payment_status']); ?></p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <?php if ($fetch_order['order_status'] == 'cancelled'): ?>
+                            <p class="cancelled-notice"><i class="bx bx-x-circle"></i> This order has been cancelled.</p>
+                        <?php elseif ($fetch_order['order_status'] == 'pending'): ?>
+                            <form action="" method="post" style="display: inline;">
+                                <button type="submit" name="cancel" class="btn btn-danger" onclick="return confirm('Are you sure you want to cancel this order?');">
+                                    <i class="bx bx-x"></i> Cancel Order
+                                </button>
                             </form>
-                        <?php } ?>
+                        <?php elseif ($fetch_order['order_status'] == 'delivered'): ?>
+                            <p class="delivered-notice"><i class="bx bx-check-circle"></i> Order delivered successfully!</p>
+                        <?php endif; ?>
+                        <a href="order.php" class="btn"><i class="bx bx-arrow-back"></i> Back to Orders</a>
                     </div>
                 </div>
                 <?php
-                        }
                     } else {
-                        echo '<p class="empty">No Orders Found!</p>';
+                        echo '<p class="empty">Order not found or you do not have permission to view it.</p>';
                     }
                 ?>
             </div>
         </div>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-        <script src="assets/js/scripts.js"></script>
-        <script src="assets/js/adminscript.js"></script>
+        <script src="assets/js/user.js"></script>
 
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

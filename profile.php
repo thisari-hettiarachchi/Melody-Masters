@@ -6,30 +6,37 @@ error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
 if (!isset($_SESSION['email'])) {
-    header('location:login.php'); 
+    header('location:auth/login.php'); 
     exit;
 }
 
-$seller_email = $_SESSION['email'];
+$user_email = $_SESSION['email'];
 
 $fetch_user = $conn->prepare("SELECT * FROM `users` WHERE email = ?");
-$fetch_user->execute([$seller_email]);
+$fetch_user->execute([$user_email]);
 
 if ($fetch_user->rowCount() === 0) {
-    header('location:login.php'); 
+    header('location:auth/login.php'); 
     exit;
 }
 
 $fetch_profile = $fetch_user->fetch(PDO::FETCH_ASSOC);
-$user_id = $fetch_profile['user_id'];  // Corrected from 'id' to 'user_id'
+$user_id = $fetch_profile['user_id'];
+$user_name = trim($fetch_profile['first_name'] . ' ' . $fetch_profile['last_name']);
 
 $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ?");
 $select_orders->execute([$user_id]);
 $total_orders = $select_orders->rowCount();
 
-$select_message = $conn->prepare("SELECT * FROM `messages` WHERE user_id = ?"); // Corrected table name
+// Count messages (using correct table name)
+$select_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ?");
 $select_message->execute([$user_id]);
 $total_message = $select_message->rowCount();
+
+// Count wishlist items
+$select_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ?");
+$select_wishlist->execute([$user_id]);
+$total_wishlist = $select_wishlist->rowCount();
 ?>
 
 <!DOCTYPE html>
@@ -64,33 +71,44 @@ $total_message = $select_message->rowCount();
             </div>
             <div class="details">
                 <div class="user">
-                    <img src="uploaded_files/<?= $fetch_profile['image_url']; ?>" class="logo-img" width="100"> <!-- Corrected column name -->
-                    <h3 class="name"><?= htmlspecialchars($fetch_profile['name']); ?></h3>
+                    <img src="assets/images/default-avatar.png" class="logo-img" width="100">
+                    <h3 class="name"><?= htmlspecialchars($user_name ?: $fetch_profile['username']); ?></h3>
+                    <p class="email"><?= htmlspecialchars($fetch_profile['email']); ?></p>
                     <span>Music Enthusiast</span>
                     <a href="update.php" class="btn">Update Profile</a>
                 </div>
                 <div class="flex">
                     <div class="box">
                         <div class="icon-text">
-                            <i class="bx bxs-folder-minus"></i>
+                            <i class="bx bxs-shopping-bag"></i>
                             <span><?= $total_orders; ?></span>
                         </div>
-                        <a href="order.php" class="btn">View Purchases</a>
+                        <p>Orders</p>
+                        <a href="order.php" class="btn">View Orders</a>
+                    </div>
+                    <div class="box">
+                        <div class="icon-text">
+                            <i class="bx bxs-heart"></i>
+                            <span><?= $total_wishlist; ?></span>
+                        </div>
+                        <p>Wishlist</p>
+                        <a href="wishlist.php" class="btn">View Wishlist</a>
                     </div>
                     <div class="box">
                         <div class="icon-text">
                             <i class="bx bxs-chat"></i>
                             <span><?= $total_message; ?></span>
                         </div>
-                        <a href="message.php" class="btn">View Messages</a>
+                        <p>Messages</p>
+                        <a href="contact-us.php" class="btn">Contact Us</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <script src="assets/js/scripts.js"></script>
-        <script src="assets/js/adminscript.js"></script>
+        <script src="assets/js/user.js"></script>
 
+        <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
 
     </body>

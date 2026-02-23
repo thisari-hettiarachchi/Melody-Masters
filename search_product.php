@@ -25,7 +25,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>StepUpShoes - Search Items Page</title>
+        <title>Melody Master - Search Items Page</title>
 
         <link rel="stylesheet" type="text/css" href="assets/css/userstyles.css">
 
@@ -42,8 +42,8 @@
         <div class="banner">
             <div class="detail">
                 <h1>Search Items</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footwear is designed to support your active lifestyle, offering durability without compromising on style.</p>
+                <p>At Melody Master, we're passionate about delivering the finest musical instruments and accessories.<br>
+                Our carefully curated collection is designed to inspire your musical journey, offering quality and craftsmanship.</p>
                 <span><a href="home.php">Home <i class="bx bx-right-arrow-alt"></i></a>Search Items</span>
             </div>
         </div>
@@ -60,19 +60,19 @@
                         $search_product = trim($_POST['search_product']);
                         $search_product = "%$search_product%";
 
-                        $select_product = $conn->prepare("SELECT * FROM `product` WHERE LOWER(name) LIKE LOWER(?) AND status = ?");
+                        $select_product = $conn->prepare("SELECT * FROM `products` WHERE LOWER(product_name) LIKE LOWER(?) AND status = ?");
                         $select_product->execute([$search_product, 'active']);
 
                         if ($select_product->rowCount() > 0) {
                             while ($fetch_products = $select_product->fetch(PDO::FETCH_ASSOC)) {
-                                $product_id = $fetch_products['id']; 
+                                $product_id = $fetch_products['product_id']; 
                 ?>
-                <form action="" method="post" class="box <?php if($fetch_products['stock'] == 0){echo "disabled";} ?>">
-                    <img src="uploaded_files/<?= htmlspecialchars($fetch_products['image']); ?>" class="image">
+                <form action="" method="post" class="box <?php if($fetch_products['stock_quantity'] == 0){echo "disabled";} ?>">
+                    <img src="uploaded_files/<?= htmlspecialchars($fetch_products['image_url']); ?>" class="image">
 
-                    <?php if ($fetch_products['stock'] > 9) { ?>
+                    <?php if ($fetch_products['stock_quantity'] > 9) { ?>
                         <span class="stock" style="color: green;">In Stock</span>
-                    <?php } elseif ($fetch_products['stock'] == 0) { ?>
+                    <?php } elseif ($fetch_products['stock_quantity'] == 0) { ?>
                         <span class="stock" style="color: red;">Out Of Stock</span>
                     <?php } else { ?>
                         <span class="stock" style="color: orange;">Only Few Left</span>
@@ -80,12 +80,12 @@
 
                     <div class="content">
                         <img src="assets/images/shape-19.png" alt="" class="shape">
-                        <h3 class="name"><?= htmlspecialchars($fetch_products['name']); ?></h3>
+                        <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
 
                         <div class="button">
                             <div>
                                 <?php 
-                                if ($fetch_products['stock'] == 0) {
+                                if ($fetch_products['stock_quantity'] == 0) {
                                     echo '<p style="color: red; font-size: 14px;">Out of stock</p>';
                                 } elseif ($user_id) { ?>
                                     <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
@@ -93,20 +93,20 @@
                                 <?php } else { ?>
                                     <p style="color: red; font-size: 14px;">Login to add to cart or wishlist</p>
                                 <?php } ?>
-                                <a href="view_page.php?product_id=<?= $fetch_products['id'] ?>" class="bx bxs-show"></a>
+                                <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
                             </div>
                         </div>
 
-                        <h3 class="price">Rs.<?= htmlspecialchars($fetch_products['price']); ?></h3>
+                        <h3 class="price">£<?= number_format($fetch_products['price'], 2); ?></h3>
 
-                        <input type="hidden" name="product_id" value="<?= $fetch_products['id']; ?>">
+                        <input type="hidden" name="product_id" value="<?= $fetch_products['product_id']; ?>">
 
                         <div class="flex-btn">
                             <?php 
-                            if ($fetch_products['stock'] == 0) {
+                            if ($fetch_products['stock_quantity'] == 0) {
                                 echo '<p style="color: red; font-size: 14px;">Out of stock</p>';
                             } elseif ($user_id) { ?>
-                                <a href="checkout.php?get_id=<?= $fetch_products['id'] ?>" class="btn">Buy Now</a>
+                                <a href="checkout.php?get_id=<?= $fetch_products['product_id'] ?>" class="btn">Buy Now</a>
                             <?php } else { ?>
                                 <p style="color: red; font-size: 14px;">Login to buy</p>
                             <?php } ?>
@@ -119,7 +119,9 @@
                         } else {
                             echo '<div class="empty"><p>No products found matching your search!</p></div>';
                         }
-                    } 
+                    } else {
+                        echo '<div class="empty"><p>Enter a search term to find products.</p></div>';
+                    }
                 ?>
             </div>
         </div>

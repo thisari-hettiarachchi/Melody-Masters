@@ -76,8 +76,8 @@
         <div class="banner">
             <div class="detail">
                 <h1>Cart</h1>
-                <p>At StepUp Shoes, we're passionate about delivering the perfect <br> blend of comfort, style, and quality in every pair.<br>
-                Our carefully crafted footware is deisgned to support your active lifestyle,<br> offering durability without compromising on style.
+                <p>At Melody Master, we're passionate about delivering the finest <br> musical instruments and accessories.<br>
+                Our carefully curated collection is designed to inspire your musical journey,<br> offering quality without compromising on craftsmanship.
                 </p>
                 <span><a href="home.php">Home<i class="bx bx-right-arrow-alt"></i></a>Cart</span>
             </div>
@@ -119,12 +119,12 @@
                         <img src="assets/images/shape-19.png" alt="" class="shape">
                         <h3 class="name"><?= $fetch_products['product_name']; ?></h3>
                         <div class="flex-btn">
-                            <h3 class="price">Rs. <?= $fetch_products['price']; ?></h3>
+                            <h3 class="price">£<?= number_format($fetch_products['price'], 2); ?></h3>
                             <input type="number" name="qty" required min="1" value="<?= $fetch_cart['quantity']; ?>" max="99" class="box qty"></input>
                             <button type="submit" class="bx bxs-edit fa-edit box" name="update_cart"></button>
                         </div>
                         <div class="flex-btn">
-                            <p class="sub-total">Sub Total : <span>Rs. <?= $sub_total = (int)$fetch_cart['quantity'] * (float)$fetch_products['price']; ?></span></p>
+                            <p class="sub-total">Sub Total : <span>£<?= number_format($sub_total = (int)$fetch_cart['quantity'] * (float)$fetch_products['price'], 2); ?></span></p>
                             <button type="submit" name="delete_item" class="btn" onclick="return confirm('Remove from cart?');">Delete</button>
                         </div>
                         <input type="hidden" name="cart_id" value="<?= $fetch_cart['cart_id']; ?>">
@@ -146,7 +146,7 @@
 
             <?php if ($grand_total != 0) { ?>
                 <div class="cart-total">
-                    <p>Total Amount Payable : <span> Rs. <?= $grand_total; ?>/-</span></p>
+                    <p>Total Amount Payable : <span> £<?= number_format($grand_total, 2); ?></span></p>
                     <div class="button">
                         <a href="checkout.php" class="btn">Proceed to Checkout</a>
                     </div>

@@ -238,7 +238,7 @@ if (isset($_GET['product_id'])) {
     $avg_query = $conn->prepare("SELECT AVG(rating) as avg_rating, COUNT(*) as total_reviews FROM reviews WHERE product_id = ?");
     $avg_query->execute([$current_product_id]);
     $avg_data = $avg_query->fetch(PDO::FETCH_ASSOC);
-    $avg_rating = round($avg_data['avg_rating'], 1);
+    $avg_rating = $avg_data['avg_rating'] !== null ? round($avg_data['avg_rating'], 1) : 0;
     $total_reviews = $avg_data['total_reviews'];
     ?>
     

@@ -1666,3 +1666,220 @@ header .right {
         height: 100px;
     }
 }
+
+/* Stock Alert Styles */
+.alert-section {
+    margin-bottom: 2rem;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.alert i {
+    font-size: 1.5rem;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-content strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.alert-content p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.alert-action {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    border: 1px solid #f87171;
+    color: #991b1b;
+}
+
+.alert-danger .alert-action {
+    background: #dc2626;
+    color: white;
+}
+
+.alert-danger .alert-action:hover {
+    background: #b91c1c;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border: 1px solid #fbbf24;
+    color: #92400e;
+}
+
+.alert-warning .alert-action {
+    background: #f59e0b;
+    color: white;
+}
+
+.alert-warning .alert-action:hover {
+    background: #d97706;
+}
+
+/* Highlight Box */
+.highlight-box {
+    background: linear-gradient(135deg, var(--secondary), var(--primary)) !important;
+    color: white !important;
+}
+
+.highlight-box h3,
+.highlight-box p {
+    color: white !important;
+}
+
+.highlight-box .btn {
+    background: white;
+    color: var(--primary);
+}
+
+/* Pending Alert */
+.pending-alert {
+    border: 2px solid var(--warning);
+    animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+    0%, 100% { border-color: var(--warning); }
+    50% { border-color: transparent; }
+}
+
+/* Stock Alerts Section */
+.stock-alerts-section {
+    margin-top: 3rem;
+}
+
+.section-heading {
+    margin-bottom: 1.5rem;
+}
+
+.section-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+.stock-alerts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.stock-alert-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: var(--transition);
+}
+
+.stock-alert-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.stock-alert-card.out-of-stock {
+    border: 2px solid #ef4444;
+}
+
+.stock-alert-card.low-stock {
+    border: 2px solid #f59e0b;
+}
+
+.stock-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.stock-badge.danger {
+    background: #ef4444;
+    color: white;
+}
+
+.stock-badge.warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.product-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin: 1rem 0;
+}
+
+.stock-alert-info h4 {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.stock-alert-info .brand {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.stock-alert-info .stock-count {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.stock-alert-info .stock-count strong {
+    color: var(--error);
+}
+
+.stock-alert-card .btn-sm {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .alert {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .alert-action {
+        width: 100%;
+        margin-top: 1rem;
+    }
+}
