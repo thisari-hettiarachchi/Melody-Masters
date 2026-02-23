@@ -22,51 +22,61 @@
 ?>
 
 <div class="products">
-    <div class="box-container">
+    <div class="products-grid">
         <?php
-            // ✅ FIXED TABLE NAME
-            $select_products = $conn->prepare("SELECT * FROM `products` WHERE status = ? LIMIT 6");
+            $select_products = $conn->prepare("SELECT p.*, c.category_name FROM `products` p 
+                JOIN categories c ON p.category_id = c.category_id 
+                WHERE p.status = ? ORDER BY RAND() LIMIT 6");
             $select_products->execute(['active']);
 
             if ($select_products->rowCount() > 0) {
                 while($fetch_products = $select_products->fetch(PDO::FETCH_ASSOC)){
         ?>
 
-        <form action="" method="post" class="box <?php if($fetch_products['stock_quantity'] == 0){echo "disabled";} ?>">
+        <form action="" method="post" class="product-card <?php if($fetch_products['stock_quantity'] == 0){echo "disabled";} ?>">
+            <div class="product-image">
+                <img src="uploaded_files/<?= htmlspecialchars($fetch_products['image_url']); ?>" alt="<?= htmlspecialchars($fetch_products['product_name']); ?>">
+                
+                <?php if ($fetch_products['product_type'] === 'digital'): ?>
+                    <span class="badge type-digital"><i class="bx bx-download"></i> Digital</span>
+                <?php endif; ?>
+                
+                <?php if ($fetch_products['stock_quantity'] > 9): ?>
+                    <span class="stock in-stock">In Stock</span>
+                <?php elseif ($fetch_products['stock_quantity'] == 0): ?>
+                    <span class="stock out-of-stock">Out Of Stock</span>
+                <?php else: ?>
+                    <span class="stock low-stock">Only <?= $fetch_products['stock_quantity']; ?> Left</span>
+                <?php endif; ?>
+            </div>
 
-            <!-- ✅ FIXED IMAGE COLUMN -->
-            <img src="uploaded_files/<?= htmlspecialchars($fetch_products['image_url']); ?>" class="image">
-
-            <?php  
-                if ($fetch_products['stock_quantity'] > 9) { ?>
-                <span class="stock" style="color: green;">In Stock</span>
-            <?php } elseif ($fetch_products['stock_quantity'] == 0) { ?>
-                <span class="stock" style="color: red;">Out Of Stock</span>
-            <?php } else { ?>
-                <span class="stock" style="color: red;">Only Few Left</span>
-            <?php } ?>
-
-            <div class="content">
-                <img src="assets/images/shape-19.png" alt="" class="shape">
-
-                <!-- ✅ FIXED NAME COLUMN -->
-                <h3 class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
-
-                <div class="button">
-                    <div class="button-row">
-                        <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
-                        <button type="submit" name="add_to_wishlist"><i class="bx bx-heart"></i></button>
-                        <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
-                    </div>
-                </div>
-
-                <h3 class="price">Rs.<?= number_format($fetch_products['price'], 2); ?></h3>
-
+            <div class="product-info">
+                <span class="category-tag"><?= htmlspecialchars($fetch_products['category_name']); ?></span>
+                <h3 class="product-name"><?= htmlspecialchars($fetch_products['product_name']); ?></h3>
+                <?php if (!empty($fetch_products['brand'])): ?>
+                    <span class="brand"><?= htmlspecialchars($fetch_products['brand']); ?></span>
+                <?php endif; ?>
+                <p class="product-price">£<?= number_format($fetch_products['price'], 2); ?></p>
+                
                 <input type="hidden" name="product_id" value="<?= $fetch_products['product_id'] ?>">
+            </div>
 
-                <div class="flex-btn">
-                    <a href="checkout.php?get_id=<?= $fetch_products['product_id']?>" class="btn">Buy Now</a>
-                    <input type="number" name="qty" required min="1" value="1" max="99" maxlength="2" class="qty btn">
+            <div class="product-actions">
+                <div class="action-buttons">
+                    <button type="submit" name="add_to_cart" class="action-btn cart-btn" title="Add to Cart">
+                        <i class="bx bx-cart"></i>
+                    </button>
+                    <button type="submit" name="add_to_wishlist" class="action-btn wishlist-btn" title="Add to Wishlist">
+                        <i class="bx bx-heart"></i>
+                    </button>
+                    <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="action-btn view-btn" title="View Details">
+                        <i class="bx bx-show"></i>
+                    </a>
+                </div>
+                
+                <div class="buy-section">
+                    <input type="number" name="qty" required min="1" value="1" max="99" class="qty-input" id="qty_similar_<?= $fetch_products['product_id'] ?>">
+                    <button type="button" class="btn buy-btn" onclick="buyNowSimilar(<?= $fetch_products['product_id'] ?>)">Buy Now</button>
                 </div>
             </div>
         </form>
@@ -74,11 +84,18 @@
         <?php
                 }
             } else {
-                echo '
-                    <div class="empty">
-                        <p>No musical instruments added yet!</p>
-                    </div>';
+                echo '<div class="no-products">
+                    <i class="bx bx-search-alt"></i>
+                    <p>No musical instruments added yet!</p>
+                </div>';
             }
         ?>
     </div>
 </div>
+
+<script>
+function buyNowSimilar(productId) {
+    const qty = document.getElementById('qty_similar_' + productId).value;
+    window.location.href = 'checkout.php?get_id=' + productId + '&qty=' + qty;
+}
+</script>

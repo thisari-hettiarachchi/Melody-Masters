@@ -66,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <p>Your Password <span>*</span></p>
             <input type="password" name="pass" placeholder="Enter your password" maxlength="50" required class="box">
         </div>
+        <p class="link"><a href="forgot_password.php">Forgot Password?</a></p>
         <p class="link">Don't have an account? <a href="register.php">Register Now</a></p>
         <input type="submit" name="submit" value="Login Now" class="btn">
     </form>

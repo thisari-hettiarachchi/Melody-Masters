@@ -84,14 +84,9 @@
 
                         <div class="button">
                             <div>
-                                <?php 
-                                if ($fetch_products['stock_quantity'] == 0) {
-                                    echo '<p style="color: red; font-size: 14px;">Out of stock</p>';
-                                } elseif ($user_id) { ?>
+                                <?php if ($fetch_products['stock_quantity'] > 0) { ?>
                                     <button type="submit" name="add_to_cart"><i class="bx bx-cart"></i></button>
                                     <button type="submit" name="add_to_wishlist"><i class="bx bx-heart"></i></button>
-                                <?php } else { ?>
-                                    <p style="color: red; font-size: 14px;">Login to add to cart or wishlist</p>
                                 <?php } ?>
                                 <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
                             </div>
@@ -102,13 +97,10 @@
                         <input type="hidden" name="product_id" value="<?= $fetch_products['product_id']; ?>">
 
                         <div class="flex-btn">
-                            <?php 
-                            if ($fetch_products['stock_quantity'] == 0) {
-                                echo '<p style="color: red; font-size: 14px;">Out of stock</p>';
-                            } elseif ($user_id) { ?>
+                            <?php if ($fetch_products['stock_quantity'] > 0) { ?>
                                 <a href="checkout.php?get_id=<?= $fetch_products['product_id'] ?>" class="btn">Buy Now</a>
                             <?php } else { ?>
-                                <p style="color: red; font-size: 14px;">Login to buy</p>
+                                <span class="btn" style="background: #ccc; cursor: not-allowed;">Out of Stock</span>
                             <?php } ?>
                             <input type="number" name="qty" required min="1" value="1" max="99" maxlength="2" class="qty btn">
                         </div>
