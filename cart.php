@@ -88,60 +88,77 @@
                 <h1>My Cart</h1>
                 <img src="assets/images/seperator-img.png">
             </div>
-            <div class="box-container">
+            <div class="products-grid">
                 <?php
                     $grand_total = 0;
 
-                    $select_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
+                    $select_cart = $conn->prepare("SELECT c.*, p.*, cat.category_name FROM `cart` c 
+                        JOIN `products` p ON c.product_id = p.product_id 
+                        LEFT JOIN `categories` cat ON p.category_id = cat.category_id 
+                        WHERE c.user_id = ?");
                     $select_cart->execute([$user_id]);
 
                     if ($select_cart->rowCount() > 0) {
                         while ($fetch_cart = $select_cart->fetch(PDO::FETCH_ASSOC)) {
-                            $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
-                            $select_products->execute([$fetch_cart['product_id']]);
-
-                            if ($select_products->rowCount() > 0) {
-                                $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
+                            $sub_total = (int)$fetch_cart['quantity'] * (float)$fetch_cart['price'];
                 ?>
-                <form action="" method="post" class="box <?php if ($fetch_products['stock_quantity'] == 0) { echo "disabled"; } ?>">
-                    <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
-                    
-                    <?php  
-                        if ($fetch_products['stock_quantity'] > 9) { ?>
-                            <span class="stock" style="color: green;">In Stock</span>
-                        <?php } elseif ($fetch_products['stock_quantity'] == 0) { ?>
-                            <span class="stock" style="color: red;">Out Of Stock</span>
-                        <?php } else { ?>
-                            <span class="stock" style="color: red;">Only Few Left</span>
-                        <?php } ?>
+                <form action="" method="post" class="product-card <?php if ($fetch_cart['stock_quantity'] == 0) { echo "disabled"; } ?>">
+                    <div class="product-image">
+                        <img src="uploaded_files/<?= htmlspecialchars($fetch_cart['image_url']); ?>" alt="<?= htmlspecialchars($fetch_cart['product_name']); ?>">
+                        
+                        <?php if ($fetch_cart['product_type'] === 'digital'): ?>
+                            <span class="badge type-digital"><i class="bx bx-download"></i> Digital</span>
+                        <?php endif; ?>
+                        
+                        <?php if ($fetch_cart['stock_quantity'] > 9): ?>
+                            <span class="stock in-stock">In Stock</span>
+                        <?php elseif ($fetch_cart['stock_quantity'] == 0): ?>
+                            <span class="stock out-of-stock">Out Of Stock</span>
+                        <?php else: ?>
+                            <span class="stock low-stock">Only <?= $fetch_cart['stock_quantity']; ?> Left</span>
+                        <?php endif; ?>
+                    </div>
 
-                    <div class="content">
-                        <img src="assets/images/shape-19.png" alt="" class="shape">
-                        <h3 class="name"><?= $fetch_products['product_name']; ?></h3>
-                        <div class="flex-btn">
-                            <h3 class="price">£<?= number_format($fetch_products['price'], 2); ?></h3>
-                            <input type="number" name="qty" required min="1" value="<?= $fetch_cart['quantity']; ?>" max="99" class="box qty"></input>
-                            <button type="submit" class="bx bxs-edit fa-edit box" name="update_cart"></button>
-                        </div>
-                        <div class="flex-btn">
-                            <p class="sub-total">Sub Total : <span>£<?= number_format($sub_total = (int)$fetch_cart['quantity'] * (float)$fetch_products['price'], 2); ?></span></p>
-                            <button type="submit" name="delete_item" class="btn" onclick="return confirm('Remove from cart?');">Delete</button>
-                        </div>
+                    <div class="product-info">
+                        <span class="category-tag"><?= htmlspecialchars($fetch_cart['category_name'] ?? 'Uncategorized'); ?></span>
+                        <h3 class="product-name"><?= htmlspecialchars($fetch_cart['product_name']); ?></h3>
+                        <?php if (!empty($fetch_cart['brand'])): ?>
+                            <span class="brand"><?= htmlspecialchars($fetch_cart['brand']); ?></span>
+                        <?php endif; ?>
+                        <p class="product-price">£<?= number_format($fetch_cart['price'], 2); ?></p>
+                        <p class="sub-total-info">Subtotal: <strong>£<?= number_format($sub_total, 2); ?></strong></p>
+                        
                         <input type="hidden" name="cart_id" value="<?= $fetch_cart['cart_id']; ?>">
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="action-buttons">
+                            <a href="view_page.php?product_id=<?= $fetch_cart['product_id'] ?>" class="action-btn view-btn" title="View Details">
+                                <i class="bx bx-show"></i>
+                            </a>
+                            <button type="submit" name="delete_item" class="action-btn" title="Remove from Cart" onclick="return confirm('Remove from cart?');" style="background: #dc3545;">
+                                <i class="bx bx-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="buy-section">
+                            <input type="number" name="qty" required min="1" value="<?= $fetch_cart['quantity']; ?>" max="99" class="qty-input">
+                            <button type="submit" name="update_cart" class="btn buy-btn">Update</button>
+                        </div>
                     </div>
                 </form>
 
                 <?php
                     $grand_total += $sub_total;
                     }
-                } 
-            } else {
-                echo '
-                <div class="empty">
-                    <p>No products added yet!</p>
-                </div>';
-            }
-            ?>
+                } else {
+                    echo '<div class="no-products">
+                        <i class="bx bx-cart"></i>
+                        <p>No products added to cart yet!</p>
+                        <a href="shop.php" class="btn">Browse Shop</a>
+                    </div>';
+                }
+                ?>
             </div>
 
             <?php if ($grand_total != 0) { ?>

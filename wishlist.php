@@ -81,68 +81,92 @@
                 <h1>My Wishlist</h1>
                 <img src="assets/images/seperator-img.png">
             </div>
-            <div class="box-container">
+            <div class="products-grid">
                 <?php
                     $grand_total = 0;
 
-                    $select_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ?");
+                    $select_wishlist = $conn->prepare("SELECT w.*, p.*, c.category_name FROM `wishlist` w 
+                        JOIN `products` p ON w.product_id = p.product_id 
+                        LEFT JOIN `categories` c ON p.category_id = c.category_id 
+                        WHERE w.user_id = ?");
                     $select_wishlist->execute([$user_id]);
 
                     if ($select_wishlist->rowCount() > 0) {
                         while ($fetch_wishlist = $select_wishlist->fetch(PDO::FETCH_ASSOC)) {
-                            $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
-                            $select_products->execute([$fetch_wishlist['product_id']]);
-
-                            if ($select_products->rowCount() > 0) {
-                                $fetch_products = $select_products->fetch(PDO::FETCH_ASSOC);
                 ?>
-                <form action="" method="post" class="box <?php if($fetch_products['stock_quantity'] == 0){echo"disabled";}?>">
-                    <img src="uploaded_files/<?= $fetch_products['image_url']; ?>" class="image">
-                    
-                    <?php  
-                        if ($fetch_products['stock_quantity'] > 9) { ?>
-                            <span class="stock" style="color: green;">In Stock</span>
-                        <?php } elseif ($fetch_products['stock_quantity'] == 0) { ?>
-                            <span class="stock" style="color: red;">Out Of Stock</span>
-                        <?php } else { ?>
-                            <span class="stock" style="color: red;">Only Few Left</span>
-                        <?php } ?>
+                <form action="" method="post" class="product-card <?php if($fetch_wishlist['stock_quantity'] == 0){echo "disabled";}?>">
+                    <div class="product-image">
+                        <img src="uploaded_files/<?= htmlspecialchars($fetch_wishlist['image_url']); ?>" alt="<?= htmlspecialchars($fetch_wishlist['product_name']); ?>">
+                        
+                        <?php if ($fetch_wishlist['product_type'] === 'digital'): ?>
+                            <span class="badge type-digital"><i class="bx bx-download"></i> Digital</span>
+                        <?php endif; ?>
+                        
+                        <?php if ($fetch_wishlist['stock_quantity'] > 9): ?>
+                            <span class="stock in-stock">In Stock</span>
+                        <?php elseif ($fetch_wishlist['stock_quantity'] == 0): ?>
+                            <span class="stock out-of-stock">Out Of Stock</span>
+                        <?php else: ?>
+                            <span class="stock low-stock">Only <?= $fetch_wishlist['stock_quantity']; ?> Left</span>
+                        <?php endif; ?>
+                    </div>
 
-                    <div class="content">
-                        <img src="assets/images/shape-19.png" alt="" class="shape">
-                        <div class="button">
-                            <div>
-                                <h3 class="name"><?= $fetch_products['product_name']; ?></h3>
-                                <h3 class="price">Rs.<?= $fetch_products['price']; ?></h3>
-                            </div>
-                            <div>
-                                <button type="submit" name="add_to_wishlist"><i class="bx bx-cart"></i></button>
-                                <a href="view_page.php?product_id=<?= $fetch_products['product_id'] ?>" class="bx bxs-show"></a>
-                                <button type="submit" name="delete_item" onclick="return confirm('Remove from wishlist?');">Remove</button>
-                            </div>
-                        </div>
+                    <div class="product-info">
+                        <span class="category-tag"><?= htmlspecialchars($fetch_wishlist['category_name'] ?? 'Uncategorized'); ?></span>
+                        <h3 class="product-name"><?= htmlspecialchars($fetch_wishlist['product_name']); ?></h3>
+                        <?php if (!empty($fetch_wishlist['brand'])): ?>
+                            <span class="brand"><?= htmlspecialchars($fetch_wishlist['brand']); ?></span>
+                        <?php endif; ?>
+                        <p class="product-price">£<?= number_format($fetch_wishlist['price'], 2); ?></p>
+                        
+                        <input type="hidden" name="product_id" value="<?= $fetch_wishlist['product_id'] ?>">
                         <input type="hidden" name="wishlist_id" value="<?= $fetch_wishlist['id']; ?>">
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="action-buttons">
+                            <button type="submit" name="add_to_cart" class="action-btn cart-btn" title="Add to Cart">
+                                <i class="bx bx-cart"></i>
+                            </button>
+                            <a href="view_page.php?product_id=<?= $fetch_wishlist['product_id'] ?>" class="action-btn view-btn" title="View Details">
+                                <i class="bx bx-show"></i>
+                            </a>
+                            <button type="submit" name="delete_item" class="action-btn" title="Remove from Wishlist" onclick="return confirm('Remove from wishlist?');" style="background: #dc3545;">
+                                <i class="bx bx-trash"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="buy-section">
+                            <input type="number" name="qty" required min="1" value="1" max="99" class="qty-input" id="qty_wish_<?= $fetch_wishlist['product_id'] ?>">
+                            <button type="button" class="btn buy-btn" onclick="buyNowWish(<?= $fetch_wishlist['product_id'] ?>)">Buy Now</button>
+                        </div>
                     </div>
                 </form>
 
                 <?php
-                        $grand_total += $fetch_products['price'];
-                            }
+                        $grand_total += $fetch_wishlist['price'];
                         }
                     } else {
-                        echo '
-                        <div class="empty">
+                        echo '<div class="no-products">
+                            <i class="bx bx-heart"></i>
                             <p>No instruments added to your wishlist yet!</p>
+                            <a href="shop.php" class="btn">Browse Shop</a>
                         </div>';
                     }
                 ?>
             </div>
         </div>
 
+        <script>
+        function buyNowWish(productId) {
+            const qty = document.getElementById('qty_wish_' + productId).value;
+            window.location.href = 'checkout.php?get_id=' + productId + '&qty=' + qty;
+        }
+        </script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
 
-        <script src="assets/js/adminscript.js"></script>
-        <script src="assets/js/user-script.js"></script>
+        <script src="assets/js/user.js"></script>
         
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
