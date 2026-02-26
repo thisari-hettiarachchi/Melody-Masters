@@ -5,8 +5,8 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email'])) {
-    header("Location: ../auth/staff_login.php");
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+    header('Location: ../auth/staff_login.php');
     exit();
 }
 
@@ -16,7 +16,7 @@ $stmt->execute([$email]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$staff) {
-    header("Location: ../auth/staff_login.php");
+    header('Location: ../auth/staff_login.php');
     exit();
 }
 
@@ -85,100 +85,24 @@ if (isset($_POST['submit'])) {
 <body>
     <div class="main-container">
         <?php include '../components/staff_header.php'; ?>
-
-        <section class="account-form">
+        <div class="staff-profile">
             <div class="heading">
-                <h1>Staff Profile</h1>
+                <h1>Profile Details</h1>
                 <img src="../assets/images/seperator-img.png">
             </div>
-
-            <form action="" method="post" enctype="multipart/form-data">
-                <div class="flex">
-                    <div class="col">
-                        <div class="input-field">
-                            <p>Username <span>*</span></p>
-                            <input type="text" name="username" value="<?= htmlspecialchars($staff['username']); ?>" 
-                                   placeholder="Username" maxlength="50" required class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>First Name <span>*</span></p>
-                            <input type="text" name="first_name" value="<?= htmlspecialchars($staff['first_name']); ?>" 
-                                   placeholder="First Name" maxlength="50" required class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>Last Name <span>*</span></p>
-                            <input type="text" name="last_name" value="<?= htmlspecialchars($staff['last_name']); ?>" 
-                                   placeholder="Last Name" maxlength="50" required class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>Email <span>*</span></p>
-                            <input type="email" value="<?= htmlspecialchars($staff['email']); ?>" 
-                                   disabled class="box" style="background: #f0f0f0;">
-                        </div>
-                        <div class="input-field">
-                            <p>Phone</p>
-                            <input type="text" name="phone" value="<?= htmlspecialchars($staff['phone'] ?? ''); ?>" 
-                                   placeholder="Phone Number" maxlength="20" class="box">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-field">
-                            <p>Address Line 1</p>
-                            <input type="text" name="address_line1" value="<?= htmlspecialchars($staff['address_line1'] ?? ''); ?>" 
-                                   placeholder="Address Line 1" maxlength="100" class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>Address Line 2</p>
-                            <input type="text" name="address_line2" value="<?= htmlspecialchars($staff['address_line2'] ?? ''); ?>" 
-                                   placeholder="Address Line 2" maxlength="100" class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>City</p>
-                            <input type="text" name="city" value="<?= htmlspecialchars($staff['city'] ?? ''); ?>" 
-                                   placeholder="City" maxlength="50" class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>Postal Code</p>
-                            <input type="text" name="postal_code" value="<?= htmlspecialchars($staff['postal_code'] ?? ''); ?>" 
-                                   placeholder="Postal Code" maxlength="20" class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>Country</p>
-                            <input type="text" name="country" value="<?= htmlspecialchars($staff['country'] ?? 'United Kingdom'); ?>" 
-                                   placeholder="Country" maxlength="50" class="box">
-                        </div>
-                    </div>
+            <div class="details">
+                <div class="staff">
+                    <img src="../assets/images/default-avatar.png" class="logo-img" width="100">
+                    <h3 class="name"><?= htmlspecialchars(($fetch_profile['first_name'] ?? '') . ' ' . ($fetch_profile['last_name'] ?? '')); ?></h3>
+                    <span>Staff</span>
+                    <a href="update.php" class="btn">Update Profile</a>
                 </div>
-
-                <h3>Update Password</h3>
-                <div class="flex">
-                    <div class="col">
-                        <div class="input-field">
-                            <p>Old Password</p>
-                            <input type="password" name="old_pass" placeholder="Enter old password" 
-                                   maxlength="50" class="box">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-field">
-                            <p>New Password</p>
-                            <input type="password" name="new_pass" placeholder="Enter new password" 
-                                   maxlength="50" class="box">
-                        </div>
-                        <div class="input-field">
-                            <p>Confirm Password</p>
-                            <input type="password" name="cpass" placeholder="Confirm new password" 
-                                   maxlength="50" class="box">
-                        </div>
-                    </div>
-                </div>
-
-                <input type="submit" name="submit" value="Update Profile" class="btn">
-            </form>
-        </section>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+
     <script src="../assets/js/admin.js"></script>
 
     <?php include('../components/alert.php'); ?>

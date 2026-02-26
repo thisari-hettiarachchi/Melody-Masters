@@ -5,8 +5,8 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email'])) {
-    header("Location: ../auth/staff_login.php");
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+    header('Location: ../auth/staff_login.php');
     exit();
 }
 
@@ -16,7 +16,7 @@ $stmt->execute([$email]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$staff) {
-    header("Location: ../auth/staff_login.php");
+    header('Location: ../auth/staff_login.php');
     exit();
 }
 
@@ -98,7 +98,6 @@ $select_orders->execute();
                         <p>Email: <span><?= htmlspecialchars($fetch_order['email']); ?></span></p>
                         <p>Order Date: <span><?= date('d M Y', strtotime($fetch_order['order_date'])); ?></span></p>
                         <p>Total Amount: <span>£<?= number_format($fetch_order['total_amount'], 2); ?></span></p>
-                        <p>Payment Status: <span><?= htmlspecialchars($fetch_order['payment_status']); ?></span></p>
                         <p>Tracking Number: <span><?= htmlspecialchars($fetch_order['tracking_number'] ?? 'N/A'); ?></span></p>
                         
                         <h4>Shipping Address:</h4>

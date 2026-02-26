@@ -1,33 +1,34 @@
 <?php
-include '../config/connect.php';
-session_start();
+    include '../config/connect.php';
+    session_start();
 
-error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
-ini_set('display_errors', '1');
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email'])) {
-    header("Location: ../auth/staff_login.php");
-    exit();
-}
+    if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+        header('Location: ../auth/staff_login.php');
+        exit();
+    }
 
-$email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
-$stmt->execute([$email]);
-$staff = $stmt->fetch(PDO::FETCH_ASSOC);
+    $email = $_SESSION['email'];
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
+    $stmt->execute([$email]);
+    $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$staff) {
-    header("Location: ../auth/staff_login.php");
-    exit();
-}
+    if (!$staff) {
+        header('Location: ../auth/staff_login.php');
+        exit();
+    }
 
-$staff_id = $staff['user_id'];
-$staff_name = $staff['first_name'] . ' ' . $staff['last_name'];
+    $staff_id = $staff['user_id'];
+    $staff_name = $staff['first_name'] . ' ' . $staff['last_name'];
 
-// Get statistics
-$total_products = $conn->query("SELECT COUNT(*) FROM products WHERE status = 'active'")->fetchColumn();
-$total_orders = $conn->query("SELECT COUNT(*) FROM orders")->fetchColumn();
-$pending_orders = $conn->query("SELECT COUNT(*) FROM orders WHERE order_status = 'pending'")->fetchColumn();
-$total_revenue = $conn->query("SELECT IFNULL(SUM(total_amount), 0) FROM orders WHERE payment_status = 'completed'")->fetchColumn();
+    // Get statistics
+    $total_products = $conn->query("SELECT COUNT(*) FROM products WHERE status = 'active'")->fetchColumn();
+    $total_orders = $conn->query("SELECT COUNT(*) FROM orders")->fetchColumn();
+    $pending_orders = $conn->query("SELECT COUNT(*) FROM orders WHERE order_status = 'pending'")->fetchColumn();
+    $total_revenue = $conn->query("SELECT IFNULL(SUM(total_amount), 0) FROM orders WHERE payment_status = 'completed'")->fetchColumn();
+
 ?>
 
 <!DOCTYPE html>
@@ -53,7 +54,7 @@ $total_revenue = $conn->query("SELECT IFNULL(SUM(total_amount), 0) FROM orders W
                 <img src="../assets/images/seperator-img.png">
             </div>
 
-            <div class="box-container">
+            <div class="box_container">
                 <div class="box">
                     <h3><?= $total_products; ?></h3>
                     <p>Total Products</p>

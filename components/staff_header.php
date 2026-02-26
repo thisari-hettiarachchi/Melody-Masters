@@ -20,7 +20,7 @@ if (isset($_SESSION['email'])) {
 
 <header>
     <div class="logo">
-        <img src="../assets/images/logonew.png" width="200">
+        <img src="../assets/images/logonew.png" width="120px">
     </div>
     <div class="right">
         <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
@@ -45,6 +45,7 @@ if (isset($_SESSION['email'])) {
     <div class="sidebar">
         <?php if ($fetch_profile): ?>
             <div class="profile">
+                <img src="../assets/images/default-avatar.png" class="logo-img" width="100">
                 <p><?= htmlspecialchars($fetch_profile['first_name'] . ' ' . $fetch_profile['last_name']); ?></p>
                 <span>Staff Member</span>
             </div>

@@ -1,55 +1,56 @@
 <?php
-include '../config/connect.php';
-session_start();
-error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
-ini_set('display_errors', '1');
+    include '../config/connect.php';
+    session_start();
+    error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+    ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-    header('Location: ../auth/admin_login.php');
-    exit();
-}
+    if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+        header('Location: ../auth/admin_login.php');
+        exit();
+    }
 
-$email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
-$stmt->execute([$email]);
-$admin = $stmt->fetch(PDO::FETCH_ASSOC);
+    $email = $_SESSION['email'];
+    $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
+    $stmt->execute([$email]);
+    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if ($admin) {
-    $admin_id = $admin['user_id'];
-    $admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
-    $admin_image = '../assets/images/default-avatar.png';
-} else {
-    header('Location: ../auth/admin_login.php');
-    exit();
-}
+    if ($admin) {
+        $admin_id = $admin['user_id'];
+        $admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
+        $admin_image = '../assets/images/default-avatar.png';
+    } else {
+        header('Location: ../auth/admin_login.php');
+        exit();
+    }
 
-// Fetch counts
-$number_of_msg = $conn->query("SELECT COUNT(*) FROM `message`")->fetchColumn();
-$number_of_products = $conn->query("SELECT COUNT(*) FROM `products`")->fetchColumn();
-$number_of_active_products = $conn->query("SELECT COUNT(*) FROM `products` WHERE status = 'active'")->fetchColumn();
-$number_of_deactive_products = $conn->query("SELECT COUNT(*) FROM `products` WHERE status = 'inactive'")->fetchColumn();
-$number_of_users = $conn->query("SELECT COUNT(*) FROM `users`")->fetchColumn();
-$number_of_orders = $conn->query("SELECT COUNT(*) FROM `orders`")->fetchColumn();
-$number_of_confirm_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'processing'")->fetchColumn();
-$number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'cancelled'")->fetchColumn();
+    // Fetch counts
+    $number_of_msg = $conn->query("SELECT COUNT(*) FROM `message`")->fetchColumn();
+    $number_of_products = $conn->query("SELECT COUNT(*) FROM `products`")->fetchColumn();
+    $number_of_active_products = $conn->query("SELECT COUNT(*) FROM `products` WHERE status = 'active'")->fetchColumn();
+    $number_of_deactive_products = $conn->query("SELECT COUNT(*) FROM `products` WHERE status = 'inactive'")->fetchColumn();
+    $number_of_users = $conn->query("SELECT COUNT(*) FROM `users`")->fetchColumn();
+    $number_of_orders = $conn->query("SELECT COUNT(*) FROM `orders`")->fetchColumn();
+    $number_of_confirm_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'processing'")->fetchColumn();
+    $number_of_canceled_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'cancelled'")->fetchColumn();
 
-// Low stock products (stock < 10)
-$low_stock_threshold = 10;
-$low_stock_query = $conn->prepare("SELECT * FROM `products` WHERE stock_quantity < ? AND stock_quantity > 0 AND status = 'active' ORDER BY stock_quantity ASC LIMIT 5");
-$low_stock_query->execute([$low_stock_threshold]);
-$low_stock_products = $low_stock_query->fetchAll(PDO::FETCH_ASSOC);
-$low_stock_count = $conn->query("SELECT COUNT(*) FROM `products` WHERE stock_quantity < 10 AND stock_quantity > 0 AND status = 'active'")->fetchColumn();
+    // Low stock products (stock < 10)
+    $low_stock_threshold = 10;
+    $low_stock_query = $conn->prepare("SELECT * FROM `products` WHERE stock_quantity < ? AND stock_quantity > 0 AND status = 'active' ORDER BY stock_quantity ASC LIMIT 5");
+    $low_stock_query->execute([$low_stock_threshold]);
+    $low_stock_products = $low_stock_query->fetchAll(PDO::FETCH_ASSOC);
+    $low_stock_count = $conn->query("SELECT COUNT(*) FROM `products` WHERE stock_quantity < 10 AND stock_quantity > 0 AND status = 'active'")->fetchColumn();
 
-// Out of stock products
-$out_of_stock_count = $conn->query("SELECT COUNT(*) FROM `products` WHERE stock_quantity = 0 AND status = 'active'")->fetchColumn();
-$out_of_stock_query = $conn->query("SELECT * FROM `products` WHERE stock_quantity = 0 AND status = 'active' LIMIT 5");
-$out_of_stock_products = $out_of_stock_query->fetchAll(PDO::FETCH_ASSOC);
+    // Out of stock products
+    $out_of_stock_count = $conn->query("SELECT COUNT(*) FROM `products` WHERE stock_quantity = 0 AND status = 'active'")->fetchColumn();
+    $out_of_stock_query = $conn->query("SELECT * FROM `products` WHERE stock_quantity = 0 AND status = 'active' LIMIT 5");
+    $out_of_stock_products = $out_of_stock_query->fetchAll(PDO::FETCH_ASSOC);
 
-// Total revenue
-$total_revenue = $conn->query("SELECT COALESCE(SUM(total_amount), 0) FROM `orders` WHERE payment_status = 'completed'")->fetchColumn();
+    // Total revenue
+    $total_revenue = $conn->query("SELECT COALESCE(SUM(total_amount), 0) FROM `orders` WHERE payment_status = 'completed'")->fetchColumn();
 
-// Pending orders
-$pending_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'pending'")->fetchColumn();
+    // Pending orders
+    $pending_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'pending'")->fetchColumn();
+
 ?>
 
 <!DOCTYPE html>

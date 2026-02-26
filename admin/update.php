@@ -55,8 +55,6 @@ if (isset($_POST['submit'])) {
         }
     }
 
-    // Image update removed (users table has no image field). Optional user avatar could be added later.
-
     // Update password
     $old_pass = $_POST['old_pass'];
     $new_pass = $_POST['new_pass'];
@@ -115,6 +113,10 @@ if (isset($_POST['submit'])) {
                             <div class="input-field">
                                 <p>Your Email<span>*</span></p>
                                 <input type="text" name="email" placeholder="<?= $fetch_admin['email']; ?>" class="box">
+                            </div>
+                            <div class="input-field">
+                                <p>Profile Picture<span>*</span></p>
+                                <input type="file" name="image" accept="image/*" class="box">
                             </div>
                         </div>
                         <div class="col">

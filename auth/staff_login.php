@@ -23,8 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             // Verify password
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
+                session_regenerate_id(true); // Prevent session fixation
                 $_SESSION['email'] = $row['email'];
                 $_SESSION['user_id'] = $row['user_id'];
+                $_SESSION['role'] = $row['role']; // Should be 'staff'
                 header("Location: ../staff/dashboard.php");
                 exit();
             } else {
