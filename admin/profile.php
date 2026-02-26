@@ -44,7 +44,7 @@ $number_of_orders = $select_orders->rowCount();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>StepUpShoes - Admin Profile Page</title>
+    <title>Melody Masters - Admin Profile</title>
 
     <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     

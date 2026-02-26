@@ -73,7 +73,7 @@ $total_revenue = $conn->query("SELECT IFNULL(SUM(total_amount), 0) FROM orders W
                 </div>
 
                 <div class="box">
-                    <h3>$<?= number_format($total_revenue, 2); ?></h3>
+                    <h3>£<?= number_format($total_revenue, 2); ?></h3>
                     <p>Total Revenue</p>
                     <a href="manage_orders.php" class="btn">View Details</a>
                 </div>

@@ -6,6 +6,15 @@
     } else {
         $user_id = '';
     }
+
+    // Initialize message arrays for alerts
+    $success_msg = [];
+    $warning_msg = [];
+    $error_msg = [];
+    $info_msg = [];
+
+    include 'actions/add_to_wishlist.php';
+    include 'actions/add_to_cart.php';
 ?>
 
 <!DOCTYPE html>

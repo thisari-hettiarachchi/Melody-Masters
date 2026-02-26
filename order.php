@@ -1,6 +1,12 @@
 <?php 
 include 'config/connect.php';
 
+// Initialize message arrays for alerts
+$success_msg = [];
+$warning_msg = [];
+$error_msg = [];
+$info_msg = [];
+
 $user_id = ''; 
 
 if (isset($_COOKIE['email'])) {
@@ -12,6 +18,12 @@ if (isset($_COOKIE['email'])) {
         $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
         $user_id = $fetch_user['user_id'];
     }
+}
+
+// Check for order success message from checkout
+if (isset($_GET['success']) && $_GET['success'] == 1) {
+    $order_id = isset($_GET['order_id']) ? htmlspecialchars($_GET['order_id']) : '';
+    $success_msg[] = 'Order placed successfully! Order #' . $order_id;
 }
 ?>
 

@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         
-        <title>StepUpShoes - Seller login page</title>
+        <title>Melody Masters - Admin Login</title>
 
         <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
         

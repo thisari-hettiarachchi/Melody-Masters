@@ -1,6 +1,12 @@
 <?php 
     include 'config/connect.php';
 
+    // Initialize message arrays for alerts
+    $success_msg = [];
+    $warning_msg = [];
+    $error_msg = [];
+    $info_msg = [];
+
     $user_id = null;
 
     if (isset($_COOKIE['email'])) {

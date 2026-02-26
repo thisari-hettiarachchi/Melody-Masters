@@ -59,7 +59,7 @@ if (isset($_POST['delete'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     
-    <title>StepUpShoes - Show Products Page</title>
+    <title>Melody Masters - Products</title>
 
     <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     
@@ -108,7 +108,7 @@ if (isset($_POST['delete'])) {
                     <div class="status" style="color: <?= $fetch_products['status'] == 'active' ? 'limegreen' : 'coral'; ?>">
                         <?= $fetch_products['status']; ?>
                     </div>
-                    <div class="price">Rs.<?= $fetch_products['price']; ?>/-</div>
+                    <div class="price">£<?= $fetch_products['price']; ?></div>
                     <div class="content">
                         <div class="title"><?= $fetch_products['product_name']; ?></div>
                         <div class="flex-btn">

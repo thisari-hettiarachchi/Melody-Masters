@@ -89,7 +89,7 @@ if (isset($_POST['submit'])) {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>StepUpShoes - Admin Profile Page</title>
+    <title>Melody Masters - Update Profile</title>
     <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     <link rel="shortcut icon" href="../assets/images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">

@@ -97,7 +97,7 @@ $select_orders->execute();
                         <p>Customer: <span><?= htmlspecialchars($fetch_order['first_name'] . ' ' . $fetch_order['last_name']); ?></span></p>
                         <p>Email: <span><?= htmlspecialchars($fetch_order['email']); ?></span></p>
                         <p>Order Date: <span><?= date('d M Y', strtotime($fetch_order['order_date'])); ?></span></p>
-                        <p>Total Amount: <span>$<?= number_format($fetch_order['total_amount'], 2); ?></span></p>
+                        <p>Total Amount: <span>£<?= number_format($fetch_order['total_amount'], 2); ?></span></p>
                         <p>Payment Status: <span><?= htmlspecialchars($fetch_order['payment_status']); ?></span></p>
                         <p>Tracking Number: <span><?= htmlspecialchars($fetch_order['tracking_number'] ?? 'N/A'); ?></span></p>
                         
@@ -111,7 +111,7 @@ $select_orders->execute();
                         
                         <h4>Order Items:</h4>
                         <?php while ($item = $select_items->fetch(PDO::FETCH_ASSOC)): ?>
-                            <p><?= htmlspecialchars($item['product_name']); ?> x <?= $item['quantity']; ?> - $<?= number_format($item['subtotal'], 2); ?></p>
+                            <p><?= htmlspecialchars($item['product_name']); ?> x <?= $item['quantity']; ?> - £<?= number_format($item['subtotal'], 2); ?></p>
                         <?php endwhile; ?>
                     </div>
                     

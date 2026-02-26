@@ -52,7 +52,7 @@ if (isset($_POST['delete_order'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>StepUpShoes - Admin Orders Page</title>
+    <title>Melody Masters - Orders</title>
 
 <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     
@@ -104,7 +104,7 @@ if (isset($_POST['delete_order'])) {
                         <p>User Id: <span><?= $fetch_order['user_id']; ?></span></p>
                         <p>Placed on: <span><?= $fetch_order['order_date']; ?></span></p>
                         <p>User Email: <span><?= $fetch_order['email']; ?></span></p>
-                        <p>Total Price: <span>Rs. <?= $fetch_order['total_amount']; ?>/-</span></p>
+                        <p>Total Price: <span>£<?= $fetch_order['total_amount']; ?></span></p>
                         <p>Payment Method: <span><?= $fetch_order['payment_method']; ?></span></p>
                         <p>Payment Status: <span><?= $fetch_order['payment_status']; ?></span></p>
                         <p>User Address: <span><?= $fetch_order['shipping_address_line1'] . ' ' . $fetch_order['shipping_address_line2'] . ', ' . $fetch_order['shipping_city'] . ', ' . $fetch_order['shipping_postal_code'] . ', ' . $fetch_order['shipping_country']; ?></span></p>

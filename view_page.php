@@ -3,6 +3,12 @@
 
     $user_id = ''; 
 
+    // Initialize message arrays for alerts
+    $success_msg = [];
+    $warning_msg = [];
+    $error_msg = [];
+    $info_msg = [];
+
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
 
@@ -89,7 +95,7 @@ if (isset($_GET['product_id'])) {
     </div>
 
     <div class="detail">
-        <p class="price">Rs. <?= htmlspecialchars($fetch_products['price']); ?></p>
+        <p class="price">£<?= htmlspecialchars($fetch_products['price']); ?></p>
 
         <!-- ✅ FIXED COLUMN -->
         <div class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></div>

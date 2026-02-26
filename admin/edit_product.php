@@ -120,7 +120,7 @@ if (isset($_POST['delete_image'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>StepUpShoes - Edit Products</title>
+    <title>Melody Masters - Edit Product</title>
 
 <link rel="stylesheet" type="text/css" href="../assets/css/adminstyles.css">
     

@@ -1,5 +1,7 @@
 <?php
-include __DIR__ . '/../config/connect.php';
+if (!isset($conn)) {
+    include __DIR__ . '/../config/connect.php';
+}
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -8,15 +10,26 @@ if (session_status() === PHP_SESSION_NONE) {
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
+if (!isset($success_msg)) $success_msg = [];
+if (!isset($warning_msg)) $warning_msg = [];
+if (!isset($error_msg)) $error_msg = [];
+
 $user_id = '';
 
+// Check session first, then cookie
 if (isset($_SESSION['email'])) {
     $email = $_SESSION['email'];
-
     $stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
     $stmt->execute([$email]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
+    if ($user) {
+        $user_id = $user['user_id'];
+    }
+} elseif (isset($_COOKIE['email'])) {
+    $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
+    $stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+    $stmt->execute([$email]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
     if ($user) {
         $user_id = $user['user_id'];
     }

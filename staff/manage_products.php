@@ -77,7 +77,7 @@ $select_products->execute();
                     <?php endif; ?>
                     
                     <div class="detail">
-                        <div class="price">$<?= number_format($fetch_product['price'], 2); ?></div>
+                        <div class="price">£<?= number_format($fetch_product['price'], 2); ?></div>
                         <div class="name"><?= htmlspecialchars($fetch_product['product_name']); ?></div>
                         <p class="cat">Category: <span><?= htmlspecialchars($fetch_product['category_name'] ?? 'N/A'); ?></span></p>
                         <p class="cat">Brand: <span><?= htmlspecialchars($fetch_product['brand'] ?? 'N/A'); ?></span></p>

@@ -22,7 +22,7 @@ if (isset($_SESSION['email'])) {
         $admin_image = null;
     }
 } else {
-    header("Location: login.php");
+    header("Location: ../auth/admin_login.php");
     exit();
 }
 

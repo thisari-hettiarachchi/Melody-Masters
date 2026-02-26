@@ -5,6 +5,7 @@
     $success_msg = [];
     $warning_msg = [];
     $error_msg = [];
+    $info_msg = [];
 
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
@@ -24,13 +25,13 @@
             $wishlist_id = $_POST['wishlist_id'];
             $wishlist_id = filter_var($wishlist_id, FILTER_SANITIZE_NUMBER_INT);
     
-            $verify_delete = $conn->prepare("SELECT * FROM `wishlist` WHERE id = ? AND user_id = ?");
+            $verify_delete = $conn->prepare("SELECT * FROM `wishlist` WHERE wishlist_id = ? AND user_id = ?");
             $verify_delete->execute([$wishlist_id, $user_id]);
     
             if ($verify_delete->rowCount() > 0) {
-                $delete_wishlist = $conn->prepare("DELETE FROM `wishlist` WHERE id = ?");
+                $delete_wishlist = $conn->prepare("DELETE FROM `wishlist` WHERE wishlist_id = ?");
                 if ($delete_wishlist->execute([$wishlist_id])) {
-                    $success_msg[] = 'Item Removed Successfully';
+                    $success_msg[] = 'Item Removed from Wishlist Successfully';
                 } else {
                     $warning_msg[] = 'Failed to Remove Item. Try again.';
                 }
@@ -120,7 +121,7 @@
                         <p class="product-price">£<?= number_format($fetch_wishlist['price'], 2); ?></p>
                         
                         <input type="hidden" name="product_id" value="<?= $fetch_wishlist['product_id'] ?>">
-                        <input type="hidden" name="wishlist_id" value="<?= $fetch_wishlist['id']; ?>">
+                        <input type="hidden" name="wishlist_id" value="<?= $fetch_wishlist['wishlist_id']; ?>">
                     </div>
 
                     <div class="product-actions">
