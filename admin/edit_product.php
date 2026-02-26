@@ -1,12 +1,11 @@
 <?php 
 include '../config/connect.php';
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email'])) {
-    header("Location: login.php");
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 
@@ -15,7 +14,7 @@ $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE e
 $stmt->execute([$email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 $admin_id = $admin['user_id'] ?? null;
-$admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? '')); 
+$admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
 
 // Require a product id to edit
 $product_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;

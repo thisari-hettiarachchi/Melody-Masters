@@ -2,12 +2,11 @@
 include '../config/connect.php';
 
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email'])) {
-    echo "Please log in to add products.";
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 
@@ -19,7 +18,7 @@ $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 if ($admin) {
     $admin_id = $admin['user_id'];
 } else {
-    echo "Admin not found.";
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 

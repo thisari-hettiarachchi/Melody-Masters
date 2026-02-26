@@ -1,13 +1,11 @@
 <?php 
 include '../config/connect.php';
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-// Ensure only logged-in admins can view this page
-if (!isset($_SESSION['email'])) {
-    header('location: login.php');
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 
@@ -18,7 +16,7 @@ $admin_stmt->execute([$email]);
 $admin = $admin_stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$admin) {
-    header('location: login.php');
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 

@@ -1,12 +1,11 @@
 <?php 
 include '../config/connect.php';
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email'])) {
-    header("Location: login.php");
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 
@@ -14,8 +13,8 @@ $email = $_SESSION['email'];
 $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
 $stmt->execute([$email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
-$admin_id = $admin['admin_id'] ?? null;
-$admin_name = $admin['name'] ?? 'Admin';
+$admin_id = $admin['user_id'] ?? null;
+$admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
 
 // Update payment status
 if (isset($_POST['update_order'])) {

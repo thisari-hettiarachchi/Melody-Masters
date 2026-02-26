@@ -22,9 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
+                session_regenerate_id(true); // Prevent session fixation
                 $_SESSION['email'] = $row['email'];
                 $_SESSION['user_id'] = $row['user_id'];
-                $_SESSION['role'] = 'admin';
+                $_SESSION['role'] = $row['role']; // Should be 'admin'
                 header("Location: ../admin/dashboard.php");
                 exit();
             } else {

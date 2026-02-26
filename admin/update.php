@@ -1,25 +1,22 @@
 <?php 
 include '../config/connect.php';
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-// Check if logged in
-if (!isset($_SESSION['email'])) {
-    header('location: login.php');
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 
 $email = $_SESSION['email'];
 
-// Fetch admin profile
 $select_admin = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'admin' LIMIT 1");
 $select_admin->execute([$email]);
 $fetch_admin = $select_admin->fetch(PDO::FETCH_ASSOC);
 
 if (!$fetch_admin) {
-    header('location: login.php');  
+    header('Location: ../auth/admin_login.php');  
     exit();
 }
 

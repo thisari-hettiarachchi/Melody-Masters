@@ -2,19 +2,15 @@
 include '../config/connect.php';
 
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-// Check if admin is logged in
-if (isset($_SESSION['email'])) {
-    $admin_email = $_SESSION['email'];
-} else {
-    header('location:login.php'); 
-    exit;
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
+    exit();
 }
 
-// Fetch admin profile
+$admin_email = $_SESSION['email'];
 $fetch_admin = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'admin'");
 $fetch_admin->execute([$admin_email]);
 
@@ -22,8 +18,8 @@ if ($fetch_admin->rowCount() > 0) {
     $fetch_profile = $fetch_admin->fetch(PDO::FETCH_ASSOC);
     $admin_id = $fetch_profile['user_id']; 
 } else {
-    header('location:login.php'); 
-    exit;
+    header('Location: ../auth/admin_login.php');
+    exit();
 }
 
 // Count total products

@@ -2,24 +2,23 @@
 
 include '../config/connect.php';
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (isset($_SESSION['email'])) {
-    $email = $_SESSION['email'];
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
+    exit();
+}
 
-    $stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ? AND role = 'admin'");
-    $stmt->execute([$email]);
-    $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+$email = $_SESSION['email'];
+$stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ? AND role = 'admin'");
+$stmt->execute([$email]);
+$admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($admin) {
-        $admin_id = $admin['user_id'];
-    } else {
-        $admin_id = null;
-    }
+if ($admin) {
+    $admin_id = $admin['user_id'];
 } else {
-    header("Location: login.php");
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 

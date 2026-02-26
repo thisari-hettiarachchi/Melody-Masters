@@ -2,16 +2,15 @@
     include '../config/connect.php';
 
     session_start();
-
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    if (isset($_SESSION['email'])) {
-        $seller_email = $_SESSION['email'];
-    } else {
-        header('location:login.php'); 
-        exit;
+    if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+        header('Location: ../auth/admin_login.php');
+        exit();
     }
+
+    $seller_email = $_SESSION['email'];
 
     // delete message 
     if (isset($_POST['delete_msg'])) {

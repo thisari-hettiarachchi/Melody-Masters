@@ -1,13 +1,11 @@
 <?php 
 include '../config/connect.php';
 session_start();
-
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-// Check if admin is logged in
-if (!isset($_SESSION['email'])) {
-    header("Location: login.php");
+if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: ../auth/admin_login.php');
     exit();
 }
 
@@ -15,7 +13,7 @@ $email = $_SESSION['email'];
 $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
 $stmt->execute([$email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
-$admin_id = $admin['admin_id'] ?? null;
+$admin_id = $admin['user_id'] ?? null;
 
 // Get product details
 if (isset($_GET['post_id'])) {
