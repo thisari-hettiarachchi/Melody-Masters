@@ -376,7 +376,6 @@ header .logo:hover img {
 
 .navbar a:hover {
     color: var(--accent-color);
-    background: rgba(122, 28, 172, 0.08);
 }
 
 .navbar a:hover::before {
@@ -385,7 +384,6 @@ header .logo:hover img {
 
 .navbar a.active {
     color: var(--accent-color);
-    background: linear-gradient(135deg, rgba(122, 28, 172, 0.1), rgba(235, 211, 248, 0.3));
     font-weight: 600;
 }
 
@@ -814,7 +812,7 @@ header .logo:hover img {
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    border: 3px solid #fff;
+    border: 3px solid  var(--accent-color);
     cursor: pointer;
     transition: all 0.3s ease;
     overflow: hidden;
@@ -833,7 +831,6 @@ header .logo:hover img {
     object-fit: cover;
 }
 
-/* Decorative Elements */
 .floating-icon {
     position: absolute;
     color: rgba(255, 255, 255, 0.1);
@@ -1769,7 +1766,7 @@ footer .bottom a:hover {
     background: linear-gradient(135deg, var(--main-color), var(--accent-color));
 }
 
-/* Shoe Container Section */
+
 .instrument-highlight {
     position: relative;
     background-image: url(../images/hero.png);
@@ -2070,7 +2067,7 @@ footer .bottom a:hover {
 
 
 .banner {
-    background-image: url(../images/hero.png);
+    background-image: url(../images/hero3.png);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;

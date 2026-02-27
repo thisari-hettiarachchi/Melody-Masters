@@ -7,7 +7,6 @@
         $user_id = '';
     }
 
-    // Initialize message arrays for alerts
     $success_msg = [];
     $warning_msg = [];
     $error_msg = [];
@@ -70,9 +69,6 @@
                     <div class="slide">
                         <img src="assets/images/hero1.png" alt="Electric Guitar">
                     </div>
-                    <div class="slide">
-                        <img src="assets/images/hero3.png" alt="Keyboard">
-                    </div>
                 </div>
 
                 <!-- Slide Indicators -->
@@ -82,9 +78,6 @@
                     </div>
                     <div class="indicator" data-slide="1">
                         <img src="assets/images/hero1.png" alt="Electric">
-                    </div>
-                    <div class="indicator" data-slide="2">
-                        <img src="assets/images/hero3.png" alt="Keyboard">
                     </div>
                 </div>
             </div>

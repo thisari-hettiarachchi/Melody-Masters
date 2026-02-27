@@ -22,7 +22,6 @@
             $subject = htmlspecialchars($_POST['subject']);
             $message_text = htmlspecialchars($_POST['message']);
 
-            // Insert into message table (as per DB schema)
             $insert_message = $conn->prepare("INSERT INTO `message` (user_id, subject, message) VALUES(?, ?, ?)");
 
             try {   
@@ -37,7 +36,7 @@
                 $warning_msg[] = "Database Error: " . $e->getMessage(); 
             }
         } else {
-            $warning_msg[] = 'Please Login First';
+            $warning_msg[] = 'Please login to send a message.';
         }
     }
 ?>
@@ -115,7 +114,7 @@
                         </div>
                         <div class="detail">
                             <h4>Email</h4>
-                            <span>support@melodymaster.com</span>
+                            <span>melodymaster@gmail.com</span>
                         </div>
                     </div>
                     <div class="box">
@@ -143,25 +142,35 @@
                     <img src="assets/images/seperator-img.png">
                 </div>
                 <div class="contact-form-container">
-                    <form action="" method="post" class="register">
+                    <form action="" method="post" class="register" id="contactForm">
                         <div class="input-field">
                             <label>Subject<sup>*</sup></label>
-                            <input type="text" class="box" name="subject" required placeholder="Enter your subject">
+                            <input type="text" class="box" name="subject" required placeholder="Enter your subject" >
                         </div>
                         <div class="input-field">
                             <label>Message<sup>*</sup></label>
-                            <textarea class="box" name="message" cols="30" rows="6" required placeholder="Enter your message"></textarea>
+                            <textarea class="box" name="message" cols="30" rows="6" required placeholder="Enter your message" ></textarea>
                         </div>
                         <button type="submit" name="send_message" class="btn">Send Message</button>
+                        <?php if (empty($user_id)): ?>
+                            <p style="color: #d9534f; margin-top: 10px;">Please login to send a message.</p>
+                        <?php endif; ?>
                     </form>
                 </div>
             </div>
         </div>
 
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
         <script src="assets/js/user.js"></script>
-        <script src="assets/js/adminscript.js"></script>
-        <script src="assets/js/user-script.js"></script>
+
+        <?php if (empty($user_id)): ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                swal('Please login to send a message!', '', 'warning');
+            });
+        </script>
+        <?php endif; ?>
 
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>
