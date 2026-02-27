@@ -4,23 +4,20 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+if (!isset($_SESSION['admin_email']) || !isset($_SESSION['admin_role']) || $_SESSION['admin_role'] !== 'admin') {
     header('Location: ../auth/admin_login.php');
     exit();
 }
 
-$email = $_SESSION['email'];
-
-$select_admin = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'admin' LIMIT 1");
-$select_admin->execute([$email]);
+$admin_email = $_SESSION['admin_email'];
+$select_admin = $conn->prepare("SELECT * FROM `admins` WHERE email = ? LIMIT 1");
+$select_admin->execute([$admin_email]);
 $fetch_admin = $select_admin->fetch(PDO::FETCH_ASSOC);
-
 if (!$fetch_admin) {
     header('Location: ../auth/admin_login.php');  
     exit();
 }
-
-$admin_id = $fetch_admin['user_id'];
+$admin_id = $fetch_admin['admin_id'];
 $prev_pass = $fetch_admin['password_hash'];
 $prev_image = null;
 
@@ -36,22 +33,22 @@ if (isset($_POST['submit'])) {
         $parts = explode(' ', $name, 2);
         $first = $parts[0] ?? '';
         $last = $parts[1] ?? '';
-        $update_name = $conn->prepare("UPDATE `users` SET first_name = ?, last_name = ? WHERE user_id = ?");
+        $update_name = $conn->prepare("UPDATE `admins` SET first_name = ?, last_name = ? WHERE admin_id = ?");
         $update_name->execute([$first, $last, $admin_id]);
-        $success_msg[] = 'Name Updated Successfully';
+        $_SESSION['success_msg'][] = 'Name Updated Successfully';
     }
 
     // Update email
     if (!empty($email_input)) {
-        $select_email = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND user_id != ?");
+        $select_email = $conn->prepare("SELECT * FROM `admins` WHERE email = ? AND admin_id != ?");
         $select_email->execute([$email_input, $admin_id]);
-
         if ($select_email->rowCount() > 0) {
-            $warning_msg[] = 'Email Already Exist';
+            $_SESSION['warning_msg'][] = 'Email Already Exist';
         } else {
-            $update_email = $conn->prepare("UPDATE `users` SET email = ? WHERE user_id = ?");
+            $update_email = $conn->prepare("UPDATE `admins` SET email = ? WHERE admin_id = ?");
             $update_email->execute([$email_input, $admin_id]);
-            $success_msg[] = 'Email Updated Successfully';
+            $_SESSION['success_msg'][] = 'Email Updated Successfully';
+            $_SESSION['admin_email'] = $email_input;
         }
     }
 
@@ -62,17 +59,17 @@ if (isset($_POST['submit'])) {
 
     if (!empty($old_pass)) {
         if (!password_verify($old_pass, $prev_pass)) {
-            $warning_msg[] = 'Old Password Not Matched';
+            $_SESSION['warning_msg'][] = 'Old Password Not Matched';
         } elseif ($new_pass != $cpass) {
-            $warning_msg[] = 'Confirm Password Not Matched';
+            $_SESSION['warning_msg'][] = 'Confirm Password Not Matched';
         } else {
             if (!empty($new_pass)) {
                 $hashed_pass = password_hash($new_pass, PASSWORD_DEFAULT);
-                $update_pass = $conn->prepare("UPDATE `users` SET password_hash = ? WHERE user_id = ?");
+                $update_pass = $conn->prepare("UPDATE `admins` SET password_hash = ? WHERE admin_id = ?");
                 $update_pass->execute([$hashed_pass, $admin_id]);
-                $success_msg[] = 'Password Updated Successfully';
+                $_SESSION['success_msg'][] = 'Password Updated Successfully';
             } else {
-                $warning_msg[] = 'Please Enter A New Password';
+                $_SESSION['warning_msg'][] = 'Please Enter A New Password';
             }
         }
     }
@@ -113,10 +110,6 @@ if (isset($_POST['submit'])) {
                             <div class="input-field">
                                 <p>Your Email<span>*</span></p>
                                 <input type="text" name="email" placeholder="<?= $fetch_admin['email']; ?>" class="box">
-                            </div>
-                            <div class="input-field">
-                                <p>Profile Picture<span>*</span></p>
-                                <input type="file" name="image" accept="image/*" class="box">
                             </div>
                         </div>
                         <div class="col">

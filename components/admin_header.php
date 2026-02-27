@@ -5,13 +5,11 @@ session_start();
 
 $fetch_profile = null;
 
-if (isset($_SESSION['email'])) {
-    $email = $_SESSION['email']; 
-
-    // Fetch admin profile from users table
-    $select_profile = $conn->prepare("SELECT user_id, username, first_name, last_name, email FROM users WHERE email = ? AND role = 'admin'");
-    $select_profile->execute([$email]);
-
+if (isset($_SESSION['admin_email'])) {
+    $admin_email = $_SESSION['admin_email'];
+    // Fetch admin profile from admins table
+    $select_profile = $conn->prepare("SELECT admin_id, first_name, last_name, email FROM admins WHERE email = ?");
+    $select_profile->execute([$admin_email]);
     if ($select_profile->rowCount() > 0) {
         $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
     }

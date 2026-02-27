@@ -9,14 +9,20 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     $pass = $_POST['pass'];
     $cpass = $_POST['cpass'];
 
-    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
-    $stmt->execute([$email]);
-    $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $error_msg = [];
+    $warning_msg = [];
+    $success_msg = [];
 
-    if ($existing_user) {
-        $warning_msg[] = "Email is already registered.";
+    if (!$username || !$first_name || !$last_name || !$email || !$pass || !$cpass) {
+        $warning_msg[] = 'Please fill all required fields.';
     } else {
-        if ($pass !== $cpass) {
+        $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->execute([$email]);
+        $existing_user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($existing_user) {
+            $warning_msg[] = "Email is already registered.";
+        } elseif ($pass !== $cpass) {
             $warning_msg[] = "Passwords do not match.";
         } else {
             $hashed_pass = password_hash($pass, PASSWORD_DEFAULT);

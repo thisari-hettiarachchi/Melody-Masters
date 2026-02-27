@@ -4,14 +4,13 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+if (!isset($_SESSION['admin_email']) || !isset($_SESSION['admin_role']) || $_SESSION['admin_role'] !== 'admin') {
     header('Location: ../auth/admin_login.php');
     exit();
 }
-
-$email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
-$stmt->execute([$email]);
+$admin_email = $_SESSION['admin_email'];
+$stmt = $conn->prepare("SELECT admin_id, first_name, last_name FROM admins WHERE email = ?");
+$stmt->execute([$admin_email]);
 $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 $admin_id = $admin['user_id'] ?? null;
 

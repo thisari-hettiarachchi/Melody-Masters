@@ -52,7 +52,14 @@
     
     <body>
 
+
         <?php include('components/user_header.php'); ?>
+
+        <?php if (isset($_GET['download_error']) && $_GET['download_error'] === 'file_not_configured'): ?>
+            <div class="alert alert-danger" style="background:#ffeaea;color:#d8000c;padding:15px;margin:20px auto;max-width:600px;border-radius:6px;text-align:center;">
+                <i class="fa fa-exclamation-triangle"></i> Download file not configured for this product. Please contact support.
+            </div>
+        <?php endif; ?>
 
         <div class="banner">
             <div class="detail">
@@ -111,7 +118,8 @@
                         <?php while ($item = $select_items->fetch(PDO::FETCH_ASSOC)): ?>
                         <div class="order-item-row">
                             <div class="item-image-wrapper">
-                                <img src="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" alt="<?= htmlspecialchars($item['product_name']); ?>" class="item-thumb">
+                                <img src="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" alt="<?= htmlspecialchars($item['product_name']); ?>" class="item-thumb order-image-to-pdf">
+                                <button type="button" class="download-pdf-btn" data-img="uploaded_files/<?= htmlspecialchars($item['image_url']); ?>" data-name="<?= htmlspecialchars($item['product_name']); ?>">Download as PDF</button>
                             </div>
                             <div class="item-info">
                                 <h4><?= htmlspecialchars($item['product_name']); ?></h4>
@@ -200,6 +208,36 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
         <script src="assets/js/user.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script>
+        document.querySelectorAll('.download-pdf-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const imgUrl = btn.getAttribute('data-img');
+                const prodName = btn.getAttribute('data-name') || 'image';
+                // Create a hidden image for canvas rendering
+                const img = new window.Image();
+                img.crossOrigin = 'anonymous';
+                img.src = imgUrl;
+                img.onload = function() {
+                    // Create a canvas and draw the image
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    // Use jsPDF to create PDF
+                    const pdf = new window.jspdf.jsPDF({orientation: (img.width > img.height ? 'l' : 'p'), unit: 'pt', format: [img.width, img.height]});
+                    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                    pdf.addImage(imgData, 'JPEG', 0, 0, img.width, img.height);
+                    pdf.save(prodName.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.pdf');
+                };
+                img.onerror = function() {
+                    alert('Failed to load image for PDF.');
+                };
+            });
+        });
+        </script>
 
         <?php include('components/footer.php'); ?>
         <?php include('components/alert.php'); ?>

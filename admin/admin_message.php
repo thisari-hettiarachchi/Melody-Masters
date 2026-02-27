@@ -5,12 +5,11 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    if (!isset($_SESSION['admin_email']) || !isset($_SESSION['admin_role']) || $_SESSION['admin_role'] !== 'admin') {
         header('Location: ../auth/admin_login.php');
         exit();
     }
-
-    $seller_email = $_SESSION['email'];
+    $admin_email = $_SESSION['admin_email'];
 
     // delete message 
     if (isset($_POST['delete_msg'])) {

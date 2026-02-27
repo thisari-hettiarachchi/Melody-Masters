@@ -72,11 +72,12 @@
                     
                     $total_amount = $subtotal + $shipping_cost;
 
+                    $order_status = ($method === 'card') ? 'completed' : 'pending';
                     $insert_order = $conn->prepare("INSERT INTO `orders` 
                     (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
                     VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
                     $insert_order->execute([
-                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
+                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, $order_status
                     ]);
 
                     $order_id = $conn->lastInsertId();
@@ -132,11 +133,12 @@
                     
                     $total_amount = $subtotal + $shipping_cost;
 
+                    $order_status = ($method === 'card') ? 'completed' : 'pending';
                     $insert_order = $conn->prepare("INSERT INTO `orders` 
                     (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
                     VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
                     $insert_order->execute([
-                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, 'pending'
+                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, $order_status
                     ]);
                     
                     $order_id = $conn->lastInsertId();

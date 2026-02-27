@@ -4,18 +4,17 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    if (!isset($_SESSION['admin_email']) || !isset($_SESSION['admin_role']) || $_SESSION['admin_role'] !== 'admin') {
         header('Location: ../auth/admin_login.php');
         exit();
     }
 
-    $email = $_SESSION['email'];
-    $stmt = $conn->prepare("SELECT user_id, first_name, last_name FROM users WHERE email = ? AND role = 'admin'");
-    $stmt->execute([$email]);
+    $stmt = $conn->prepare("SELECT admin_id, first_name, last_name FROM admins WHERE email = ?");
+    $stmt->execute([$_SESSION['admin_email']]);
     $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($admin) {
-        $admin_id = $admin['user_id'];
+        $admin_id = $admin['admin_id'];
         $admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
         $admin_image = '../assets/images/default-avatar.png';
     } else {
@@ -45,8 +44,10 @@
     $out_of_stock_query = $conn->query("SELECT * FROM `products` WHERE stock_quantity = 0 AND status = 'active' LIMIT 5");
     $out_of_stock_products = $out_of_stock_query->fetchAll(PDO::FETCH_ASSOC);
 
-    // Total revenue
-    $total_revenue = $conn->query("SELECT COALESCE(SUM(total_amount), 0) FROM `orders` WHERE payment_status = 'completed'")->fetchColumn();
+    // Total revenue: subtract confirmed orders
+    $total_completed = $conn->query("SELECT COALESCE(SUM(total_amount), 0) FROM `orders` WHERE payment_status = 'completed'")->fetchColumn();
+    $total_confirmed = $conn->query("SELECT COALESCE(SUM(total_amount), 0) FROM `orders` WHERE order_status = 'confirmed'")->fetchColumn();
+    $total_revenue = $total_completed - $total_confirmed;
 
     // Pending orders
     $pending_orders = $conn->query("SELECT COUNT(*) FROM `orders` WHERE order_status = 'pending'")->fetchColumn();
@@ -111,7 +112,7 @@
                     <p><?= htmlspecialchars($admin_name); ?></p>
                     <a href="update.php" class="btn">Update Profile</a>
                 </div>
-                <div class="box highlight-box">
+                <div class="box">
                     <h3>£<?= number_format($total_revenue, 2); ?></h3>
                     <p>Total Revenue</p>
                     <a href="admin_order.php" class="btn">View Orders</a>

@@ -12,20 +12,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($email) || empty($pass)) {
         $error_msg[] = "Please fill both email and password.";
     } else {
-        // Authenticate via users table for admin role
-        $sql = "SELECT user_id, email, password_hash, role FROM users WHERE email = :email AND role = 'admin'";
+        // Authenticate via admins table
+        $sql = "SELECT admin_id, email, password_hash, first_name, last_name FROM admins WHERE email = :email";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 session_regenerate_id(true); // Prevent session fixation
-                $_SESSION['email'] = $row['email'];
-                $_SESSION['user_id'] = $row['user_id'];
-                $_SESSION['role'] = $row['role']; // Should be 'admin'
+                $_SESSION['admin_email'] = $row['email'];
+                $_SESSION['admin_id'] = $row['admin_id'];
+                $_SESSION['admin_role'] = 'admin';
+                setcookie('admin_email', $row['email'], time() + (86400 * 30), "/");
+                setcookie('admin_id', $row['admin_id'], time() + (86400 * 30), "/");
                 header("Location: ../admin/dashboard.php");
                 exit();
             } else {

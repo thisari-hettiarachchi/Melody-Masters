@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 24, 2026 at 05:30 AM
+-- Generation Time: Feb 27, 2026 at 06:46 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -24,24 +24,17 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `admin`
+-- Table structure for table `admins`
 --
 
-CREATE TABLE `admin` (
-  `admin_id` varchar(50) NOT NULL,
-  `name` varchar(50) NOT NULL,
-  `email` varchar(50) NOT NULL,
-  `password` varchar(255) NOT NULL,
-  `image` varchar(255) DEFAULT NULL,
+CREATE TABLE `admins` (
+  `admin_id` int(11) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `first_name` varchar(50) DEFAULT NULL,
+  `last_name` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `admin`
---
-
-INSERT INTO `admin` (`admin_id`, `name`, `email`, `password`, `image`, `created_at`) VALUES
-('Em3GDu7ue18XRqz0Umy2', 'admin', 'admin@example.com', '123', NULL, '2026-01-18 18:53:07');
 
 -- --------------------------------------------------------
 
@@ -56,6 +49,13 @@ CREATE TABLE `cart` (
   `quantity` int(11) NOT NULL DEFAULT 1,
   `added_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `cart`
+--
+
+INSERT INTO `cart` (`cart_id`, `user_id`, `product_id`, `quantity`, `added_at`) VALUES
+(7, 2, 2, 1, '2026-02-27 14:53:44');
 
 -- --------------------------------------------------------
 
@@ -118,6 +118,20 @@ INSERT INTO `digital_products` (`digital_product_id`, `product_id`, `file_path`,
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `downloads`
+--
+
+CREATE TABLE `downloads` (
+  `download_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `digital_product_id` int(11) NOT NULL,
+  `download_count` int(11) DEFAULT 0,
+  `last_downloaded_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `message`
 --
 
@@ -157,6 +171,7 @@ CREATE TABLE `orders` (
   `order_date` timestamp NOT NULL DEFAULT current_timestamp(),
   `total_amount` decimal(10,2) NOT NULL,
   `shipping_cost` decimal(10,2) DEFAULT 0.00,
+  `is_free_shipping` tinyint(1) DEFAULT 0,
   `order_status` enum('pending','processing','shipped','delivered','cancelled') DEFAULT 'pending',
   `shipping_address_line1` varchar(100) NOT NULL,
   `shipping_address_line2` varchar(100) DEFAULT NULL,
@@ -168,6 +183,15 @@ CREATE TABLE `orders` (
   `payment_status` enum('pending','completed','failed') DEFAULT 'pending',
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`order_id`, `user_id`, `order_date`, `total_amount`, `shipping_cost`, `is_free_shipping`, `order_status`, `shipping_address_line1`, `shipping_address_line2`, `shipping_city`, `shipping_postal_code`, `shipping_country`, `tracking_number`, `payment_method`, `payment_status`, `updated_at`) VALUES
+(1, 2, '2026-02-23 19:58:35', 1799.98, 0.00, 0, 'delivered', 'mmmm', NULL, 'mm', '10', 'United Kingdom', '', 'cash on delivery', 'completed', '2026-02-27 16:28:23'),
+(2, 2, '2026-02-27 15:51:55', 299.99, 0.00, 0, 'cancelled', 'test', NULL, 'test', '123', 'United Kingdom', NULL, 'credit or debit card', 'completed', '2026-02-27 16:15:43'),
+(3, 2, '2026-02-27 16:35:24', 1899.99, 0.00, 0, 'delivered', 'test', NULL, 'test', '123', 'United Kingdom', '', 'cash on delivery', 'completed', '2026-02-27 16:40:30');
 
 -- --------------------------------------------------------
 
@@ -182,6 +206,29 @@ CREATE TABLE `order_items` (
   `quantity` int(11) NOT NULL,
   `unit_price` decimal(10,2) NOT NULL,
   `subtotal` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`order_item_id`, `order_id`, `product_id`, `quantity`, `unit_price`, `subtotal`) VALUES
+(1, 1, 2, 2, 899.99, 1799.98),
+(2, 2, 1, 1, 299.99, 299.99),
+(3, 3, 4, 1, 1899.99, 1899.99);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_resets`
+--
+
+CREATE TABLE `password_resets` (
+  `id` int(11) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `token` varchar(64) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -212,12 +259,12 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`product_id`, `category_id`, `product_name`, `brand`, `description`, `specifications`, `price`, `stock_quantity`, `product_type`, `image_url`, `featured`, `created_at`, `updated_at`, `status`) VALUES
-(1, 8, 'Classical Acoustic Guitar', 'Yamaha', 'Perfect for beginners and intermediate players', 'Spruce top, mahogany back and sides, 650mm scale', 299.99, 15, 'physical', NULL, 1, '2026-01-17 19:09:51', '2026-01-17 19:09:51', 'active'),
-(2, 9, 'Professional Electric Guitar', 'Fender', 'Stratocaster-style electric guitar', 'Alder body, maple neck, 3 single-coil pickups', 899.99, 8, 'physical', NULL, 1, '2026-01-17 19:09:51', '2026-01-17 19:09:51', 'active'),
-(3, 11, 'Stage Digital Piano', 'Roland', '88-key weighted digital piano', 'Hammer action keys, 256-note polyphony, built-in speakers', 1299.99, 5, 'physical', NULL, 1, '2026-01-17 19:09:51', '2026-01-17 19:09:51', 'active'),
-(4, 12, 'Analog Synthesizer', 'Moog', 'Classic analog synthesizer', '2 oscillators, 24dB ladder filter, sequencer', 1899.99, 3, 'physical', NULL, 0, '2026-01-17 19:09:51', '2026-01-17 19:09:51', 'active'),
-(5, 13, '5-Piece Drum Kit', 'Pearl', 'Complete acoustic drum set', 'Birch shells, hardware included, cymbals sold separately', 799.99, 6, 'physical', NULL, 1, '2026-01-17 19:09:51', '2026-01-17 19:09:51', 'active'),
-(6, 7, 'Beginner Piano Method Book', 'Hal Leonard', 'Digital sheet music collection for piano', 'PDF format, 50 pages, includes exercises', 19.99, 999, 'digital', NULL, 0, '2026-01-17 19:09:51', '2026-01-17 19:09:51', 'active');
+(1, 8, 'Classical Acoustic Guitar', 'Yamaha', 'Perfect for beginners and intermediate players', 'Spruce top, mahogany back and sides, 650mm scale', 299.99, 15, 'physical', '2.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:33:24', 'active'),
+(2, 9, 'Professional Electric Guitar', 'Fender', 'Stratocaster-style electric guitar', 'Alder body, maple neck, 3 single-coil pickups', 899.99, 8, 'physical', '4.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:33:09', 'active'),
+(3, 11, 'Stage Digital Piano', 'Roland', '88-key weighted digital piano', 'Hammer action keys, 256-note polyphony, built-in speakers', 1299.99, 5, 'physical', '3.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:32:58', 'active'),
+(4, 12, 'Analog Synthesizer', 'Moog', 'Classic analog synthesizer', '2 oscillators, 24dB ladder filter, sequencer', 1899.99, 10, 'digital', '1.jpg', 0, '2026-01-17 19:09:51', '2026-02-27 16:34:41', 'active'),
+(5, 13, '5-Piece Drum Kit', 'Pearl', 'Complete acoustic drum set', 'Birch shells, hardware included, cymbals sold separately', 99.99, 6, 'physical', 'drum.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:30:01', 'active'),
+(6, 7, 'Beginner Piano ', 'Hal Leonard', 'Digital sheet music collection for piano', 'PDF format, 50 pages, includes exercises', 19.99, 999, 'digital', 'images.jpg', 0, '2026-01-17 19:09:51', '2026-01-24 21:43:34', 'inactive');
 
 -- --------------------------------------------------------
 
@@ -231,6 +278,21 @@ CREATE TABLE `reviews` (
   `user_id` int(11) NOT NULL,
   `rating` int(11) DEFAULT NULL CHECK (`rating` >= 1 and `rating` <= 5),
   `review_text` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `staff`
+--
+
+CREATE TABLE `staff` (
+  `staff_id` int(11) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `first_name` varchar(50) DEFAULT NULL,
+  `last_name` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -263,7 +325,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `username`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `address_line1`, `address_line2`, `city`, `postal_code`, `country`, `role`, `created_at`, `updated_at`) VALUES
-(1, 'admin', 'admin@melodymaster.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin', 'User', NULL, NULL, NULL, NULL, NULL, 'United Kingdom', 'admin', '2026-01-17 19:09:51', '2026-01-17 19:09:51');
+(2, 'user', 'user@gmail.com', '$2y$10$IEP3duTtnq9kV7H8jeHmXecZ31Jj3IaZtshvAjv5sMb2MU87xc0hS', 'user', '1', NULL, NULL, NULL, NULL, NULL, 'United Kingdom', 'customer', '2026-01-24 20:49:32', '2026-02-27 14:49:47');
 
 -- --------------------------------------------------------
 
@@ -279,13 +341,20 @@ CREATE TABLE `wishlist` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `wishlist`
+--
+
+INSERT INTO `wishlist` (`wishlist_id`, `user_id`, `product_id`, `added_at`) VALUES
+(6, 2, 1, '2026-02-27 12:12:05');
+
+--
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `admin`
+-- Indexes for table `admins`
 --
-ALTER TABLE `admin`
+ALTER TABLE `admins`
   ADD PRIMARY KEY (`admin_id`),
   ADD UNIQUE KEY `email` (`email`);
 
@@ -310,6 +379,14 @@ ALTER TABLE `categories`
 ALTER TABLE `digital_products`
   ADD PRIMARY KEY (`digital_product_id`),
   ADD UNIQUE KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `downloads`
+--
+ALTER TABLE `downloads`
+  ADD PRIMARY KEY (`download_id`),
+  ADD UNIQUE KEY `unique_user_digital` (`user_id`,`digital_product_id`),
+  ADD KEY `downloads_digital_fk` (`digital_product_id`);
 
 --
 -- Indexes for table `message`
@@ -341,6 +418,14 @@ ALTER TABLE `order_items`
   ADD KEY `product_id` (`product_id`);
 
 --
+-- Indexes for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_token` (`token`),
+  ADD KEY `idx_email` (`email`);
+
+--
 -- Indexes for table `products`
 --
 ALTER TABLE `products`
@@ -354,6 +439,13 @@ ALTER TABLE `reviews`
   ADD PRIMARY KEY (`review_id`),
   ADD UNIQUE KEY `unique_user_product_review` (`user_id`,`product_id`),
   ADD KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `staff`
+--
+ALTER TABLE `staff`
+  ADD PRIMARY KEY (`staff_id`),
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- Indexes for table `users`
@@ -376,10 +468,16 @@ ALTER TABLE `wishlist`
 --
 
 --
+-- AUTO_INCREMENT for table `admins`
+--
+ALTER TABLE `admins`
+  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `cart`
 --
 ALTER TABLE `cart`
-  MODIFY `cart_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `cart_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -392,6 +490,12 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `digital_products`
   MODIFY `digital_product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `downloads`
+--
+ALTER TABLE `downloads`
+  MODIFY `download_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `message`
@@ -409,13 +513,19 @@ ALTER TABLE `newsletter`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `order_item_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `products`
@@ -430,16 +540,22 @@ ALTER TABLE `reviews`
   MODIFY `review_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `staff`
+--
+ALTER TABLE `staff`
+  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `wishlist`
 --
 ALTER TABLE `wishlist`
-  MODIFY `wishlist_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `wishlist_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Constraints for dumped tables
@@ -463,6 +579,13 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `digital_products`
   ADD CONSTRAINT `digital_products_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `downloads`
+--
+ALTER TABLE `downloads`
+  ADD CONSTRAINT `downloads_digital_fk` FOREIGN KEY (`digital_product_id`) REFERENCES `digital_products` (`digital_product_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `downloads_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `newsletter`
@@ -495,26 +618,6 @@ ALTER TABLE `products`
 ALTER TABLE `reviews`
   ADD CONSTRAINT `reviews_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `products` (`product_id`) ON DELETE CASCADE,
   ADD CONSTRAINT `reviews_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
-
---
--- --------------------------------------------------------
-
---
--- Table structure for table `password_resets`
---
-
-CREATE TABLE `password_resets` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `email` varchar(100) NOT NULL,
-  `token` varchar(64) NOT NULL,
-  `expires_at` datetime NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `idx_token` (`token`),
-  KEY `idx_email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
 
 --
 -- Constraints for table `wishlist`

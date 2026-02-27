@@ -7,24 +7,33 @@ $warning_msg = [];
 $error_msg = [];
 $info_msg = [];
 
-$user_id = ''; 
 
+$user_id = '';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-if (isset($_SESSION['email'])) {
-    $email = $_SESSION['email'];
-} elseif (isset($_COOKIE['email'])) {
-    $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
+
+// Prefer user_id from session or cookie
+if (isset($_SESSION['user_id'])) {
+    $user_id = $_SESSION['user_id'];
+} elseif (isset($_COOKIE['user_id'])) {
+    $user_id = $_COOKIE['user_id'];
 } else {
-    $email = '';
-}
-if (!empty($email)) {
-    $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-    $query->execute([$email]);
-    if ($query->rowCount() > 0) {
-        $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-        $user_id = $fetch_user['user_id'];
+    // Fallback: get user_id by email
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
+    } elseif (isset($_COOKIE['email'])) {
+        $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
+    } else {
+        $email = '';
+    }
+    if (!empty($email)) {
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
+        }
     }
 }
 
@@ -55,7 +64,14 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
 </head>
 <body>
 
+
 <?php include('components/user_header.php'); ?>
+
+<?php if (isset($_GET['download_error']) && $_GET['download_error'] === 'file_not_configured'): ?>
+    <div class="alert alert-danger" style="background:#ffeaea;color:#d8000c;padding:15px;margin:20px auto;max-width:600px;border-radius:6px;text-align:center;">
+        <i class="fa fa-exclamation-triangle"></i> Download file not configured for this product. Please contact support.
+    </div>
+<?php endif; ?>
 
 <div class="banner">
     <div class="detail">

@@ -11,13 +11,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $pass       = $_POST['pass'] ?? '';
     $cpass      = $_POST['cpass'] ?? '';
 
+    $error_msg = [];
     $warning_msg = [];
     $success_msg = [];
 
     if (!$username || !$first_name || !$last_name || !$email || !$pass || !$cpass) {
         $warning_msg[] = 'Please fill all required fields.';
     } else {
-        $stmt = $conn->prepare('SELECT 1 FROM users WHERE email = ?');
+        $stmt = $conn->prepare('SELECT 1 FROM staff WHERE email = ?');
         $stmt->execute([$email]);
         if ($stmt->rowCount() > 0) {
             $warning_msg[] = 'Email is already registered.';
@@ -25,8 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $warning_msg[] = 'Passwords do not match.';
         } else {
             $hashed = password_hash($pass, PASSWORD_DEFAULT);
-            $ins = $conn->prepare("INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES (?, ?, ?, ?, ?, 'staff')");
-            $ins->execute([$username, $first_name, $last_name, $email, $hashed]);
+            $ins = $conn->prepare("INSERT INTO staff (username, email, password_hash, first_name, last_name) VALUES (?, ?, ?, ?, ?)");
+            $ins->execute([$username, $email, $hashed, $first_name, $last_name]);
             $success_msg[] = 'Staff registered successfully. You can log in now.';
         }
     }

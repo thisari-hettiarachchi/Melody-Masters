@@ -12,21 +12,24 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($email) || empty($pass)) {
         $error_msg[] = "Please fill both email and password.";
     } else {
-        // Query users table for staff role
-        $sql = "SELECT user_id, email, password_hash, role FROM users WHERE email = :email AND role = 'staff'";
+        // Query staff table
+        $sql = "SELECT staff_id, username, email, password_hash, first_name, last_name FROM staff WHERE email = :email";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
             // Verify password
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 session_regenerate_id(true); // Prevent session fixation
-                $_SESSION['email'] = $row['email'];
-                $_SESSION['user_id'] = $row['user_id'];
-                $_SESSION['role'] = $row['role']; // Should be 'staff'
+                $_SESSION['staff_email'] = $row['email'];
+                $_SESSION['staff_id'] = $row['staff_id'];
+                $_SESSION['staff_username'] = $row['username'];
+                $_SESSION['staff_role'] = 'staff';
+                setcookie('staff_email', $row['email'], time() + (86400 * 30), "/");
+                setcookie('staff_id', $row['staff_id'], time() + (86400 * 30), "/");
+                setcookie('staff_username', $row['username'], time() + (86400 * 30), "/");
                 header("Location: ../staff/dashboard.php");
                 exit();
             } else {

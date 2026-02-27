@@ -5,13 +5,12 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+if (!isset($_SESSION['admin_email']) || !isset($_SESSION['admin_role']) || $_SESSION['admin_role'] !== 'admin') {
     header('Location: ../auth/admin_login.php');
     exit();
 }
-
-$admin_email = $_SESSION['email'];
-$fetch_admin = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'admin'");
+$admin_email = $_SESSION['admin_email'];
+$fetch_admin = $conn->prepare("SELECT * FROM `admins` WHERE email = ?");
 $fetch_admin->execute([$admin_email]);
 
 if ($fetch_admin->rowCount() > 0) {

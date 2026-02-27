@@ -1,12 +1,14 @@
 <?php 
     include_once 'config/connect.php';
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 
     $fetch_profile = null;
     $user_id = '';
 
-    if (isset($_SESSION['email'])) {
-        $email = $_SESSION['email']; 
+    if (isset($_SESSION['user_email'])) {
+        $email = $_SESSION['user_email']; 
 
         $select_profile = $conn->prepare("SELECT * FROM users WHERE email = ?");
         $select_profile->execute([$email]);
