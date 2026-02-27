@@ -1,21 +1,40 @@
 <?php
-    session_start();
+session_start();
 
-    // Remove all possible session/cookie variables for all roles
+// Determine role and clear only relevant session/cookies
+if (isset($_SESSION['admin_email']) && isset($_SESSION['admin_role']) && $_SESSION['admin_role'] === 'admin') {
+    // Admin logout
     $_SESSION = [];
     session_unset();
     session_destroy();
-
-    // Remove user cookies
-    setcookie('user_id', '', time() - 3600, '/');
-    setcookie('user_email', '', time() - 3600, '/');
-    // Remove admin cookies
-    setcookie('admin_id', '', time() - 3600, '/');
     setcookie('admin_email', '', time() - 3600, '/');
-    // Remove staff cookies
-    setcookie('staff_id', '', time() - 3600, '/');
+    header('Location: admin_login.php');
+    exit();
+} elseif (isset($_SESSION['staff_email']) && isset($_SESSION['staff_role']) && $_SESSION['staff_role'] === 'staff') {
+    // Staff logout
+    $_SESSION = [];
+    session_unset();
+    session_destroy();
     setcookie('staff_email', '', time() - 3600, '/');
-
+    header('Location: staff_login.php');
+    exit();
+} elseif (isset($_SESSION['user_email'])) {
+    // User logout
+    $_SESSION = [];
+    session_unset();
+    session_destroy();
+    setcookie('user_email', '', time() - 3600, '/');
+    header('Location: login.php');
+    exit();
+} else {
+    // Fallback: clear all and go home
+    $_SESSION = [];
+    session_unset();
+    session_destroy();
+    setcookie('user_email', '', time() - 3600, '/');
+    setcookie('admin_email', '', time() - 3600, '/');
+    setcookie('staff_email', '', time() - 3600, '/');
     header('Location: ../home.php');
     exit();
+}
 ?>

@@ -33,6 +33,9 @@ if (isset($_POST['publish'])) {
     $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
     $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
     $brand = htmlspecialchars($_POST['brand'], ENT_QUOTES, 'UTF-8');
+
+    $details = htmlspecialchars($_POST['details'], ENT_QUOTES, 'UTF-8');
+    $specifications = htmlspecialchars($_POST['specifications'], ENT_QUOTES, 'UTF-8');
     $status = 'active';
 
     $image = $_FILES['image']['name'];
@@ -56,10 +59,10 @@ if (isset($_POST['publish'])) {
 
     if ($select_image->rowCount() == 0 && !empty($image)) {
         $insert_product = $conn->prepare(
-            "INSERT INTO `products` (product_name, price, image_url, stock_quantity, category_id, brand, status) 
-            VALUES (?, ?, ?, ?, ?, ?, ?)"
+            "INSERT INTO `products` (product_name, price, image_url, stock_quantity, category_id, brand, details, specifications, status) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
         );
-        $insert_product->execute([$name, $price, $image, $stock, $category, $brand, $status]);
+        $insert_product->execute([$name, $price, $image, $stock, $category, $brand, $details, $specifications, $status]);
         $success_msg[] = 'Product inserted successfully';
     } else {
         $warning_msg[] = 'Please rename your image or resolve other issues';
@@ -128,8 +131,22 @@ if (isset($_POST['publish'])) {
                             <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box">
                         </div>
                         <div class="input-field">
-                            <p>Available Colors <span>*</span></p>
-                            <input type="text" name="colors" maxlength="100" placeholder="Add available colors" required class="box">
+                            <p>Product Type <span>*</span></p>
+                            <select name="colors" required class="box">
+                                <option value="">Select Product Type</option>
+                                <option value="physical">Physical</option>
+                                <option value="digital">Digital</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-box">
+                        <div class="input-field">
+                            <p>Product Details <span>*</span></p>
+                            <textarea name="details" maxlength="1000" placeholder="Enter product details" required class="box"></textarea>
+                        </div>
+                        <div class="input-field">
+                            <p>Specifications <span>*</span></p>
+                            <textarea name="specifications" maxlength="1000" placeholder="Enter product specifications" required class="box"></textarea>
                         </div>
                     </div>
 

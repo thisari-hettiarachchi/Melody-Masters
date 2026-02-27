@@ -96,6 +96,15 @@ if (isset($_POST['delete'])) {
                         Brand: <?= htmlspecialchars($product['brand']); ?>
                     </div>
 
+                    <div class="product-description">
+                        <strong>Description:</strong><br>
+                        <?= nl2br(htmlspecialchars($product['details'] ?? 'No description.')); ?>
+                    </div>
+                    <div class="product-specifications" style="margin-top:1em;">
+                        <strong>Specifications:</strong><br>
+                        <?= nl2br(htmlspecialchars($product['specifications'] ?? 'No specifications.')); ?>
+                    </div>
+
                     <div class="flex-btn">
                         <a href="edit_product.php?id=<?= $product['product_id']; ?>" class="btn">Edit</a>
                         <button type="submit" name="delete" class="btn" onclick="return confirm('Delete this product?');">Delete</button>

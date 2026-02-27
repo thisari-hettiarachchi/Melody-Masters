@@ -97,57 +97,20 @@ if (isset($_GET['product_id'])) {
     <div class="detail">
         <p class="price">£<?= htmlspecialchars($fetch_products['price']); ?></p>
 
-        <!-- ✅ FIXED COLUMN -->
         <div class="name"><?= htmlspecialchars($fetch_products['product_name']); ?></div>
 
-        <p class="description">
-            <?= nl2br(htmlspecialchars($fetch_products['description'] ?? 'No description available.')); ?>
-        </p>
-
-        <div class="options-group">
-            <div class="size-group">
-                <label>Variant:</label>
-                <div class="size-options">
-                    <?php
-                        $size_list = !empty($fetch_products['sizes']) ? explode(",", $fetch_products['sizes']) : [];
-                        if (!empty($size_list)) {
-                            foreach ($size_list as $index => $size) {
-                                $size = trim($size);
-                                if ($size !== '') {
-                                    echo '
-                                        <input type="radio" name="size" id="size'.$index.'" value="'.$size.'" required>
-                                        <label for="size'.$index.'" class="size-box">'.$size.'</label>
-                                    ';
-                                }
-                            }
-                        } else {
-                            echo '<p>No variants available</p>';
-                        }
-                    ?>
-                </div>
-            </div>
-
-            <div class="color-group">
-                <label>Color:</label>
-                <div class="color-options">
-                    <?php
-                        $color_list = !empty($fetch_products['colors']) ? explode(",", $fetch_products['colors']) : [];
-                        if (!empty($color_list)) {
-                            foreach ($color_list as $i => $color) {
-                                $hex = trim($color);
-                                if ($hex !== '') {
-                                    echo '
-                                        <input type="radio" name="color" id="color'.$i.'" value="'.$hex.'" required>
-                                        <label for="color'.$i.'" class="color-circle" style="background-color: '.$hex.';"></label>
-                                    ';
-                                }
-                            }
-                        } else {
-                            echo '<p>No color options available</p>';
-                        }
-                    ?>
-                </div>
-            </div>
+        <div class="description-block">
+            <strong>Description:</strong><br>
+            <p><?= nl2br(htmlspecialchars($fetch_products['description'] ?? 'No description available.')); ?></p>
+        </div>
+        <div class="specifications-block" style="margin-top:1em;">
+            <strong>Specifications:</strong><br>
+            <p><?= nl2br(htmlspecialchars($fetch_products['specifications'] ?? 'No specifications available.')); ?></p>
+        </div>
+        <div class="product-meta" style="margin-top:1em;">
+            <strong>Brand:</strong> <?= htmlspecialchars($fetch_products['brand'] ?? 'N/A'); ?><br>
+            <strong>Type:</strong> <?= htmlspecialchars($fetch_products['product_type'] ?? 'N/A'); ?><br>
+            <strong>Category ID:</strong> <?= htmlspecialchars($fetch_products['category_id'] ?? 'N/A'); ?>
         </div>
     </div>
 

@@ -36,17 +36,23 @@ if (!$product) {
 if (isset($_POST['update'])) {
     $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
     $price = htmlspecialchars($_POST['price'], ENT_QUOTES, 'UTF-8');
-    $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
-    $brand = htmlspecialchars($_POST['brand'], ENT_QUOTES, 'UTF-8');
+    // Fetch categories and brands for dropdowns
+    $categories = $conn->query("SELECT category_id, category_name FROM categories ORDER BY category_name ASC")->fetchAll(PDO::FETCH_ASSOC);
+    $brands = $conn->query("SELECT DISTINCT brand FROM products WHERE brand IS NOT NULL AND brand != '' ORDER BY brand ASC")->fetchAll(PDO::FETCH_ASSOC);
+
+    $category = isset($_POST['category']) ? (int)$_POST['category'] : $product['category_id'];
+    $brand = isset($_POST['brand']) ? $_POST['brand'] : $product['brand'];
     $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
     $sizes = htmlspecialchars($_POST['sizes'], ENT_QUOTES, 'UTF-8');
+    $details = htmlspecialchars($_POST['details'], ENT_QUOTES, 'UTF-8');
+    $specifications = htmlspecialchars($_POST['specifications'], ENT_QUOTES, 'UTF-8');
     $status = htmlspecialchars($_POST['status'], ENT_QUOTES, 'UTF-8');
     $colors = htmlspecialchars($_POST['colors'], ENT_QUOTES, 'UTF-8');
 
     $update_product = $conn->prepare(
-        "UPDATE `products` SET product_name = ?, price = ?, category_id = ?, brand = ?, stock_quantity = ?, status = ?, specifications = ?, product_type = ? WHERE product_id = ?"
-    );        
-    $update_product->execute([$name, $price, $category, $brand, $stock, $status, $sizes, $colors, $product_id]);
+        "UPDATE `products` SET product_name = ?, price = ?, category_id = ?, brand = ?, stock_quantity = ?, status = ?, details = ?, specifications = ?, product_type = ? WHERE product_id = ?"
+    );
+    $update_product->execute([$name, $price, $category, $brand, $stock, $status, $details, $specifications, $colors, $product_id]);
 
     $old_image = $_POST['old_img'];
     $image = $_FILES['image']['name'];
@@ -172,22 +178,46 @@ if (isset($_POST['delete_image'])) {
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Product Category <span>*</span></p>
-                                <input type="text" name="category" value="<?= $product['category_id']; ?>" placeholder="Add product category" required class="box">
+                                <select name="category" required class="box">
+                                    <option value="">Select Category</option>
+                                    <?php foreach ($categories as $cat): ?>
+                                        <option value="<?= $cat['category_id']; ?>" <?= ($product['category_id'] == $cat['category_id']) ? 'selected' : '' ?>><?= htmlspecialchars($cat['category_name']); ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
                             <div class="input-field">
                                 <p>Product Brand <span>*</span></p>
-                                <input type="text" name="brand" value="<?= $product['brand']; ?>" placeholder="Add product brand" required class="box">
+                                <select name="brand" required class="box">
+                                    <option value="">Select Brand</option>
+                                    <?php foreach ($brands as $b): ?>
+                                        <option value="<?= htmlspecialchars($b['brand']); ?>" <?= ($product['brand'] == $b['brand']) ? 'selected' : '' ?>><?= htmlspecialchars($b['brand']); ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
                         </div>
 
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Available Sizes <span>*</span></p>
-                                <input type="text" name="sizes" value="<?= htmlspecialchars($product['specifications'] ?? ''); ?>" placeholder="Add available sizes" required class="box">
+                                <input type="text" name="sizes" value="<?= htmlspecialchars($product['sizes'] ?? ''); ?>" placeholder="Add available sizes" required class="box">
                             </div>
                             <div class="input-field">
-                                <p>Available Colors <span>*</span></p>
-                                <input type="text" name="colors" value="<?= htmlspecialchars($product['product_type'] ?? ''); ?>" placeholder="Add available colors" required class="box">
+                                <p>Product Type <span>*</span></p>
+                                <select name="colors" required class="box">
+                                    <option value="">Select Product Type</option>
+                                    <option value="physical" <?= ($product['product_type'] == 'physical') ? 'selected' : '' ?>>Physical</option>
+                                    <option value="digital" <?= ($product['product_type'] == 'digital') ? 'selected' : '' ?>>Digital</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-box">
+                            <div class="input-field">
+                                <p>Product Details <span>*</span></p>
+                                <textarea name="details" placeholder="Enter product details" required class="box"><?= htmlspecialchars($product['details'] ?? ''); ?></textarea>
+                            </div>
+                            <div class="input-field">
+                                <p>Specifications <span>*</span></p>
+                                <textarea name="specifications" placeholder="Enter product specifications" required class="box"><?= htmlspecialchars($product['specifications'] ?? ''); ?></textarea>
                             </div>
                         </div>
 
