@@ -12,7 +12,17 @@
         setcookie('user_id', '', time() - 3600, '/');
     }
 
-    /* Redirect to home page */
+    // Redirect based on role
+    if (isset($_SESSION['role'])) {
+        if ($_SESSION['role'] === 'admin') {
+            header('Location: ../auth/admin_login.php');
+            exit();
+        } elseif ($_SESSION['role'] === 'staff') {
+            header('Location: ../auth/staff_login.php');
+            exit();
+        }
+    }
+    // Default: user
     header('Location: ../home.php');
     exit();
 ?>

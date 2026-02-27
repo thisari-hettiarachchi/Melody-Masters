@@ -273,10 +273,46 @@
                     <div class="box">
                         <div class="input-field">
                             <p>Payment Method<span>*</span></p>
-                            <select name="method" class="input">
+                            <select name="method" class="input" id="payment-method-select" onchange="toggleCardFields()">
                                 <option value="cash on delivery">Cash On Delivery</option>
                                 <option value="credit or debit card">Credit or Debit Card</option>
                             </select>
+                                            <!-- Credit Card Fields (hidden by default) -->
+                                            <div class="box" id="card-fields" style="display: none;">
+                                                <div style="display: flex; gap: 16px;">
+                                                    <div class="input-field" style="flex: 1;">
+                                                        <p>Card Number</p>
+                                                        <input type="text" name="card_number" id="card_number" maxlength="10" pattern="[0-9]{10}" placeholder="1234567890" class="input" inputmode="numeric">
+                                                    </div>
+                                                    <div class="input-field" style="flex: 1;">
+                                                        <p>Expiry Date</p>
+                                                        <div style="display: flex; gap: 8px;">
+                                                            <select name="card_expiry_month" id="card_expiry_month" class="input" required>
+                                                                <option value="">MM</option>
+                                                                <?php for ($m = 1; $m <= 12; $m++): ?>
+                                                                    <option value="<?= sprintf('%02d', $m); ?>"><?= sprintf('%02d', $m); ?></option>
+                                                                <?php endfor; ?>
+                                                            </select>
+                                                            <select name="card_expiry_year" id="card_expiry_year" class="input" required>
+                                                                <option value="">YY</option>
+                                                                <?php $year = (int)date('y'); for ($y = $year; $y <= $year + 15; $y++): ?>
+                                                                    <option value="<?= sprintf('%02d', $y); ?>"><?= sprintf('%02d', $y); ?></option>
+                                                                <?php endfor; ?>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div style="display: flex; gap: 16px; margin-top: 8px;">
+                                                    <div class="input-field" style="flex: 1;">
+                                                        <p>CVV</p>
+                                                        <input type="password" name="card_cvv" id="card_cvv" maxlength="4" pattern="[0-9]{3,4}" placeholder="CVV" class="input">
+                                                    </div>
+                                                    <div class="input-field" style="flex: 1;">
+                                                        <p>Name on Card</p>
+                                                        <input type="text" name="card_name" id="card_name" maxlength="50" placeholder="Name as on Card" class="input">
+                                                    </div>
+                                                </div>
+                                            </div>
                         </div>
                     </div>
                     <div class="box">
@@ -395,6 +431,31 @@
         </div>
     </div>
 
+
+    <script>
+    function toggleCardFields() {
+        var method = document.getElementById('payment-method-select').value;
+        var cardFields = document.getElementById('card-fields');
+        if (method === 'credit or debit card') {
+            cardFields.style.display = 'block';
+            document.getElementById('card_number').required = true;
+            document.getElementById('card_expiry_month').required = true;
+            document.getElementById('card_expiry_year').required = true;
+            document.getElementById('card_cvv').required = true;
+            document.getElementById('card_name').required = true;
+        } else {
+            cardFields.style.display = 'none';
+            document.getElementById('card_number').required = false;
+            document.getElementById('card_expiry_month').required = false;
+            document.getElementById('card_expiry_year').required = false;
+            document.getElementById('card_cvv').required = false;
+            document.getElementById('card_name').required = false;
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        toggleCardFields();
+    });
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
     <script src="assets/js/user.js"></script>
 

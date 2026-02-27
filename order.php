@@ -9,9 +9,17 @@ $info_msg = [];
 
 $user_id = ''; 
 
-if (isset($_COOKIE['email'])) {
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (isset($_SESSION['email'])) {
+    $email = $_SESSION['email'];
+} elseif (isset($_COOKIE['email'])) {
     $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
-
+} else {
+    $email = '';
+}
+if (!empty($email)) {
     $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
     $query->execute([$email]);
     if ($query->rowCount() > 0) {

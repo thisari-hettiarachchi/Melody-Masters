@@ -75,7 +75,7 @@
 
                 <div class="flex-btn">
                     <a href="profile.php" class="btn">View Profile</a>
-                    <a href="components/user_logout.php"
+                    <a href="auth/logout.php"
                        onclick="return confirm('Logout from this website?');"
                        class="btn">
                         Logout
