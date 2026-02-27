@@ -5,13 +5,13 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+if (!isset($_SESSION['staff_email']) || !isset($_SESSION['staff_role']) || $_SESSION['staff_role'] !== 'staff') {
     header('Location: ../auth/staff_login.php');
     exit();
 }
 
-$email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
+$email = $_SESSION['staff_email'];
+$stmt = $conn->prepare("SELECT * FROM staff WHERE email = ?");
 $stmt->execute([$email]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -20,7 +20,7 @@ if (!$staff) {
     exit();
 }
 
-$staff_id = $staff['user_id'];
+$staff_id = $staff['staff_id'];
 
 // Handle profile update
 if (isset($_POST['submit'])) {
@@ -39,9 +39,9 @@ if (isset($_POST['submit'])) {
     $cpass = filter_var($_POST['cpass'], FILTER_SANITIZE_STRING);
 
     // Update basic info
-    $update_profile = $conn->prepare("UPDATE users SET username = ?, first_name = ?, last_name = ?, 
+    $update_profile = $conn->prepare("UPDATE staff SET username = ?, first_name = ?, last_name = ?, 
                                        phone = ?, address_line1 = ?, address_line2 = ?, city = ?, 
-                                       postal_code = ?, country = ? WHERE user_id = ?");
+                                       postal_code = ?, country = ? WHERE staff_id = ?");
     $update_profile->execute([$username, $first_name, $last_name, $phone, $address_line1, 
                                $address_line2, $city, $postal_code, $country, $staff_id]);
     
@@ -52,7 +52,7 @@ if (isset($_POST['submit'])) {
         if ($old_pass === $staff['password_hash']) {
             if ($new_pass === $cpass) {
                 $hashed_pass = password_hash($new_pass, PASSWORD_DEFAULT);
-                $update_pass = $conn->prepare("UPDATE users SET password_hash = ? WHERE user_id = ?");
+                $update_pass = $conn->prepare("UPDATE staff SET password_hash = ? WHERE staff_id = ?");
                 $update_pass->execute([$hashed_pass, $staff_id]);
                 $success_msg[] = "Password updated successfully!";
             } else {

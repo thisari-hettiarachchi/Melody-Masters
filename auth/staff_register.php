@@ -4,7 +4,6 @@ include '../config/connect.php';
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username   = filter_var($_POST['username'] ?? '', FILTER_SANITIZE_STRING);
     $first_name = filter_var($_POST['first_name'] ?? '', FILTER_SANITIZE_STRING);
     $last_name  = filter_var($_POST['last_name'] ?? '', FILTER_SANITIZE_STRING);
     $email      = filter_var($_POST['email'] ?? '', FILTER_SANITIZE_EMAIL);
@@ -15,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $warning_msg = [];
     $success_msg = [];
 
-    if (!$username || !$first_name || !$last_name || !$email || !$pass || !$cpass) {
+    if (!$first_name || !$last_name || !$email || !$pass || !$cpass) {
         $warning_msg[] = 'Please fill all required fields.';
     } else {
         $stmt = $conn->prepare('SELECT 1 FROM staff WHERE email = ?');
@@ -26,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $warning_msg[] = 'Passwords do not match.';
         } else {
             $hashed = password_hash($pass, PASSWORD_DEFAULT);
-            $ins = $conn->prepare("INSERT INTO staff (username, email, password_hash, first_name, last_name) VALUES (?, ?, ?, ?, ?)");
-            $ins->execute([$username, $email, $hashed, $first_name, $last_name]);
+            $ins = $conn->prepare("INSERT INTO staff (email, password_hash, first_name, last_name) VALUES (?, ?, ?, ?)");
+            $ins->execute([$email, $hashed, $first_name, $last_name]);
             $success_msg[] = 'Staff registered successfully. You can log in now.';
         }
     }
@@ -50,10 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <h3>Register Staff</h3>
             <div class="flex">
                 <div class="col">
-                    <div class="input-field">
-                        <p>Username <span>*</span></p>
-                        <input type="text" name="username" placeholder="Enter username" maxlength="50" required class="box">
-                    </div>
                     <div class="input-field">
                         <p>First Name <span>*</span></p>
                         <input type="text" name="first_name" placeholder="Enter first name" maxlength="50" required class="box">

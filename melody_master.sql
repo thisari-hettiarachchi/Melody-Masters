@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 27, 2026 at 06:46 PM
+-- Generation Time: Feb 27, 2026 at 08:43 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -35,6 +35,13 @@ CREATE TABLE `admins` (
   `last_name` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admins`
+--
+
+INSERT INTO `admins` (`admin_id`, `email`, `password_hash`, `first_name`, `last_name`, `created_at`) VALUES
+(1, 'admin@melodymaster.com', '$2y$10$JZPUWuvPYtDAJ3/nRewzQuYCKnRe8opoThchMUo0nD2U/71Qmcbsy', 'admin', '', '2026-02-27 17:49:30');
 
 -- --------------------------------------------------------
 
@@ -107,13 +114,6 @@ CREATE TABLE `digital_products` (
   `file_format` varchar(20) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `digital_products`
---
-
-INSERT INTO `digital_products` (`digital_product_id`, `product_id`, `file_path`, `file_size_mb`, `download_limit`, `file_format`, `created_at`) VALUES
-(1, 6, '/downloads/piano_method_book.pdf', 5.20, 5, 'PDF', '2026-01-17 19:09:51');
 
 -- --------------------------------------------------------
 
@@ -190,7 +190,7 @@ CREATE TABLE `orders` (
 
 INSERT INTO `orders` (`order_id`, `user_id`, `order_date`, `total_amount`, `shipping_cost`, `is_free_shipping`, `order_status`, `shipping_address_line1`, `shipping_address_line2`, `shipping_city`, `shipping_postal_code`, `shipping_country`, `tracking_number`, `payment_method`, `payment_status`, `updated_at`) VALUES
 (1, 2, '2026-02-23 19:58:35', 1799.98, 0.00, 0, 'delivered', 'mmmm', NULL, 'mm', '10', 'United Kingdom', '', 'cash on delivery', 'completed', '2026-02-27 16:28:23'),
-(2, 2, '2026-02-27 15:51:55', 299.99, 0.00, 0, 'cancelled', 'test', NULL, 'test', '123', 'United Kingdom', NULL, 'credit or debit card', 'completed', '2026-02-27 16:15:43'),
+(2, 2, '2026-02-27 15:51:55', 299.99, 0.00, 0, 'cancelled', 'test', NULL, 'test', '123', 'United Kingdom', NULL, 'credit or debit card', '', '2026-02-27 18:11:09'),
 (3, 2, '2026-02-27 16:35:24', 1899.99, 0.00, 0, 'delivered', 'test', NULL, 'test', '123', 'United Kingdom', '', 'cash on delivery', 'completed', '2026-02-27 16:40:30');
 
 -- --------------------------------------------------------
@@ -261,10 +261,9 @@ CREATE TABLE `products` (
 INSERT INTO `products` (`product_id`, `category_id`, `product_name`, `brand`, `description`, `specifications`, `price`, `stock_quantity`, `product_type`, `image_url`, `featured`, `created_at`, `updated_at`, `status`) VALUES
 (1, 8, 'Classical Acoustic Guitar', 'Yamaha', 'Perfect for beginners and intermediate players', 'Spruce top, mahogany back and sides, 650mm scale', 299.99, 15, 'physical', '2.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:33:24', 'active'),
 (2, 9, 'Professional Electric Guitar', 'Fender', 'Stratocaster-style electric guitar', 'Alder body, maple neck, 3 single-coil pickups', 899.99, 8, 'physical', '4.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:33:09', 'active'),
-(3, 11, 'Stage Digital Piano', 'Roland', '88-key weighted digital piano', 'Hammer action keys, 256-note polyphony, built-in speakers', 1299.99, 5, 'physical', '3.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:32:58', 'active'),
+(3, 11, 'Stage Digital Piano', 'Roland', '88-key weighted digital piano', 'Hammer action keys, 256-note polyphony, built-in speakers', 1299.99, 7, 'physical', '3.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 18:11:58', 'active'),
 (4, 12, 'Analog Synthesizer', 'Moog', 'Classic analog synthesizer', '2 oscillators, 24dB ladder filter, sequencer', 1899.99, 10, 'digital', '1.jpg', 0, '2026-01-17 19:09:51', '2026-02-27 16:34:41', 'active'),
-(5, 13, '5-Piece Drum Kit', 'Pearl', 'Complete acoustic drum set', 'Birch shells, hardware included, cymbals sold separately', 99.99, 6, 'physical', 'drum.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:30:01', 'active'),
-(6, 7, 'Beginner Piano ', 'Hal Leonard', 'Digital sheet music collection for piano', 'PDF format, 50 pages, includes exercises', 19.99, 999, 'digital', 'images.jpg', 0, '2026-01-17 19:09:51', '2026-01-24 21:43:34', 'inactive');
+(5, 13, '5-Piece Drum Kit', 'Pearl', 'Complete acoustic drum set', 'Birch shells, hardware included, cymbals sold separately', 99.99, 6, 'physical', 'drum.jpg', 1, '2026-01-17 19:09:51', '2026-02-27 16:30:01', 'active');
 
 -- --------------------------------------------------------
 
@@ -295,6 +294,13 @@ CREATE TABLE `staff` (
   `last_name` varchar(50) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `staff`
+--
+
+INSERT INTO `staff` (`staff_id`, `email`, `password_hash`, `first_name`, `last_name`, `created_at`) VALUES
+(4, 'teststaff@gmail.com', '$2y$10$Vo2V6jPJ/VczOMpraaDrCOst49W/rZVdztMdkPj0DJ9hSH7xvCHZ2', 'test', 'staff', '2026-02-27 19:29:47');
 
 -- --------------------------------------------------------
 
@@ -471,7 +477,7 @@ ALTER TABLE `wishlist`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `cart`
@@ -543,13 +549,13 @@ ALTER TABLE `reviews`
 -- AUTO_INCREMENT for table `staff`
 --
 ALTER TABLE `staff`
-  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `staff_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `wishlist`

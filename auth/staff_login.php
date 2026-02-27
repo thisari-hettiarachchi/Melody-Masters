@@ -1,47 +1,42 @@
 <?php 
 include '../config/connect.php';
-
 session_start();
+
+$error_msg = [];
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = isset($_POST['email']) ? trim($_POST['email']) : '';
     $pass = isset($_POST['pass']) ? trim($_POST['pass']) : '';
-    $error_msg = [];
-    $warning_msg = [];
 
     if (empty($email) || empty($pass)) {
         $error_msg[] = "Please fill both email and password.";
     } else {
-        // Query staff table
-        $sql = "SELECT staff_id, username, email, password_hash, first_name, last_name FROM staff WHERE email = :email";
+        $sql = "SELECT staff_id, email, password_hash, first_name, last_name FROM staff WHERE email = :email";
         $stmt = $conn->prepare($sql);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            // Verify password
-            if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
+            if (password_verify($pass, $row['password_hash'])) {
                 session_regenerate_id(true); // Prevent session fixation
                 $_SESSION['staff_email'] = $row['email'];
                 $_SESSION['staff_id'] = $row['staff_id'];
-                $_SESSION['staff_username'] = $row['username'];
                 $_SESSION['staff_role'] = 'staff';
                 setcookie('staff_email', $row['email'], time() + (86400 * 30), "/");
                 setcookie('staff_id', $row['staff_id'], time() + (86400 * 30), "/");
-                setcookie('staff_username', $row['username'], time() + (86400 * 30), "/");
+                session_write_close();
                 header("Location: ../staff/dashboard.php");
                 exit();
             } else {
                 $error_msg[] = "Invalid password. Please try again.";
             }
         } else {
-            $warning_msg[] = "Staff account not found.";
+            $error_msg[] = "Staff account not found.";
         }
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -55,6 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 
 <body>
+    <?php
+    if (!empty($error_msg)) {
+        echo '<div style="background:#fdd;color:#900;padding:10px;margin:10px 0;text-align:center;font-weight:bold;">'.implode('<br>', $error_msg).'</div>';
+    }
+    ?>
     <div class="form-container">
         <form action="" method="post" enctype="multipart/form-data" class="login">
             <h3>Staff Login</h3>

@@ -4,24 +4,23 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+if (!isset($_SESSION['staff_email']) || !isset($_SESSION['staff_role']) || $_SESSION['staff_role'] !== 'staff') {
     header('Location: ../auth/staff_login.php');
     exit();
 }
 
-$email = $_SESSION['email'];
+$email = $_SESSION['staff_email'];
+$stmt = $conn->prepare("SELECT * FROM staff WHERE email = ?");
+$stmt->execute([$email]);
+$staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
-$select_staff = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND role = 'staff' LIMIT 1");
-$select_staff->execute([$email]);
-$fetch_staff = $select_staff->fetch(PDO::FETCH_ASSOC);
-
-if (!$fetch_staff) {
+if (!$staff) {
     header('Location: ../auth/staff_login.php');  
     exit();
 }
 
-$staff_id = $fetch_staff['user_id'];
-$prev_pass = $fetch_staff['password_hash'];
+$staff_id = $staff['staff_id'];
+$prev_pass = $staff['password_hash'];
 $prev_image = null;
 
 if (isset($_POST['submit'])) {
@@ -36,20 +35,20 @@ if (isset($_POST['submit'])) {
         $parts = explode(' ', $name, 2);
         $first = $parts[0] ?? '';
         $last = $parts[1] ?? '';
-        $update_name = $conn->prepare("UPDATE `users` SET first_name = ?, last_name = ? WHERE user_id = ?");
+        $update_name = $conn->prepare("UPDATE `staff` SET first_name = ?, last_name = ? WHERE staff_id = ?");
         $update_name->execute([$first, $last, $staff_id]);
         $success_msg[] = 'Name Updated Successfully';
     }
 
     // Update email
     if (!empty($email_input)) {
-        $select_email = $conn->prepare("SELECT * FROM `users` WHERE email = ? AND user_id != ?");
+        $select_email = $conn->prepare("SELECT * FROM `staff` WHERE email = ? AND staff_id != ?");
         $select_email->execute([$email_input, $staff_id]);
 
         if ($select_email->rowCount() > 0) {
             $warning_msg[] = 'Email Already Exist';
         } else {
-            $update_email = $conn->prepare("UPDATE `users` SET email = ? WHERE user_id = ?");
+            $update_email = $conn->prepare("UPDATE `staff` SET email = ? WHERE staff_id = ?");
             $update_email->execute([$email_input, $staff_id]);
             $success_msg[] = 'Email Updated Successfully';
         }
@@ -68,7 +67,7 @@ if (isset($_POST['submit'])) {
         } else {
             if (!empty($new_pass)) {
                 $hashed_pass = password_hash($new_pass, PASSWORD_DEFAULT);
-                $update_pass = $conn->prepare("UPDATE `users` SET password_hash = ? WHERE user_id = ?");
+                $update_pass = $conn->prepare("UPDATE `staff` SET password_hash = ? WHERE staff_id = ?");
                 $update_pass->execute([$hashed_pass, $staff_id]);
                 $success_msg[] = 'Password Updated Successfully';
             } else {
@@ -108,11 +107,11 @@ if (isset($_POST['submit'])) {
                         <div class="col">
                             <div class="input-field">
                                 <p>Your Name<span>*</span></p>
-                                <input type="text" name="name" placeholder="<?= $fetch_staff['first_name']; ?> <?= $fetch_staff['last_name']; ?>" class="box">
+                                <input type="text" name="name" placeholder="<?= $staff['first_name']; ?> <?= $staff['last_name']; ?>" class="box">
                             </div>
                             <div class="input-field">
                                 <p>Your Email<span>*</span></p>
-                                <input type="text" name="email" placeholder="<?= $fetch_staff['email']; ?>" class="box">
+                                <input type="text" name="email" placeholder="<?= $staff['email']; ?>" class="box">
                             </div>
                             <div class="input-field">
                                 <p>Profile Picture<span>*</span></p>

@@ -5,13 +5,11 @@ session_start();
 
 $fetch_profile = null;
 
-if (isset($_SESSION['email'])) {
-    $email = $_SESSION['email']; 
-
-    // Fetch staff profile
-    $select_profile = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
+if (isset($_SESSION['staff_email'])) {
+    $email = $_SESSION['staff_email']; 
+    // Fetch staff profile from staff table
+    $select_profile = $conn->prepare("SELECT * FROM staff WHERE email = ?");
     $select_profile->execute([$email]);
-
     if ($select_profile->rowCount() > 0) {
         $fetch_profile = $select_profile->fetch(PDO::FETCH_ASSOC);
     }
@@ -55,10 +53,10 @@ if (isset($_SESSION['email'])) {
         <h5>Menu</h5>
         <div class="navbar">
             <ul>
-                <li><a href="dashboard.php"><i class="bx bxs-home-smile"></i>Dashboard</a></li>
-                <li><a href="manage_products.php"><i class="bx bxs-shopping-bags"></i>Manage Products</a></li>
-                <li><a href="manage_orders.php"><i class="bx bxs-food-menu"></i>Manage Orders</a></li>
-                <li><a href="profile.php"><i class="bx bxs-user-detail"></i>My Profile</a></li>
+                <li><a href="dashboard.php" class="dashboard-btn"><i class="bx bxs-home-smile"></i>Dashboard</a></li>
+                <li><a href="manage_products.php" class="dashboard-btn"><i class="bx bxs-shopping-bags"></i>Manage Products</a></li>
+                <li><a href="manage_orders.php" class="dashboard-btn"><i class="bx bxs-food-menu"></i>Manage Orders</a></li>
+                <li><a href="profile.php" class="dashboard-btn"><i class="bx bxs-user-detail"></i>My Profile</a></li>
                 <li><a href="../auth/logout.php" onclick="return confirm('Logout from this website?');"><i class="bx bx-log-out"></i>Logout</a></li>
             </ul>
         </div>
@@ -71,3 +69,5 @@ if (isset($_SESSION['email'])) {
         </div>
     </div>
 </div>
+
+

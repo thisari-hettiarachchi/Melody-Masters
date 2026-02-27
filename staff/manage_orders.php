@@ -5,20 +5,25 @@ session_start();
 error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 ini_set('display_errors', '1');
 
-if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+if (!isset($_SESSION['staff_email']) || !isset($_SESSION['staff_role']) || $_SESSION['staff_role'] !== 'staff') {
     header('Location: ../auth/staff_login.php');
     exit();
 }
 
-$email = $_SESSION['email'];
-$stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
+$email = $_SESSION['staff_email'];
+$stmt = $conn->prepare("SELECT * FROM staff WHERE email = ?");
 $stmt->execute([$email]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$staff) {
+    // Staff not found, force logout
+    session_unset();
+    session_destroy();
     header('Location: ../auth/staff_login.php');
     exit();
 }
+
+$staff_id = $staff['staff_id'];
 
 // Handle order status update
 if (isset($_POST['update_order'])) {

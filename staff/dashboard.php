@@ -5,13 +5,14 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    if (!isset($_SESSION['email']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'staff') {
+    // Use correct session variables and staff table
+    if (!isset($_SESSION['staff_email']) || !isset($_SESSION['staff_role']) || $_SESSION['staff_role'] !== 'staff') {
         header('Location: ../auth/staff_login.php');
         exit();
     }
 
-    $email = $_SESSION['email'];
-    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ? AND role = 'staff'");
+    $email = $_SESSION['staff_email'];
+    $stmt = $conn->prepare("SELECT * FROM staff WHERE email = ?");
     $stmt->execute([$email]);
     $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -20,7 +21,7 @@
         exit();
     }
 
-    $staff_id = $staff['user_id'];
+    $staff_id = $staff['staff_id'];
     $staff_name = $staff['first_name'] . ' ' . $staff['last_name'];
 
     // Get statistics
