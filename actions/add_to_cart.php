@@ -51,24 +51,27 @@ if (isset($_POST['add_to_cart'])) {
         $max_cart_items->execute([$user_id]);
 
         if ($verify_cart->rowCount() > 0) {
-            $warning_msg[] = 'Product already exists in your cart';
-
+            $_SESSION['warning_msg'][] = 'Product already exists in your cart';
+            header('Location: ' . $_SERVER['REQUEST_URI']);
+            exit();
         } elseif ($max_cart_items->rowCount() >= 20) {
-            $warning_msg[] = 'Cart is full!';
-
+            $_SESSION['warning_msg'][] = 'Cart is full!';
+            header('Location: ' . $_SERVER['REQUEST_URI']);
+            exit();
         } else {
-
             // Insert into cart (DB-aligned)
             $insert_cart = $conn->prepare(
                 "INSERT INTO cart (user_id, product_id, quantity) VALUES (?, ?, ?)"
             );
             $insert_cart->execute([$user_id, $product_id, $qty]);
-
-            $success_msg[] = 'Product added to cart successfully';
+            $_SESSION['success_msg'][] = 'Product added to cart successfully';
+            header('Location: ' . $_SERVER['REQUEST_URI']);
+            exit();
         }
-
     } else {
-        $warning_msg[] = 'Please login to add items to your cart';
+        $_SESSION['warning_msg'][] = 'Please login to add items to your cart';
+        header('Location: ' . $_SERVER['REQUEST_URI']);
+        exit();
     }
 }
 ?>

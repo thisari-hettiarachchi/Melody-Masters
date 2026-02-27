@@ -40,13 +40,17 @@
             $product_id = filter_var($_POST['product_id'], FILTER_SANITIZE_NUMBER_INT);
 
             if (empty($product_id)) {
-                $error_msg[] = 'Invalid product ID';
+                $_SESSION['error_msg'][] = 'Invalid product ID';
+                header('Location: ' . $_SERVER['REQUEST_URI']);
+                exit();
             } else {
                 $verify_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ? AND product_id = ?");
                 $verify_wishlist->execute([$user_id, $product_id]);
 
                 if ($verify_wishlist->rowCount() > 0) {
-                    $warning_msg[] = 'Product already exists in your wishlist';
+                    $_SESSION['warning_msg'][] = 'Product already exists in your wishlist';
+                    header('Location: ' . $_SERVER['REQUEST_URI']);
+                    exit();
                 } else {
                     // Ensure product exists
                     $select_product = $conn->prepare("SELECT product_id FROM `products` WHERE product_id = ? LIMIT 1");
@@ -56,14 +60,20 @@
                     if ($product_exists) {
                         $insert_wishlist = $conn->prepare("INSERT INTO `wishlist` (user_id, product_id) VALUES (?, ?)");
                         $insert_wishlist->execute([$user_id, $product_id]);
-                        $success_msg[] = 'Product added to wishlist successfully';
+                        $_SESSION['success_msg'][] = 'Product added to wishlist successfully';
+                        header('Location: ' . $_SERVER['REQUEST_URI']);
+                        exit();
                     } else {
-                        $warning_msg[] = 'Product not found!';
+                        $_SESSION['warning_msg'][] = 'Product not found!';
+                        header('Location: ' . $_SERVER['REQUEST_URI']);
+                        exit();
                     }
                 }
             }
         } else {
-            $warning_msg[] = 'Please login to add items to your wishlist';
+            $_SESSION['warning_msg'][] = 'Please login to add items to your wishlist';
+            header('Location: ' . $_SERVER['REQUEST_URI']);
+            exit();
         }
     }
 ?>

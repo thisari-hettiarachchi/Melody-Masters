@@ -1,4 +1,7 @@
-<?php 
+<?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     include 'config/connect.php';
 
     if (isset($_COOKIE['user_id'])) {
@@ -6,11 +9,6 @@
     } else {
         $user_id = '';
     }
-
-    $success_msg = [];
-    $warning_msg = [];
-    $error_msg = [];
-    $info_msg = [];
 
     include 'actions/add_to_wishlist.php';
     include 'actions/add_to_cart.php';

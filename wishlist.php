@@ -1,11 +1,11 @@
 <?php 
     include __DIR__ . '/config/connect.php';
 
-    $user_id = ''; 
-    $success_msg = [];
-    $warning_msg = [];
-    $error_msg = [];
-    $info_msg = [];
+
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    $user_id = '';
 
     if (isset($_COOKIE['email'])) {
         $email = $_COOKIE['email'];
@@ -24,23 +24,25 @@
         if (isset($_POST['wishlist_id']) && !empty($_POST['wishlist_id'])) {
             $wishlist_id = $_POST['wishlist_id'];
             $wishlist_id = filter_var($wishlist_id, FILTER_SANITIZE_NUMBER_INT);
-    
+
             $verify_delete = $conn->prepare("SELECT * FROM `wishlist` WHERE wishlist_id = ? AND user_id = ?");
             $verify_delete->execute([$wishlist_id, $user_id]);
-    
+
             if ($verify_delete->rowCount() > 0) {
                 $delete_wishlist = $conn->prepare("DELETE FROM `wishlist` WHERE wishlist_id = ?");
                 if ($delete_wishlist->execute([$wishlist_id])) {
-                    $success_msg[] = 'Item Removed from Wishlist Successfully';
+                    $_SESSION['success_msg'][] = 'Item Removed from Wishlist Successfully';
                 } else {
-                    $warning_msg[] = 'Failed to Remove Item. Try again.';
+                    $_SESSION['warning_msg'][] = 'Failed to Remove Item. Try again.';
                 }
             } else {
-                $warning_msg[] = 'Item Already Removed or Not Found';
+                $_SESSION['warning_msg'][] = 'Item Already Removed or Not Found';
             }
         } else {
-            $warning_msg[] = 'Invalid item ID';
+            $_SESSION['warning_msg'][] = 'Invalid item ID';
         }
+        header('Location: ' . $_SERVER['REQUEST_URI']);
+        exit();
     }
 ?>
 <!DOCTYPE html>

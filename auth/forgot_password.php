@@ -17,48 +17,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error_msg[] = "Please enter a valid email address.";
     } else {
-        // Check if email exists
         $stmt = $conn->prepare("SELECT user_id, first_name FROM users WHERE email = ?");
         $stmt->execute([$email]);
         
         if ($stmt->rowCount() > 0) {
             $user = $stmt->fetch(PDO::FETCH_ASSOC);
             
-            // Generate a secure token
             $token = bin2hex(random_bytes(32));
             
-            // Delete any existing tokens for this email
             $delete = $conn->prepare("DELETE FROM password_resets WHERE email = ?");
             $delete->execute([$email]);
             
-            // Insert new token - use MySQL's NOW() and DATE_ADD for consistency
             $insert = $conn->prepare("INSERT INTO password_resets (email, token, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 1 HOUR))");
             $insert->execute([$email, $token]);
             
-            // In production, you would send an email here
-            // For now, we'll display the reset link
             $reset_link = "reset_password.php?token=" . $token;
             
             $success_msg[] = "Password reset link has been generated!";
             $success_msg[] = "Reset link (valid for 1 hour): <a href='$reset_link'>Click here to reset password</a>";
             
-            // Uncomment below for production email sending:
-            /*
-            $to = $email;
-            $subject = "Melody Master - Password Reset";
-            $message = "Hi " . $user['first_name'] . ",\n\n";
-            $message .= "You requested a password reset. Click the link below to reset your password:\n\n";
-            $message .= "http://yoursite.com/auth/reset_password.php?token=" . $token . "\n\n";
-            $message .= "This link expires in 1 hour.\n\n";
-            $message .= "If you didn't request this, please ignore this email.\n\n";
-            $message .= "Best regards,\nMelody Master Team";
-            $headers = "From: noreply@melodymaster.com";
-            
-            mail($to, $subject, $message, $headers);
-            $success_msg[] = "Password reset link has been sent to your email!";
-            */
         } else {
-            // Don't reveal if email exists or not for security
             $success_msg[] = "If an account with that email exists, a password reset link will be sent.";
         }
     }

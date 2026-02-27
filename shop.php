@@ -1,10 +1,10 @@
-<?php 
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include __DIR__ . '/config/connect.php';
 
-$user_id = ''; 
-$success_msg = [];
-$warning_msg = [];
-$error_msg = [];
+$user_id = '';
 
 if (isset($_COOKIE['email'])) {
     $email = $_COOKIE['email'];
