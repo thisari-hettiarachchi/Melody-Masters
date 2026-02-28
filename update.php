@@ -109,6 +109,74 @@ if (isset($_POST['submit'])) {
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
+
+    <style>
+        .main-container {
+            display: block;
+        }
+
+        .form-container {
+            padding: 2rem 1rem;
+        }
+
+        .form-container .register {
+            width: 100%;
+            max-width: 58rem;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 900px) {
+            .form-container .register {
+                max-width: 95vw;
+                padding: 2rem 1.5rem;
+            }
+
+            .form-container form .flex {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .form-container .register {
+                max-width: 100%;
+                padding: 1.5rem 1rem;
+            }
+
+            .form-container form .flex {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-container form .flex .col {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            .form-container form .btn {
+                font-size: 1rem;
+                padding: 0.9rem 1.5rem;
+            }
+
+            .form-container .heading h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .form-container {
+                padding: 1rem 0.5rem;
+            }
+
+            .form-container .register {
+                padding: 1rem 0.75rem;
+            }
+
+            .form-container form .box {
+                font-size: 1rem;
+                padding: 0.9rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
