@@ -1,41 +1,83 @@
-<?php 
-    include 'config/connect.php';
+<?php
+ob_start();
+include 'config/connect.php';
 
-    $user_id = ''; 
+$user_id = '';
 
-    // Initialize message arrays for alerts
-    $success_msg = [];
-    $warning_msg = [];
-    $error_msg = [];
-    $info_msg = [];
+// Initialize message arrays for alerts
+$success_msg = [];
+$warning_msg = [];
+$error_msg = [];
+$info_msg = [];
 
-    // Check for user_id cookie first (like home.php)
-    if (isset($_COOKIE['user_id'])) {
-        $user_id = $_COOKIE['user_id'];
-    } else {
-        // Fallback to session/cookie email lookup
-        if (isset($_SESSION['email'])) {
-            $email = $_SESSION['email'];
-            $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-            $query->execute([$email]);
-            if ($query->rowCount() > 0) {
-                $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-                $user_id = $fetch_user['user_id'];
-            }
-        } elseif (isset($_COOKIE['email'])) {
-            $email = $_COOKIE['email'];
-            $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-            $query->execute([$email]);
-            if ($query->rowCount() > 0) {
-                $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-                $user_id = $fetch_user['user_id'];
-            }
+// Check for user_id cookie first (like home.php)
+if (isset($_COOKIE['user_id'])) {
+    $user_id = $_COOKIE['user_id'];
+} else {
+    // Fallback to session/cookie email lookup
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email'];
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
+        }
+    } elseif (isset($_COOKIE['email'])) {
+        $email = $_COOKIE['email'];
+        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+        $query->execute([$email]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $user_id = $fetch_user['user_id'];
         }
     }
+}
 
-    $GLOBALS['user_id'] = $user_id;
-    include 'actions/add_to_wishlist.php';
-    include 'actions/add_to_cart.php';
+$GLOBALS['user_id'] = $user_id;
+include 'actions/add_to_wishlist.php';
+include 'actions/add_to_cart.php';
+
+// --- Review submission logic moved here ---
+if (isset($_GET['product_id'])) {
+    $product_id = $_GET['product_id'];
+    // Check if current user has purchased this product (for review eligibility)
+    $can_review = false;
+    $has_reviewed = false;
+    if (!empty($user_id)) {
+        $check_purchase = $conn->prepare("
+            SELECT o.order_id FROM orders o
+            JOIN order_items oi ON o.order_id = oi.order_id
+            WHERE o.user_id = ? AND oi.product_id = ? AND o.payment_status = 'completed'
+            LIMIT 1
+        ");
+        $check_purchase->execute([$user_id, $product_id]);
+        $can_review = $check_purchase->rowCount() > 0;
+
+        $check_reviewed = $conn->prepare("SELECT review_id FROM reviews WHERE user_id = ? AND product_id = ?");
+        $check_reviewed->execute([$user_id, $product_id]);
+        $has_reviewed = $check_reviewed->rowCount() > 0;
+    }
+    // Handle review submission BEFORE any output
+    if (isset($_POST['submit_review']) && $can_review && !$has_reviewed) {
+        $rating = filter_var($_POST['rating'], FILTER_VALIDATE_INT);
+        $review_text = htmlspecialchars(trim($_POST['review_text']), ENT_QUOTES, 'UTF-8');
+        if ($rating >= 1 && $rating <= 5) {
+            $insert_review = $conn->prepare("
+                INSERT INTO reviews (product_id, user_id, rating, review_text)
+                VALUES (?, ?, ?, ?)
+            ");
+            $insert_review->execute([$product_id, $user_id, $rating, $review_text]);
+            $success_msg[] = "Thank you for your review!";
+            // Redirect to avoid resubmission and show review
+            header("Location: view_page.php?product_id=" . $product_id . "&review_success=1");
+            exit();
+        } else {
+            $error_msg[] = "Please select a valid rating.";
+        }
+    }
+}
+// --- End review submission logic ---
 ?>
 
 <!DOCTYPE html>

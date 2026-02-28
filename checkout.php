@@ -1,17 +1,27 @@
 <?php 
     include 'config/connect.php';
 
-    $user_id = ''; 
-    
+
+    session_start();
+    $user_id = '';
     // Initialize message arrays for alerts
     $success_msg = [];
     $warning_msg = [];
     $error_msg = [];
     $info_msg = [];
 
-    if (isset($_COOKIE['email'])) {
+    // Check session first for user_id
+    if (isset($_SESSION['user_id'])) {
+        $user_id = $_SESSION['user_id'];
+        // Optionally fetch email for form autofill
+        $query = $conn->prepare("SELECT email FROM users WHERE user_id = ?");
+        $query->execute([$user_id]);
+        if ($query->rowCount() > 0) {
+            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+            $email = $fetch_user['email'];
+        }
+    } elseif (isset($_COOKIE['email'])) {
         $email = filter_var($_COOKIE['email'], FILTER_SANITIZE_EMAIL);
-
         $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
         $query->execute([$email]);
         if ($query->rowCount() > 0) {
