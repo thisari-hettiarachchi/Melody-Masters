@@ -7,8 +7,8 @@
     $fetch_profile = null;
     $user_id = '';
 
-    if (isset($_SESSION['user_email'])) {
-        $email = $_SESSION['user_email']; 
+    if (isset($_SESSION['email'])) {
+        $email = $_SESSION['email']; 
 
         $select_profile = $conn->prepare("SELECT * FROM users WHERE email = ?");
         $select_profile->execute([$email]);
@@ -48,6 +48,19 @@
                 $count_wishlist_item = $conn->prepare("SELECT * FROM wishlist WHERE user_id = ?");
                 $count_wishlist_item->execute([$user_id]);
                 $total_wishlist_items = $count_wishlist_item->rowCount();
+            ?>
+            <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var menuBtn = document.getElementById("menu-btn");
+                var navbar = document.querySelector(".navbar");
+                if (menuBtn && navbar) {
+                    menuBtn.addEventListener("click", function () {
+                        navbar.classList.toggle("active");
+                    });
+                }
+            });
+            </script>
+            <?php
             ?>
             <a href="wishlist.php">
                 <i class="bx bx-heart"></i>

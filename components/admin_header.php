@@ -24,6 +24,17 @@ if (isset($_SESSION['admin_email'])) {
         <div class="bx bxs-user" id="user-btn" style="cursor: pointer;"></div>
         <div class="toggle-btn"><i class="bx bx-menu"></i></div>
     </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toggleBtn = document.querySelector(".toggle-btn");
+            var navbar = document.querySelector(".navbar");
+            if (toggleBtn && navbar) {
+                toggleBtn.addEventListener("click", function () {
+                    navbar.classList.toggle("active");
+                });
+            }
+        });
+        </script>
 
     <div class="profile-detail">
         <?php if ($fetch_profile) { ?>

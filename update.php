@@ -134,10 +134,6 @@ if (isset($_POST['submit'])) {
                             <p>Email Address<span>*</span></p>
                             <input type="text" name="email" placeholder="<?= $fetch_users['email']; ?>" class="box">
                         </div>
-                        <div class="input-field">
-                            <p>Profile Picture<span>*</span></p>
-                            <input type="file" name="image" accept="image/*" class="box">
-                        </div>
                     </div>
                     <div class="col">
                         <div class="input-field">

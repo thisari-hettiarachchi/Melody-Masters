@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             // Check if password is hashed or plain text (for backward compatibility)
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 session_regenerate_id(true);
-                $_SESSION['user_email'] = $row['email'];
+                $_SESSION['email'] = $row['email'];
                 $_SESSION['user_id'] = $row['user_id'];
                 setcookie('user_email', $row['email'], time() + (86400 * 30), "/"); 
                 setcookie('user_id', $row['user_id'], time() + (86400 * 30), "/"); 
