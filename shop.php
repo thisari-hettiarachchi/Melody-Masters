@@ -6,9 +6,10 @@ include __DIR__ . '/config/connect.php';
 
 $user_id = '';
 
-if (isset($_COOKIE['email'])) {
+if (isset($_COOKIE['user_id'])) {
+    $user_id = $_COOKIE['user_id'];
+} else if (isset($_COOKIE['email'])) {
     $email = $_COOKIE['email'];
-
     $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
     $query->execute([$email]);
     if ($query->rowCount() > 0) {

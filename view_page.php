@@ -9,17 +9,31 @@
     $error_msg = [];
     $info_msg = [];
 
-    if (isset($_COOKIE['email'])) {
-        $email = $_COOKIE['email'];
-
-        $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
-        $query->execute([$email]);
-        if ($query->rowCount() > 0) {
-            $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
-            $user_id = $fetch_user['user_id'];
+    // Check for user_id cookie first (like home.php)
+    if (isset($_COOKIE['user_id'])) {
+        $user_id = $_COOKIE['user_id'];
+    } else {
+        // Fallback to session/cookie email lookup
+        if (isset($_SESSION['email'])) {
+            $email = $_SESSION['email'];
+            $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+            $query->execute([$email]);
+            if ($query->rowCount() > 0) {
+                $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+                $user_id = $fetch_user['user_id'];
+            }
+        } elseif (isset($_COOKIE['email'])) {
+            $email = $_COOKIE['email'];
+            $query = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
+            $query->execute([$email]);
+            if ($query->rowCount() > 0) {
+                $fetch_user = $query->fetch(PDO::FETCH_ASSOC);
+                $user_id = $fetch_user['user_id'];
+            }
         }
     }
 
+    $GLOBALS['user_id'] = $user_id;
     include 'actions/add_to_wishlist.php';
     include 'actions/add_to_cart.php';
 ?>
@@ -118,7 +132,7 @@ if (isset($_GET['product_id'])) {
         <input type="hidden" name="product_id" value="<?= htmlspecialchars($fetch_products['product_id']); ?>">
         <input type="hidden" name="qty" value="1">
 
-        <button type="submit" name="add_to_wishlst" class="btn">
+        <button type="submit" name="add_to_wishlist" class="btn">
             Add to Wishlist <i class="bx bx-heart"></i>
         </button>
 
@@ -224,34 +238,39 @@ if (isset($_GET['product_id'])) {
         </div>
     </div>
     
-    <!-- Review Form (only for verified purchasers who haven't reviewed) -->
-    <?php if ($can_review && !$has_reviewed): ?>
-        <div class="review-form-container">
-            <h3>Write a Review</h3>
-            <form action="" method="post" class="review-form">
-                <div class="rating-input">
-                    <p>Your Rating: <span class="required">*</span></p>
-                    <div class="star-rating">
-                        <?php for ($i = 5; $i >= 1; $i--): ?>
-                            <input type="radio" name="rating" value="<?= $i; ?>" id="star<?= $i; ?>" required>
-                            <label for="star<?= $i; ?>"><i class="bx bxs-star"></i></label>
-                        <?php endfor; ?>
+        <!-- Review Popup Trigger Button -->
+            <?php if ($can_review && !$has_reviewed): ?>
+                <button id="openReviewPopup" class="btn" style="margin-bottom:1em;">Write a Review</button>
+                <!-- Review Popup Modal -->
+                <div id="reviewPopup" class="review-popup-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;justify-content:center;align-items:center;">
+                    <div class="review-popup-content" style="background:#fff;padding:2em;border-radius:8px;max-width:400px;width:90%;position:relative;">
+                        <span id="closeReviewPopup" style="position:absolute;top:10px;right:15px;font-size:1.5em;cursor:pointer;">&times;</span>
+                        <h3 style="margin-top:0;">Write a Review</h3>
+                        <form action="" method="post" class="review-form">
+                            <div class="rating-input" style="margin-bottom:1em;">
+                                <p>Your Rating: <span class="required">*</span></p>
+                                <div class="star-rating">
+                                    <?php for ($i = 5; $i >= 1; $i--): ?>
+                                        <input type="radio" name="rating" value="<?= $i; ?>" id="popup-star<?= $i; ?>" required style="display:none;">
+                                        <label for="popup-star<?= $i; ?>" style="font-size:1.5em;cursor:pointer;"><i class="bx bxs-star"></i></label>
+                                    <?php endfor; ?>
+                                </div>
+                            </div>
+                            <div class="review-text-input" style="margin-bottom:1em;">
+                                <p>Your Review:</p>
+                                <textarea name="review_text" rows="4" placeholder="Share your experience with this product..." maxlength="1000" style="width:100%;"></textarea>
+                            </div>
+                            <button type="submit" name="submit_review" class="btn">Submit Review</button>
+                        </form>
                     </div>
                 </div>
-                <div class="review-text-input">
-                    <p>Your Review:</p>
-                    <textarea name="review_text" rows="4" placeholder="Share your experience with this product..." maxlength="1000"></textarea>
-                </div>
-                <button type="submit" name="submit_review" class="btn">Submit Review</button>
-            </form>
-        </div>
-    <?php elseif ($has_reviewed): ?>
-        <p class="review-notice"><i class="bx bx-check-circle"></i> You have already reviewed this product.</p>
-    <?php elseif (!empty($user_id) && !$can_review): ?>
-        <p class="review-notice"><i class="bx bx-info-circle"></i> Purchase this product to leave a review.</p>
-    <?php else: ?>
-        <p class="review-notice"><i class="bx bx-user"></i> <a href="auth/login.php">Login</a> to write a review.</p>
-    <?php endif; ?>
+            <?php elseif ($has_reviewed): ?>
+                <p class="review-notice"><i class="bx bx-check-circle"></i> You have already reviewed this product.</p>
+            <?php elseif (!empty($user_id) && !$can_review): ?>
+                <p class="review-notice"><i class="bx bx-info-circle"></i> Only verified purchasers can leave a review.</p>
+            <?php else: ?>
+                <p class="review-notice"><i class="bx bx-user"></i> Please log in to leave a review.</p>
+            <?php endif; ?>
     
     <!-- Display Reviews -->
     <div class="reviews-list">
@@ -291,8 +310,31 @@ if (isset($_GET['product_id'])) {
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
-<script src="assets/js/admin.js"></script>
+
 <script src="assets/js/user.js"></script>
+
+<script>
+// Review Popup Modal JS
+document.addEventListener('DOMContentLoaded', function() {
+    var openBtn = document.getElementById('openReviewPopup');
+    var popup = document.getElementById('reviewPopup');
+    var closeBtn = document.getElementById('closeReviewPopup');
+    if (openBtn && popup && closeBtn) {
+        openBtn.addEventListener('click', function() {
+            popup.style.display = 'flex';
+        });
+        closeBtn.addEventListener('click', function() {
+            popup.style.display = 'none';
+        });
+        // Hide popup when clicking outside content
+        popup.addEventListener('click', function(e) {
+            if (e.target === popup) {
+                popup.style.display = 'none';
+            }
+        });
+    }
+});
+</script>
 
 <?php include('components/footer.php'); ?>
 <?php include('components/alert.php'); ?>
