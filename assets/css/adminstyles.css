@@ -943,7 +943,7 @@ header .right {
     border-radius: 1rem;
 }
 
-.update-profile .form-container{
+.update-profile .form-container {
     background: white;
 }
 
@@ -960,7 +960,7 @@ header .right {
 
 
 /* ------------Message Section---------*/
-.message-container{
+.message-container {
     margin-top: 5rem;
     width: 100%;
     background: white;
@@ -981,19 +981,19 @@ header .right {
 
 
 /* ------------Add New Products---------*/
-.add-product{
+.add-product {
     margin-top: 3rem;
     width: 100%;
     background: white;
     padding: 2rem;
 }
 
-.add-product .form-container{
+.add-product .form-container {
     background: white;
     margin-top: -4rem;
 }
 
-.add-product form{
+.add-product form {
     background: var(--accent-light);
 }
 
@@ -1219,7 +1219,7 @@ header .right {
 
 
 
-.order-container{
+.order-container {
     margin-top: 5rem;
     margin-left: 7rem;
 }
@@ -1237,7 +1237,7 @@ header .right {
     margin-top: 0;
 }
 
-.order-container .box-container .box .status{
+.order-container .box-container .box .status {
     text-transform: uppercase;
     font-size: 1rem;
     margin-bottom: 2rem;
@@ -1248,7 +1248,7 @@ header .right {
     border: 1px solid var(--accent-color);
 }
 
-.order-container .update_payment{
+.order-container .update_payment {
     margin-top: 1rem;
     margin-bottom: 1rem;
 }
@@ -1273,26 +1273,26 @@ header .right {
 
 
 /* Edit Product Details */
-.post-editor{
+.post-editor {
     margin-top: 5rem;
     margin-left: 15rem;
 }
 
 .post-editor .form-box {
     display: flex;
-    gap: 2rem; 
+    gap: 2rem;
     margin-bottom: 1.5rem;
 }
 
 .post-editor .input-field {
-    flex: 1; 
+    flex: 1;
 }
 
-.post-editor .form-container{
+.post-editor .form-container {
     background-color: transparent;
 }
 
-.post-editor .form-container{
+.post-editor .form-container {
     margin-top: -4rem;
 }
 
@@ -1306,7 +1306,7 @@ header .right {
 }
 
 .post-editor .product-image-box .image {
-    width: 120px;   
+    width: 120px;
     height: 120px;
     border-radius: 12px;
     object-fit: cover;
@@ -1434,7 +1434,7 @@ header .right {
     margin-top: 0;
 }
 
-.details-buttons-wrapper .product-more-info ,
+.details-buttons-wrapper .product-more-info,
 .details-buttons-wrapper .product-more-info {
     font-size: 1.5rem;
     color: var(--accent-color, #7A1CAC);
@@ -1568,7 +1568,7 @@ header .right {
 @media (max-width: 500px) {
     .user-container .box-container {
         grid-template-columns: 1fr;
-        
+
     }
 }
 
@@ -1617,20 +1617,101 @@ header .right {
     }
 }
 
-@media screen and (max-width:991px) {
+@media screen and (max-width: 991px) {
     .toggle-btn {
         display: block;
     }
 
-    .sidebar {
-        padding-top: 4rem;
+    /* ── Sidebar becomes a full-width dropdown below the header ── */
+    .sidebar-container {
         position: fixed;
-        width: 0;
-        transition: .5s;
-        z-index: 101;
-        top: 7%;
+        top: 80px;
+        /* same as header height */
+        left: 0;
+        right: 0;
+        z-index: 149;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-container.active {
+        max-height: 80vh;
+        /* enough to show all links */
+        overflow-y: auto;
+    }
+
+    .sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 1rem 1.5rem 1.5rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(20px);
+        border-bottom: 2px solid rgba(122, 28, 172, 0.15);
+        border-radius: 0 0 16px 16px;
+    }
+
+    /* Profile row inside becomes horizontal */
+    .sidebar .profile {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1rem;
+        margin: 0 0 1rem;
+    }
+
+    .sidebar .profile p {
+        font-size: 1rem;
+    }
+
+    /* Nav links: horizontal pill row, wrapping */
+    .sidebar .navbar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0;
+    }
+
+    .sidebar .navbar ul li {
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 130px;
+        border-radius: 10px;
+    }
+
+    .sidebar .navbar ul li a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+        border-radius: 10px;
+        color: var(--main-color);
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .sidebar .navbar ul li a:hover {
+        background: linear-gradient(135deg, var(--accent-color), var(--main-color));
+        color: white;
+    }
+
+    /* Social links row */
+    .sidebar .social-links {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    /* Section heading */
+    .sidebar h5 {
+        margin-top: 1rem;
+        margin-bottom: 0.3rem;
     }
 }
+
 @media (max-width: 600px) {
     .show-post .box-container {
         grid-template-columns: 1fr;
@@ -1762,8 +1843,15 @@ header .right {
 }
 
 @keyframes pulse-border {
-    0%, 100% { border-color: var(--warning); }
-    50% { border-color: transparent; }
+
+    0%,
+    100% {
+        border-color: var(--warning);
+    }
+
+    50% {
+        border-color: transparent;
+    }
 }
 
 /* Stock Alerts Section */
@@ -1877,9 +1965,221 @@ header .right {
         flex-direction: column;
         text-align: center;
     }
-    
+
     .alert-action {
         width: 100%;
         margin-top: 1rem;
+    }
+}
+
+/* =====================================================
+   ADMIN RESPONSIVE ADDITIONS
+   Sidebar collapses at ≤991px — reset all hard-coded
+   left offsets so content fills the full viewport.
+   ===================================================== */
+
+/* --- Sidebar collapse: full-width content area --- */
+@media screen and (max-width: 991px) {
+    .dashboard {
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+        margin-top: 90px;
+    }
+
+    /* Seller / admin profile heading */
+    .seller-profile .heading h1,
+    .seller-profile .heading img {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    /* Seller profile details panel */
+    .seller-profile .details {
+        margin-left: 0;
+        width: auto;
+    }
+
+    /* Products grid */
+    .show-post {
+        margin-left: 0;
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+
+    /* Orders list */
+    .order-container {
+        margin-left: 0;
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+
+    /* Edit product form */
+    .post-editor {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    /* View product form */
+    .read-post {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    /* User accounts section */
+    .accounts {
+        margin: 5rem 1rem 2rem 1rem;
+    }
+
+    /* Message container */
+    .message-container {
+        margin-top: 5.5rem;
+        padding: 1rem;
+    }
+
+    /* Add product section */
+    .add-product {
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+}
+
+/* --- Tablet: two-column grids and forms → single column --- */
+@media (max-width: 768px) {
+
+    /* Seller profile stat boxes: allow wrapping */
+    .seller-profile .details .flex {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .seller-profile .details .flex .box {
+        flex: 1 1 200px;
+    }
+
+    /* Products grid: 2 columns */
+    .show-post .box-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Add-product two-column inputs → single column */
+    .add-product .form-box {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Message boxes: full width */
+    .message-container .box-container .box {
+        width: 100%;
+    }
+
+    /* Login / register forms: fluid width */
+    .form-container .login,
+    .form-container .register {
+        width: 95vw;
+        max-width: 95vw;
+        box-sizing: border-box;
+    }
+
+    .form-container form .flex {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-container form .flex .col {
+        flex: 1 1 100%;
+    }
+}
+
+/* --- Mobile: single-column everything --- */
+@media (max-width: 600px) {
+
+    /* Products grid: 1 column */
+    .show-post .box-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Empty-state box: full width */
+    .empty {
+        width: 90vw;
+        margin: 2rem auto;
+    }
+
+    /* Login / register forms full width */
+    .form-container .login,
+    .form-container .register {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+    }
+
+    .form-container form h3 {
+        font-size: 1.8rem;
+    }
+
+    .form-container form .btn {
+        font-size: 1rem;
+        padding: 0.8rem 1rem;
+    }
+
+    /* Heading sizes */
+    .heading h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Dashboard stat boxes: 1 column */
+    .dashboard .box_container {
+        grid-template-columns: 1fr;
+    }
+
+    /* User accounts: 1 column */
+    .accounts .box-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Read-post product view: stack vertically */
+    .read-post form {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .image-wrapper {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .details-buttons-wrapper {
+        width: 100%;
+        align-items: center;
+    }
+
+    .details-buttons-wrapper .title,
+    .details-buttons-wrapper .price {
+        text-align: center;
+    }
+
+    .details-buttons-wrapper .flex-btn {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+/* --- Extra-small phones --- */
+@media (max-width: 400px) {
+    .dashboard {
+        padding: 1rem 0.5rem;
+    }
+
+    .form-container form .box {
+        font-size: 1rem;
+        padding: 0.9rem;
+    }
+
+    .show-post {
+        padding: 0.5rem;
+    }
+
+    .order-container {
+        padding: 0.5rem;
     }
 }

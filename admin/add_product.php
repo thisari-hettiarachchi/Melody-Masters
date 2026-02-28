@@ -87,6 +87,75 @@ if (isset($_POST['publish'])) {
 
     <link href="https://unpkg.com/boxicons@2.1/css/boxicons.min.css" rel="stylesheet">
 
+    <style>
+        .form-container .register {
+            width: 100%;
+            max-width: 58rem;
+            box-sizing: border-box;
+        }
+
+        .add-product .form-container {
+            padding: 1.5rem 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .form-container .register {
+                max-width: 95vw;
+                padding: 2rem 1.5rem;
+            }
+
+            .form-box {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .form-container .register {
+                max-width: 100%;
+                padding: 1.5rem 1rem;
+            }
+
+            .form-box {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-box .input-field {
+                width: 100%;
+            }
+
+            .flex-btn {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .flex-btn .btn,
+            .flex-btn input[type="submit"] {
+                width: 100%;
+                text-align: center;
+            }
+
+            .heading h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .add-product .form-container {
+                padding: 1rem 0.5rem;
+            }
+
+            .form-container .register {
+                padding: 1rem 0.75rem;
+            }
+
+            .form-container form .box {
+                font-size: 1rem;
+                padding: 0.9rem;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
