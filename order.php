@@ -103,9 +103,16 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
         } else {
 
             $select_orders = $conn->prepare("
-                SELECT * FROM `orders` 
-                WHERE user_id = ? 
-                ORDER BY order_date DESC
+                SELECT o.*,
+                (
+                    SELECT COUNT(*)
+                    FROM `order_items` oi
+                    JOIN `products` p ON oi.product_id = p.product_id
+                    WHERE oi.order_id = o.order_id AND p.product_type = 'physical'
+                ) AS physical_item_count
+                FROM `orders` o
+                WHERE o.user_id = ?
+                ORDER BY o.order_date DESC
             ");
             $select_orders->execute([$user_id]);
 
@@ -117,6 +124,7 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
                 // Orders exist
                 while ($fetch_order = $select_orders->fetch(PDO::FETCH_ASSOC)) {
                     $order_id = $fetch_order['order_id'];
+                    $is_digital_only = ((int)$fetch_order['physical_item_count'] === 0);
                     
                     // Get order items with product details
                     $select_items = $conn->prepare("
@@ -127,9 +135,16 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
                     ");
                     $select_items->execute([$order_id]);
                     
-                    $status_color = 'orange';
-                    if ($fetch_order['order_status'] == 'delivered') $status_color = 'green';
-                    elseif ($fetch_order['order_status'] == 'cancelled') $status_color = 'red';
+                    $status_color = '#f59f00';
+                    $status_text = ucfirst($fetch_order['order_status']);
+                    if ($is_digital_only) {
+                        $status_color = '#1e88e5';
+                        $status_text = 'Available to Download';
+                    } elseif ($fetch_order['order_status'] == 'delivered') {
+                        $status_color = 'green';
+                    } elseif ($fetch_order['order_status'] == 'cancelled') {
+                        $status_color = 'red';
+                    }
                     
                     $border_style = ($fetch_order['order_status'] == 'cancelled') ? 'border: 2px solid red;' : '';
     ?>
@@ -141,7 +156,7 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
                 </div>
                 <div class="order-status">
                     <span class="status-badge" style="background-color: <?= $status_color; ?>;">
-                        <?= ucfirst($fetch_order['order_status']); ?>
+                        <?= $status_text; ?>
                     </span>
                 </div>
             </div>

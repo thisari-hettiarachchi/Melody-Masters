@@ -33,7 +33,6 @@
     // Shipping cost constant - Free shipping for orders over £100
     define('FREE_SHIPPING_THRESHOLD', 100.00);
     define('STANDARD_SHIPPING_COST', 10.00);
-
     if (isset($_POST['place_order'])) {
         // Check if user is logged in
         if (empty($user_id)) {
@@ -52,12 +51,16 @@
         $method = htmlspecialchars(trim($_POST['method']), ENT_QUOTES, 'UTF-8');
 
         if (!preg_match('/^[0-9]{10}$/', $number)) {
-            die("Error: Invalid mobile number. It should be 10 digits.");
+            $error_msg[] = 'Invalid mobile number. It should be 10 digits.';
         }
 
         $order_success = false;
         $order_id = null;
         $error_message = '';
+        $cart_items = [];
+        $contains_digital_product = false;
+        $has_physical_product = false;
+        $subtotal = 0.00;
 
         try {
             // Single product Buy Now
@@ -70,37 +73,17 @@
 
                 if ($get_product->rowCount() > 0) {
                     $fetch_product = $get_product->fetch(PDO::FETCH_ASSOC);
-                    $subtotal = $fetch_product['price'] * $qty;
-                    
-                    // Calculate shipping cost - Free for orders over £100
-                    $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
-                    
-                    // Digital products don't require shipping
-                    if ($fetch_product['product_type'] === 'digital') {
-                        $shipping_cost = 0.00;
-                    }
-                    
-                    $total_amount = $subtotal + $shipping_cost;
+                    $item_subtotal = $fetch_product['price'] * $qty;
+                    $subtotal += $item_subtotal;
+                    $contains_digital_product = ($fetch_product['product_type'] === 'digital');
+                    $has_physical_product = ($fetch_product['product_type'] === 'physical');
 
-                    $order_status = ($method === 'card') ? 'completed' : 'pending';
-                    $insert_order = $conn->prepare("INSERT INTO `orders` 
-                    (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
-                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    $insert_order->execute([
-                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, $order_status
-                    ]);
-
-                    $order_id = $conn->lastInsertId();
-                    
-                    // Insert order item
-                    $insert_item = $conn->prepare("INSERT INTO `order_items` 
-                    (order_id, product_id, quantity, unit_price, subtotal) 
-                    VALUES(?, ?, ?, ?, ?)");
-                    $insert_item->execute([
-                        $order_id, $product_id, $qty, $fetch_product['price'], $subtotal
-                    ]);
-                    
-                    $order_success = true;
+                    $cart_items[] = [
+                        'product_id' => $product_id,
+                        'quantity' => $qty,
+                        'unit_price' => $fetch_product['price'],
+                        'subtotal' => $item_subtotal
+                    ];
                 } else {
                     $error_message = 'Product not found.';
                 }
@@ -110,13 +93,9 @@
                 $verify_cart->execute([$user_id]);
 
                 if ($verify_cart->rowCount() > 0) {
-                    $subtotal = 0;
-                    $cart_items = [];
-                    $has_physical_product = false;
-                    
                     // First pass: calculate totals and store cart items
                     $cart_data = $conn->prepare("SELECT c.*, p.* FROM `cart` c 
-                        JOIN `products` p ON c.product_id = p.product_id 
+                        JOIN `products` p ON c.product_id = p.product_id
                         WHERE c.user_id = ?");
                     $cart_data->execute([$user_id]);
                     
@@ -127,54 +106,92 @@
                             'product_id' => $item['product_id'],
                             'quantity' => $item['quantity'],
                             'unit_price' => $item['price'],
-                            'subtotal' => $item_subtotal,
-                            'product_type' => $item['product_type']
+                            'subtotal' => $item_subtotal
                         ];
                         if ($item['product_type'] === 'physical') {
                             $has_physical_product = true;
+                        } elseif ($item['product_type'] === 'digital') {
+                            $contains_digital_product = true;
                         }
                     }
-                    
-                    // Calculate shipping cost - Free for orders over £100, no shipping for digital-only orders
+                } else {
+                    $error_message = 'Your cart is empty.';
+                }
+            }
+
+            if (empty($error_message)) {
+                if ($contains_digital_product && strtolower($method) !== 'credit or debit card') {
+                    $error_msg[] = 'Digital products require Credit or Debit Card payment.';
+                }
+
+                $payment_success = true;
+                if (strtolower($method) === 'credit or debit card') {
+                    $card_number = isset($_POST['card_number']) ? trim($_POST['card_number']) : '';
+                    $card_expiry_month = isset($_POST['card_expiry_month']) ? trim($_POST['card_expiry_month']) : '';
+                    $card_expiry_year = isset($_POST['card_expiry_year']) ? trim($_POST['card_expiry_year']) : '';
+                    $card_cvv = isset($_POST['card_cvv']) ? trim($_POST['card_cvv']) : '';
+                    $card_name = isset($_POST['card_name']) ? trim($_POST['card_name']) : '';
+
+                    if (!preg_match('/^[0-9]{10}$/', $card_number)) {
+                        $error_msg[] = 'Invalid card number.';
+                        $payment_success = false;
+                    }
+                    if (!preg_match('/^[0-9]{2}$/', $card_expiry_month) || !preg_match('/^[0-9]{2}$/', $card_expiry_year)) {
+                        $error_msg[] = 'Invalid expiry date.';
+                        $payment_success = false;
+                    }
+                    if (!preg_match('/^[0-9]{3,4}$/', $card_cvv)) {
+                        $error_msg[] = 'Invalid CVV.';
+                        $payment_success = false;
+                    }
+                    if (empty($card_name)) {
+                        $error_msg[] = 'Cardholder name required.';
+                        $payment_success = false;
+                    }
+                }
+
+                if (empty($error_msg)) {
                     $shipping_cost = 0.00;
                     if ($has_physical_product) {
                         $shipping_cost = ($subtotal >= FREE_SHIPPING_THRESHOLD) ? 0.00 : STANDARD_SHIPPING_COST;
                     }
-                    
-                    $total_amount = $subtotal + $shipping_cost;
 
-                    $order_status = ($method === 'card') ? 'completed' : 'pending';
-                    $insert_order = $conn->prepare("INSERT INTO `orders` 
-                    (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status) 
-                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $total_amount = $subtotal + $shipping_cost;
+                    $payment_status = (strtolower($method) === 'credit or debit card') ? 'completed' : 'pending';
+                    if ($contains_digital_product && $payment_success) {
+                        $payment_status = 'completed';
+                    }
+
+                    $order_status = 'pending';
+                    $insert_order = $conn->prepare("INSERT INTO `orders`
+                    (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status, order_status)
+                    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
                     $insert_order->execute([
-                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, $order_status
+                        $user_id, $total_amount, $shipping_cost, $address, $city, $postal_code, $country, $method, $payment_status, $order_status
                     ]);
-                    
+
                     $order_id = $conn->lastInsertId();
-                    
-                    // Insert all order items
-                    $insert_item = $conn->prepare("INSERT INTO `order_items` 
-                    (order_id, product_id, quantity, unit_price, subtotal) 
+
+                    $insert_item = $conn->prepare("INSERT INTO `order_items`
+                    (order_id, product_id, quantity, unit_price, subtotal)
                     VALUES(?, ?, ?, ?, ?)");
-                    
+
                     foreach ($cart_items as $item) {
                         $insert_item->execute([
-                            $order_id, 
-                            $item['product_id'], 
-                            $item['quantity'], 
-                            $item['unit_price'], 
+                            $order_id,
+                            $item['product_id'],
+                            $item['quantity'],
+                            $item['unit_price'],
                             $item['subtotal']
                         ]);
                     }
 
-                    // Clear the cart after placing order
-                    $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
-                    $delete_cart->execute([$user_id]);
+                    if (!isset($_GET['get_id'])) {
+                        $delete_cart = $conn->prepare("DELETE FROM `cart` WHERE user_id = ?");
+                        $delete_cart->execute([$user_id]);
+                    }
 
                     $order_success = true;
-                } else {
-                    $error_message = 'Your cart is empty.';
                 }
             }
         } catch (PDOException $e) {
@@ -186,6 +203,22 @@
             exit();
         } elseif (!empty($error_message)) {
             $error_msg[] = $error_message;
+        }
+    }
+
+    $contains_digital_checkout = false;
+    if (!empty($user_id)) {
+        if (isset($_GET['get_id'])) {
+            $preview_product = $conn->prepare("SELECT product_type FROM `products` WHERE product_id = ? LIMIT 1");
+            $preview_product->execute([$_GET['get_id']]);
+            if ($preview_product->rowCount() > 0) {
+                $preview_item = $preview_product->fetch(PDO::FETCH_ASSOC);
+                $contains_digital_checkout = ($preview_item['product_type'] === 'digital');
+            }
+        } else {
+            $preview_cart = $conn->prepare("SELECT COUNT(*) FROM `cart` c JOIN `products` p ON c.product_id = p.product_id WHERE c.user_id = ? AND p.product_type = 'digital'");
+            $preview_cart->execute([$user_id]);
+            $contains_digital_checkout = ((int)$preview_cart->fetchColumn() > 0);
         }
     }
 
@@ -286,9 +319,16 @@
                         <div class="input-field">
                             <p>Payment Method<span>*</span></p>
                             <select name="method" class="input" id="payment-method-select" onchange="toggleCardFields()">
-                                <option value="cash on delivery">Cash On Delivery</option>
-                                <option value="credit or debit card">Credit or Debit Card</option>
+                                <?php if ($contains_digital_checkout): ?>
+                                    <option value="credit or debit card" selected>Credit or Debit Card </option>
+                                <?php else: ?>
+                                    <option value="cash on delivery">Cash On Delivery</option>
+                                    <option value="credit or debit card">Credit or Debit Card</option>
+                                <?php endif; ?>
                             </select>
+                            <?php if ($contains_digital_checkout): ?>
+                                <small style="color: #666; display: block; margin-top: 6px;">Digital products are available instantly after completed card payment.</small>
+                            <?php endif; ?>
                                             <!-- Credit Card Fields (hidden by default) -->
                                             <div class="box" id="card-fields" style="display: none;">
                                                 <div style="display: flex; gap: 16px;">
@@ -445,9 +485,17 @@
 
 
     <script>
+    var digitalOnlyCheckout = <?= $contains_digital_checkout ? 'true' : 'false'; ?>;
+
     function toggleCardFields() {
         var method = document.getElementById('payment-method-select').value;
         var cardFields = document.getElementById('card-fields');
+
+        if (digitalOnlyCheckout && method !== 'credit or debit card') {
+            document.getElementById('payment-method-select').value = 'credit or debit card';
+            method = 'credit or debit card';
+        }
+
         if (method === 'credit or debit card') {
             cardFields.style.display = 'block';
             document.getElementById('card_number').required = true;

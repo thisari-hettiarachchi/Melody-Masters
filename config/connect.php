@@ -1,10 +1,14 @@
+
 <?php
-    $db_name = 'mysql:host=localhost;dbname=melody_master';
-    $user_name = 'root';
-    $user_password = '';
+    // Use environment variables for DB credentials
+    $db_host = getenv('MELODY_DB_HOST') ?: 'localhost';
+    $db_name = getenv('MELODY_DB_NAME') ?: 'melody_master';
+    $db_user = getenv('MELODY_DB_USER') ?: 'root';
+    $db_pass = getenv('MELODY_DB_PASS') ?: '';
+    $dsn = "mysql:host=$db_host;dbname=$db_name";
 
     try {
-        $conn = new PDO($db_name, $user_name, $user_password);
+        $conn = new PDO($dsn, $db_user, $db_pass);
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
         die("Connection failed: " . $e->getMessage());

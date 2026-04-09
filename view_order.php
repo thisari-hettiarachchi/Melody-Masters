@@ -93,10 +93,21 @@
                             WHERE oi.order_id = ?
                         ");
                         $select_items->execute([$get_id]);
+
+                        $physical_count_stmt = $conn->prepare("SELECT COUNT(*) FROM order_items oi JOIN products p ON oi.product_id = p.product_id WHERE oi.order_id = ? AND p.product_type = 'physical'");
+                        $physical_count_stmt->execute([$get_id]);
+                        $is_digital_only = ((int)$physical_count_stmt->fetchColumn() === 0);
                         
                         $status_color = 'orange';
-                        if ($fetch_order['order_status'] == 'delivered') $status_color = 'green';
-                        elseif ($fetch_order['order_status'] == 'cancelled') $status_color = 'red';
+                        $status_text = ucfirst($fetch_order['order_status']);
+                        if ($is_digital_only) {
+                            $status_color = '#1e88e5';
+                            $status_text = 'Available to Download';
+                        } elseif ($fetch_order['order_status'] == 'delivered') {
+                            $status_color = 'green';
+                        } elseif ($fetch_order['order_status'] == 'cancelled') {
+                            $status_color = 'red';
+                        }
                 ?>
                 <div class="order-details-card">
                     <!-- Order Header -->
@@ -104,7 +115,7 @@
                         <div class="order-meta">
                             <p class="order-date"><i class="bx bxs-calendar-alt"></i> <?= date('d M Y, h:i A', strtotime($fetch_order['order_date'])); ?></p>
                             <span class="status-badge" style="background-color: <?= $status_color; ?>;">
-                                <?= ucfirst($fetch_order['order_status']); ?>
+                                <?= $status_text; ?>
                             </span>
                         </div>
                         <?php if ($fetch_order['tracking_number']): ?>
@@ -185,7 +196,9 @@
                     
                     <!-- Order Actions -->
                     <div class="order-actions">
-                        <?php if ($fetch_order['order_status'] == 'cancelled'): ?>
+                        <?php if ($is_digital_only): ?>
+                            <p class="delivered-notice"><i class="bx bx-download"></i> This order is available to download.</p>
+                        <?php elseif ($fetch_order['order_status'] == 'cancelled'): ?>
                             <p class="cancelled-notice"><i class="bx bx-x-circle"></i> This order has been cancelled.</p>
                         <?php elseif ($fetch_order['order_status'] == 'pending'): ?>
                             <form action="" method="post" style="display: inline;">

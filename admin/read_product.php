@@ -98,7 +98,7 @@ if (isset($_POST['delete'])) {
 
                     <div class="product-description">
                         <strong>Description:</strong><br>
-                        <?= nl2br(htmlspecialchars($product['details'] ?? 'No description.')); ?>
+                        <?= nl2br(htmlspecialchars($product['description'] ?? 'No description.')); ?>
                     </div>
                     <div class="product-specifications" style="margin-top:1em;">
                         <strong>Specifications:</strong><br>

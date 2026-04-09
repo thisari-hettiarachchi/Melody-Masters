@@ -25,14 +25,25 @@ if ($admin) {
     exit();
 }
 
+$categories = [];
+$category_lookup = [];
+$category_query = $conn->prepare("SELECT category_id, category_name, parent_category_id FROM categories ORDER BY category_id ASC");
+$category_query->execute();
+$categories = $category_query->fetchAll(PDO::FETCH_ASSOC);
+foreach ($categories as $cat_row) {
+    $category_lookup[$cat_row['category_id']] = $cat_row['category_name'];
+}
+
 if (isset($_POST['publish'])) {
     $id = unique_id();
 
     $name = htmlspecialchars($_POST['name'], ENT_QUOTES, 'UTF-8');
     $price = htmlspecialchars($_POST['price'], ENT_QUOTES, 'UTF-8');
     $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
-    $category = htmlspecialchars($_POST['category'], ENT_QUOTES, 'UTF-8');
+    $category = filter_var($_POST['category'], FILTER_VALIDATE_INT);
     $brand = htmlspecialchars($_POST['brand'], ENT_QUOTES, 'UTF-8');
+    $product_type = isset($_POST['product_type']) ? $_POST['product_type'] : '';
+    $product_type = in_array($product_type, ['physical', 'digital'], true) ? $product_type : 'physical';
 
     $details = htmlspecialchars($_POST['details'], ENT_QUOTES, 'UTF-8');
     $specifications = htmlspecialchars($_POST['specifications'], ENT_QUOTES, 'UTF-8');
@@ -57,12 +68,14 @@ if (isset($_POST['publish'])) {
         $image = ''; 
     }
 
-    if ($select_image->rowCount() == 0 && !empty($image)) {
+    if (!$category) {
+        $warning_msg[] = 'Please select a valid product category';
+    } elseif ($select_image->rowCount() == 0 && !empty($image)) {
         $insert_product = $conn->prepare(
-            "INSERT INTO `products` (product_name, price, image_url, stock_quantity, category_id, brand, details, specifications, status) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            "INSERT INTO `products` (product_name, price, image_url, stock_quantity, category_id, brand, description, specifications, product_type, status) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
         );
-        $insert_product->execute([$name, $price, $image, $stock, $category, $brand, $details, $specifications, $status]);
+        $insert_product->execute([$name, $price, $image, $stock, $category, $brand, $details, $specifications, $product_type, $status]);
         $success_msg[] = 'Product inserted successfully';
     } else {
         $warning_msg[] = 'Please rename your image or resolve other issues';
@@ -187,7 +200,21 @@ if (isset($_POST['publish'])) {
                     <div class="form-box">
                         <div class="input-field">
                             <p>Product Category <span>*</span></p>
-                            <input type="text" name="category" maxlength="100" placeholder="Add product category" required class="box">
+                            <select name="category" required class="box">
+                                <option value="">Select product category</option>
+                                <?php foreach ($categories as $cat_row): ?>
+                                    <?php
+                                        $parent_name = '';
+                                        if (!empty($cat_row['parent_category_id']) && isset($category_lookup[$cat_row['parent_category_id']])) {
+                                            $parent_name = $category_lookup[$cat_row['parent_category_id']] . ' > ';
+                                        }
+                                        $selected = (isset($_POST['category']) && (int)$_POST['category'] === (int)$cat_row['category_id']) ? 'selected' : '';
+                                    ?>
+                                    <option value="<?= (int)$cat_row['category_id']; ?>" <?= $selected; ?>>
+                                        <?= htmlspecialchars($parent_name . $cat_row['category_name']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                         <div class="input-field">
                             <p>Product Brand <span>*</span></p>
@@ -196,12 +223,8 @@ if (isset($_POST['publish'])) {
                     </div>
                     <div class="form-box">
                         <div class="input-field">
-                            <p>Available Sizes <span>*</span></p>
-                            <input type="text" name="sizes" maxlength="100" placeholder="Add available sizes" required class="box">
-                        </div>
-                        <div class="input-field">
                             <p>Product Type <span>*</span></p>
-                            <select name="colors" required class="box">
+                            <select name="product_type" required class="box">
                                 <option value="">Select Product Type</option>
                                 <option value="physical">Physical</option>
                                 <option value="digital">Digital</option>

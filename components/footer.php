@@ -93,14 +93,15 @@
                 <?= !empty($success_msg) ? implode('<br>', $success_msg) : 'You are already subscribed!'; ?>
             </p>
 
-            <a href="#" class="btn" style="line-height: 3">
-                <i class='bx bxs-bell-ring'></i> Already Subscribed
-            </a>
-
-            <form method="POST" action="">
-                <input type="hidden" name="email" value="<?= htmlspecialchars($email); ?>">
-                <button type="submit" name="unsubscribe" class="btn">Unsubscribe</button>
-            </form>
+            <div style="display: flex; flex-wrap: wrap; gap: 1em; align-items: center; margin-bottom: 1em; justify-content: center;">
+                <a href="#" class="btn" style="height: 44px; display: flex; align-items: center; margin-bottom: 0; padding: 0 1.5em; font-size: 1em;">
+                    <i class='bx bxs-bell-ring'></i> Already Subscribed
+                </a>
+                <form method="POST" action="" style="margin: 0;">
+                    <input type="hidden" name="email" value="<?= htmlspecialchars($email); ?>">
+                    <button type="submit" name="unsubscribe" class="btn">Unsubscribe</button>
+                </form>
+            </div>
         <?php else: ?>
             <form method="POST" action="">
                 <div class="input-field">

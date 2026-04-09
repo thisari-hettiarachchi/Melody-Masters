@@ -29,10 +29,9 @@ $staff_id = $staff['staff_id'];
 if (isset($_POST['update_order'])) {
     $order_id = filter_var($_POST['order_id'], FILTER_SANITIZE_NUMBER_INT);
     $order_status = filter_var($_POST['order_status'], FILTER_SANITIZE_STRING);
-    $tracking_number = filter_var($_POST['tracking_number'], FILTER_SANITIZE_STRING);
 
-    $update_stmt = $conn->prepare("UPDATE orders SET order_status = ?, tracking_number = ? WHERE order_id = ?");
-    $update_stmt->execute([$order_status, $tracking_number, $order_id]);
+    $update_stmt = $conn->prepare("UPDATE orders SET order_status = ? WHERE order_id = ?");
+    $update_stmt->execute([$order_status, $order_id]);
     $success_msg[] = "Order updated successfully!";
 }
 
@@ -121,7 +120,6 @@ $select_orders->execute();
                     
                     <form action="" method="post" class="flex-btn">
                         <input type="hidden" name="order_id" value="<?= $order_id; ?>">
-                        <input type="text" name="tracking_number" placeholder="Tracking Number" class="box">
                         <select name="order_status" class="box" required>
                             <option value="" disabled>Select Status</option>
                             <option value="pending" <?= $fetch_order['order_status'] == 'pending' ? 'selected' : ''; ?>>Pending</option>
