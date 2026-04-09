@@ -188,6 +188,12 @@
                         <h3 class="btn">Accessories</h3>
                     </div>
                 </a>
+                <a href="shop.php?category=Digital%20Sheet%20Music" class="box category-link" aria-label="Shop Sheet Music">
+                    <div class="category-content">
+                        <img src="assets/images/sheet-music.jpg" alt="Sheet Music">
+                        <h3 class="btn">Sheet Music</h3>
+                    </div>
+                </a>
             </div>
         </div>
 

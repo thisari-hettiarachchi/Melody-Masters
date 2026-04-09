@@ -43,7 +43,6 @@ if (isset($_POST['update'])) {
     $category = isset($_POST['category']) ? (int)$_POST['category'] : $product['category_id'];
     $brand = isset($_POST['brand']) ? $_POST['brand'] : $product['brand'];
     $stock = htmlspecialchars($_POST['stock'], ENT_QUOTES, 'UTF-8');
-    $sizes = htmlspecialchars($_POST['sizes'], ENT_QUOTES, 'UTF-8');
     $description = htmlspecialchars($_POST['details'], ENT_QUOTES, 'UTF-8');
     $specifications = htmlspecialchars($_POST['specifications'], ENT_QUOTES, 'UTF-8');
     $status = htmlspecialchars($_POST['status'], ENT_QUOTES, 'UTF-8');
@@ -190,10 +189,6 @@ if (isset($_POST['delete_image'])) {
                         </div>
                         <div class="form-box">
                             <div class="input-field">
-                                <p>Available Sizes <span>*</span></p>
-                                <input type="text" name="sizes" value="<?= htmlspecialchars($product['sizes'] ?? ''); ?>" placeholder="Add available sizes" class="box">
-                            </div>
-                            <div class="input-field">
                                 <p>Product Type <span>*</span></p>
                                 <select name="colors" class="box">
                                     <option value="">Select Product Type</option>
@@ -205,7 +200,7 @@ if (isset($_POST['delete_image'])) {
                         <div class="form-box">
                             <div class="input-field">
                                 <p>Product Details <span>*</span></p>
-                                <textarea name="details" placeholder="Enter product details" class="box"><?= htmlspecialchars($product['details'] ?? ''); ?></textarea>
+                                <textarea name="details" placeholder="Enter product details" class="box"><?= htmlspecialchars($product['description'] ?? ''); ?></textarea>
                             </div>
                             <div class="input-field">
                                 <p>Specifications <span>*</span></p>

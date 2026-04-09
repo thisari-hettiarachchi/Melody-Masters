@@ -102,7 +102,6 @@ $select_orders->execute();
                         <p>Email: <span><?= htmlspecialchars($fetch_order['email']); ?></span></p>
                         <p>Order Date: <span><?= date('d M Y', strtotime($fetch_order['order_date'])); ?></span></p>
                         <p>Total Amount: <span>£<?= number_format($fetch_order['total_amount'], 2); ?></span></p>
-                        <p>Tracking Number: <span><?= htmlspecialchars($fetch_order['tracking_number'] ?? 'N/A'); ?></span></p>
                         
                         <h4>Shipping Address:</h4>
                         <p><?= htmlspecialchars($fetch_order['shipping_address_line1']); ?></p>

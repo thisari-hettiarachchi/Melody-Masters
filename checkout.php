@@ -162,7 +162,8 @@
                         $payment_status = 'completed';
                     }
 
-                    $order_status = 'pending';
+                    // Digital-only orders are fulfilled instantly after payment.
+                    $order_status = ($contains_digital_product && !$has_physical_product) ? 'delivered' : 'pending';
                     $insert_order = $conn->prepare("INSERT INTO `orders`
                     (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status, order_status)
                     VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
