@@ -3,7 +3,6 @@
         session_start();
     }
 
-    // Helper to show and clear session messages
     function show_flash($key, $type) {
         if (!empty($_SESSION[$key]) && is_array($_SESSION[$key])) {
             foreach ($_SESSION[$key] as $msg) {
@@ -18,7 +17,6 @@
     show_flash('info_msg', 'info');
     show_flash('error_msg', 'error');
 
-    // Fallback to local variables if session not used
     if (isset($success_msg) && is_array($success_msg)) {
         foreach ($success_msg as $msg) {
             echo '<script>swal("'.htmlspecialchars($msg, ENT_QUOTES).'", "", "success");</script>';

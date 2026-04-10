@@ -4,16 +4,13 @@
 
     session_start();
     $user_id = '';
-    // Initialize message arrays for alerts
     $success_msg = [];
     $warning_msg = [];
     $error_msg = [];
     $info_msg = [];
 
-    // Check session first for user_id
     if (isset($_SESSION['user_id'])) {
         $user_id = $_SESSION['user_id'];
-        // Optionally fetch email for form autofill
         $query = $conn->prepare("SELECT email FROM users WHERE user_id = ?");
         $query->execute([$user_id]);
         if ($query->rowCount() > 0) {
@@ -30,7 +27,6 @@
         }
     }
 
-    // Shipping cost constant - Free shipping for orders over £100
     define('FREE_SHIPPING_THRESHOLD', 100.00);
     define('STANDARD_SHIPPING_COST', 10.00);
     if (isset($_POST['place_order'])) {
@@ -63,7 +59,6 @@
         $subtotal = 0.00;
 
         try {
-            // Single product Buy Now
             if (isset($_GET['get_id'])) {
                 $product_id = $_GET['get_id'];
                 $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
@@ -88,12 +83,10 @@
                     $error_message = 'Product not found.';
                 }
             } else {
-                // Checkout cart
                 $verify_cart = $conn->prepare("SELECT * FROM `cart` WHERE user_id = ?");
                 $verify_cart->execute([$user_id]);
 
                 if ($verify_cart->rowCount() > 0) {
-                    // First pass: calculate totals and store cart items
                     $cart_data = $conn->prepare("SELECT c.*, p.* FROM `cart` c 
                         JOIN `products` p ON c.product_id = p.product_id
                         WHERE c.user_id = ?");
@@ -162,7 +155,6 @@
                         $payment_status = 'completed';
                     }
 
-                    // Digital-only orders are fulfilled instantly after payment.
                     $order_status = ($contains_digital_product && !$has_physical_product) ? 'delivered' : 'pending';
                     $insert_order = $conn->prepare("INSERT INTO `orders`
                     (user_id, total_amount, shipping_cost, shipping_address_line1, shipping_city, shipping_postal_code, shipping_country, payment_method, payment_status, order_status)
@@ -388,7 +380,6 @@
                     $subtotal = 0;
                     $has_physical = false;
 
-                    // Single product Buy Now
                     if (isset($_GET['get_id'])) {
                         $product_id = $_GET['get_id']; 
                         $qty = isset($_GET['qty']) && is_numeric($_GET['qty']) ? (int)$_GET['qty'] : 1;
@@ -449,7 +440,6 @@
                         }
                     }
                     
-                    // Calculate shipping - £10 for orders under £100, FREE for orders over £100
                     $shipping = 0.00;
                     if ($has_physical && $subtotal < FREE_SHIPPING_THRESHOLD) {
                         $shipping = STANDARD_SHIPPING_COST;

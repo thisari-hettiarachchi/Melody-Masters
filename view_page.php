@@ -4,13 +4,11 @@ include 'config/connect.php';
 
 $user_id = '';
 
-// Initialize message arrays for alerts
 $success_msg = [];
 $warning_msg = [];
 $error_msg = [];
 $info_msg = [];
 
-// Check for user_id cookie first (like home.php)
 if (isset($_COOKIE['user_id'])) {
     $user_id = $_COOKIE['user_id'];
 } else {
@@ -38,10 +36,8 @@ $GLOBALS['user_id'] = $user_id;
 include 'actions/add_to_wishlist.php';
 include 'actions/add_to_cart.php';
 
-// --- Review submission logic moved here ---
 if (isset($_GET['product_id'])) {
     $product_id = $_GET['product_id'];
-    // Check if current user has purchased this product (for review eligibility)
     $can_review = false;
     $has_reviewed = false;
     if (!empty($user_id)) {
@@ -58,7 +54,6 @@ if (isset($_GET['product_id'])) {
         $check_reviewed->execute([$user_id, $product_id]);
         $has_reviewed = $check_reviewed->rowCount() > 0;
     }
-    // Handle review submission BEFORE any output
     if (isset($_POST['submit_review']) && $can_review && !$has_reviewed) {
         $rating = filter_var($_POST['rating'], FILTER_VALIDATE_INT);
         $review_text = htmlspecialchars(trim($_POST['review_text']), ENT_QUOTES, 'UTF-8');
@@ -77,7 +72,6 @@ if (isset($_GET['product_id'])) {
         }
     }
 }
-// --- End review submission logic ---
 ?>
 
 <!DOCTYPE html>
@@ -128,7 +122,6 @@ if (isset($_GET['product_id'])) {
 if (isset($_GET['product_id'])) {
     $product_id = $_GET['product_id'];
 
-    // ✅ FIXED TABLE NAME
     $select_products = $conn->prepare("SELECT * FROM `products` WHERE product_id = ?");
     $select_products->execute([$product_id]);
 
@@ -186,7 +179,6 @@ if (isset($_GET['product_id'])) {
 </form>
 
 <?php
-        // Store product_id for reviews section
         $current_product_id = $fetch_products['product_id'];
         }
     } else {
@@ -206,12 +198,10 @@ if (isset($_GET['product_id'])) {
     </div>
     
     <?php
-    // Check if current user has purchased this product (for review eligibility)
     $can_review = false;
     $has_reviewed = false;
     
     if (!empty($user_id)) {
-        // Check if user has purchased this product with completed payment
         $check_purchase = $conn->prepare("
             SELECT o.order_id FROM orders o
             JOIN order_items oi ON o.order_id = oi.order_id
@@ -221,13 +211,11 @@ if (isset($_GET['product_id'])) {
         $check_purchase->execute([$user_id, $current_product_id]);
         $can_review = $check_purchase->rowCount() > 0;
         
-        // Check if user has already reviewed
         $check_reviewed = $conn->prepare("SELECT review_id FROM reviews WHERE user_id = ? AND product_id = ?");
         $check_reviewed->execute([$user_id, $current_product_id]);
         $has_reviewed = $check_reviewed->rowCount() > 0;
     }
     
-    // Handle review submission
     if (isset($_POST['submit_review']) && $can_review && !$has_reviewed) {
         $rating = filter_var($_POST['rating'], FILTER_VALIDATE_INT);
         $review_text = htmlspecialchars(trim($_POST['review_text']), ENT_QUOTES, 'UTF-8');
@@ -241,7 +229,6 @@ if (isset($_GET['product_id'])) {
             $success_msg[] = "Thank you for your review!";
             $has_reviewed = true;
             
-            // Refresh page to show the new review
             header("Location: view_page.php?product_id=" . $current_product_id . "&review_success=1");
             exit();
         } else {
@@ -249,7 +236,6 @@ if (isset($_GET['product_id'])) {
         }
     }
     
-    // Get all reviews for this product
     $get_reviews = $conn->prepare("
         SELECT r.*, u.first_name, u.last_name, u.username
         FROM reviews r
@@ -259,7 +245,6 @@ if (isset($_GET['product_id'])) {
     ");
     $get_reviews->execute([$current_product_id]);
     
-    // Calculate average rating
     $avg_query = $conn->prepare("SELECT AVG(rating) as avg_rating, COUNT(*) as total_reviews FROM reviews WHERE product_id = ?");
     $avg_query->execute([$current_product_id]);
     $avg_data = $avg_query->fetch(PDO::FETCH_ASSOC);
@@ -267,7 +252,6 @@ if (isset($_GET['product_id'])) {
     $total_reviews = $avg_data['total_reviews'];
     ?>
     
-    <!-- Average Rating Display -->
     <div class="rating-summary">
         <div class="avg-rating">
             <span class="rating-number"><?= $avg_rating ?: '0.0'; ?></span>
@@ -280,10 +264,8 @@ if (isset($_GET['product_id'])) {
         </div>
     </div>
     
-        <!-- Review Popup Trigger Button -->
             <?php if ($can_review && !$has_reviewed): ?>
-                <button id="openReviewPopup" class="btn" style="margin-bottom:1em;">Write a Review</button>
-                <!-- Review Popup Modal -->
+                <button id="openReviewPopup" class="btn" style="margin-bottom:1em;">Write a Review</button>\
                 <div id="reviewPopup" class="review-popup-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;justify-content:center;align-items:center;">
                     <div class="review-popup-content" style="background:#fff;padding:2em;border-radius:8px;max-width:400px;width:90%;position:relative;">
                         <span id="closeReviewPopup" style="position:absolute;top:10px;right:15px;font-size:1.5em;cursor:pointer;">&times;</span>
@@ -314,7 +296,6 @@ if (isset($_GET['product_id'])) {
                 <p class="review-notice"><i class="bx bx-user"></i> Please log in to leave a review.</p>
             <?php endif; ?>
     
-    <!-- Display Reviews -->
     <div class="reviews-list">
         <?php if ($get_reviews->rowCount() > 0): ?>
             <?php while ($review = $get_reviews->fetch(PDO::FETCH_ASSOC)): ?>
@@ -356,7 +337,6 @@ if (isset($_GET['product_id'])) {
 <script src="assets/js/user.js"></script>
 
 <script>
-// Review Popup Modal JS
 document.addEventListener('DOMContentLoaded', function() {
     var openBtn = document.getElementById('openReviewPopup');
     var popup = document.getElementById('reviewPopup');
@@ -368,7 +348,6 @@ document.addEventListener('DOMContentLoaded', function() {
         closeBtn.addEventListener('click', function() {
             popup.style.display = 'none';
         });
-        // Hide popup when clicking outside content
         popup.addEventListener('click', function(e) {
             if (e.target === popup) {
                 popup.style.display = 'none';

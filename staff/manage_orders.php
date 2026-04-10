@@ -16,7 +16,6 @@ $stmt->execute([$email]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$staff) {
-    // Staff not found, force logout
     session_unset();
     session_destroy();
     header('Location: ../auth/staff_login.php');
@@ -81,7 +80,6 @@ $select_orders->execute();
                     while ($fetch_order = $select_orders->fetch(PDO::FETCH_ASSOC)) {
                         $order_id = $fetch_order['order_id'];
                         
-                        // Get order items
                         $select_items = $conn->prepare("SELECT oi.*, p.product_name 
                                                          FROM order_items oi 
                                                          JOIN products p ON oi.product_id = p.product_id 

@@ -1,6 +1,5 @@
 
 <?php
-    // Use environment variables for DB credentials
     $db_host = getenv('MELODY_DB_HOST') ?: 'localhost';
     $db_name = getenv('MELODY_DB_NAME') ?: 'melody_master';
     $db_user = getenv('MELODY_DB_USER') ?: 'root';

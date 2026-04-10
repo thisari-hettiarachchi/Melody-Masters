@@ -15,14 +15,12 @@ $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 $staff_id = $staff['staff_id'] ?? null;
 $staff_name = trim(($staff['first_name'] ?? '') . ' ' . ($staff['last_name'] ?? ''));
 
-// Require a product id to edit
 $product_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($product_id <= 0) {
     header("Location: manage_products.php");
     exit();
 }
 
-// Fetch the selected product once
 $product_stmt = $conn->prepare("SELECT * FROM products WHERE product_id = ? LIMIT 1");
 $product_stmt->execute([$product_id]);
 $product = $product_stmt->fetch(PDO::FETCH_ASSOC);
@@ -32,7 +30,6 @@ if (!$product) {
     exit();
 }
 
-// Fetch categories and brands for dropdowns
 $categories = $conn->query("SELECT category_id, category_name FROM categories ORDER BY category_name ASC")->fetchAll(PDO::FETCH_ASSOC);
 $brands = $conn->query("SELECT DISTINCT brand FROM products WHERE brand IS NOT NULL AND brand != '' ORDER BY brand ASC")->fetchAll(PDO::FETCH_ASSOC);
 

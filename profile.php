@@ -28,12 +28,10 @@ $select_orders = $conn->prepare("SELECT * FROM `orders` WHERE user_id = ?");
 $select_orders->execute([$user_id]);
 $total_orders = $select_orders->rowCount();
 
-// Count messages (using correct table name)
 $select_message = $conn->prepare("SELECT * FROM `message` WHERE user_id = ?");
 $select_message->execute([$user_id]);
 $total_message = $select_message->rowCount();
 
-// Count wishlist items
 $select_wishlist = $conn->prepare("SELECT * FROM `wishlist` WHERE user_id = ?");
 $select_wishlist->execute([$user_id]);
 $total_wishlist = $select_wishlist->rowCount();

@@ -34,7 +34,6 @@ if ($check_order->rowCount() === 0) {
 
 $row = $check_order->fetch(PDO::FETCH_ASSOC);
 $image_path = 'uploaded_files/' . $row['image_url'];
-// Sanitize product name for filename
 $product_name = !empty($row['product_name']) ? $row['product_name'] : 'product';
 $safe_name = preg_replace('/[^a-zA-Z0-9-_]/', '_', $product_name);
 

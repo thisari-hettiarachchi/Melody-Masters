@@ -16,7 +16,6 @@ $stmt->execute([$email]);
 $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$staff) {
-    // Staff not found, force logout
     session_unset();
     session_destroy();
     header("Location: ../auth/staff_login.php");

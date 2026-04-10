@@ -14,12 +14,10 @@
     if (!isset($warning_msg)) $warning_msg = [];
     if (!isset($error_msg)) $error_msg = [];
 
-    // Use global user_id if set
     if (isset($GLOBALS['user_id']) && !empty($GLOBALS['user_id'])) {
         $user_id = $GLOBALS['user_id'];
     } else {
         $user_id = '';
-        // Check session first, then cookie
         if (isset($_SESSION['email'])) {
             $email = $_SESSION['email']; 
             $stmt = $conn->prepare("SELECT user_id FROM users WHERE email = ?");
@@ -54,7 +52,6 @@
                     header('Location: ' . $_SERVER['REQUEST_URI']);
                     exit();
                 } else {
-                    // Ensure product exists
                     $select_product = $conn->prepare("SELECT product_id FROM `products` WHERE product_id = ? LIMIT 1");
                     $select_product->execute([$product_id]);
                     $product_exists = $select_product->fetch(PDO::FETCH_ASSOC);

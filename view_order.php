@@ -110,7 +110,6 @@
                         }
                 ?>
                 <div class="order-details-card">
-                    <!-- Order Header -->
                     <div class="order-header-info">
                         <div class="order-meta">
                             <p class="order-date"><i class="bx bxs-calendar-alt"></i> <?= date('d M Y, h:i A', strtotime($fetch_order['order_date'])); ?></p>
@@ -123,7 +122,6 @@
                         <?php endif; ?>
                     </div>
                     
-                    <!-- Order Items - Image and Details Side by Side -->
                     <div class="order-items-list">
                         <h3><i class="bx bx-package"></i> Order Items</h3>
                         <?php while ($item = $select_items->fetch(PDO::FETCH_ASSOC)): ?>
@@ -155,7 +153,6 @@
                         <?php endwhile; ?>
                     </div>
                     
-                    <!-- Two Column Layout: Shipping & Summary -->
                     <div class="order-summary-section">
                         <div class="shipping-address">
                             <h3><i class="bx bx-map"></i> Shipping Address</h3>
@@ -228,18 +225,15 @@
             btn.addEventListener('click', function() {
                 const imgUrl = btn.getAttribute('data-img');
                 const prodName = btn.getAttribute('data-name') || 'image';
-                // Create a hidden image for canvas rendering
                 const img = new window.Image();
                 img.crossOrigin = 'anonymous';
                 img.src = imgUrl;
                 img.onload = function() {
-                    // Create a canvas and draw the image
                     const canvas = document.createElement('canvas');
                     canvas.width = img.width;
                     canvas.height = img.height;
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0);
-                    // Use jsPDF to create PDF
                     const pdf = new window.jspdf.jsPDF({orientation: (img.width > img.height ? 'l' : 'p'), unit: 'pt', format: [img.width, img.height]});
                     const imgData = canvas.toDataURL('image/jpeg', 1.0);
                     pdf.addImage(imgData, 'JPEG', 0, 0, img.width, img.height);

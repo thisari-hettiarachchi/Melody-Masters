@@ -81,7 +81,6 @@ if (isset($_POST['delete'])) {
             </div>
             <div class="box-container">
                 <?php 
-                    // Filter by status if provided
                     $query = "SELECT * FROM products";
                     $params = [];
                     

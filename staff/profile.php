@@ -63,7 +63,6 @@ if (isset($_POST['submit'])) {
         }
     }
     
-    // Refresh staff data
     $stmt->execute([$email]);
     $staff = $stmt->fetch(PDO::FETCH_ASSOC);
 }

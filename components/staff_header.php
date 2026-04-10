@@ -7,7 +7,6 @@ $fetch_profile = null;
 
 if (isset($_SESSION['staff_email'])) {
     $email = $_SESSION['staff_email']; 
-    // Fetch staff profile from staff table
     $select_profile = $conn->prepare("SELECT * FROM staff WHERE email = ?");
     $select_profile->execute([$email]);
     if ($select_profile->rowCount() > 0) {

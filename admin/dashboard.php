@@ -78,7 +78,6 @@
                 <img src="../assets/images/seperator-img.png">
             </div>
 
-            <!-- Stock Alerts Section -->
             <?php if ($low_stock_count > 0 || $out_of_stock_count > 0): ?>
             <div class="alert-section">
                 <?php if ($out_of_stock_count > 0): ?>
@@ -105,7 +104,6 @@
             </div>
             <?php endif; ?>
 
-            <!-- Logged-in Admin Info -->
             <div class="box_container">
                 <div class="box">
                     <h3>Welcome!</h3>
@@ -160,7 +158,6 @@
                 </div>
             </div>
 
-            <!-- Low Stock Products Section -->
             <?php if (count($low_stock_products) > 0 || count($out_of_stock_products) > 0): ?>
             <div class="stock-alerts-section">
                 <div class="section-heading">

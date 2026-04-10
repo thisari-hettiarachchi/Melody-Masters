@@ -15,14 +15,12 @@ $admin = $stmt->fetch(PDO::FETCH_ASSOC);
 $admin_id = $admin['user_id'] ?? null;
 $admin_name = trim(($admin['first_name'] ?? '') . ' ' . ($admin['last_name'] ?? ''));
 
-// Require a product id to edit
 $product_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($product_id <= 0) {
     header("Location: view_product.php");
     exit();
 }
 
-// Fetch the selected product once
 $product_stmt = $conn->prepare("SELECT * FROM products WHERE product_id = ? LIMIT 1");
 $product_stmt->execute([$product_id]);
 $product = $product_stmt->fetch(PDO::FETCH_ASSOC);

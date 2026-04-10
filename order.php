@@ -97,7 +97,6 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
 
     <div class="box-container">
     <?php
-        // User not logged in
         if (empty($user_id)) {
             echo '<p class="empty">Please login to view your orders.</p>';
         } else {
@@ -116,17 +115,14 @@ if (isset($_GET['success']) && $_GET['success'] == 1) {
             ");
             $select_orders->execute([$user_id]);
 
-            // Logged in but no orders
             if ($select_orders->rowCount() == 0) {
                 echo '<p class="empty">No orders placed yet!</p>';
             } else {
 
-                // Orders exist
                 while ($fetch_order = $select_orders->fetch(PDO::FETCH_ASSOC)) {
                     $order_id = $fetch_order['order_id'];
                     $is_digital_only = ((int)$fetch_order['physical_item_count'] === 0);
                     
-                    // Get order items with product details
                     $select_items = $conn->prepare("
                         SELECT oi.*, p.product_name, p.price, p.image_url, p.product_type
                         FROM `order_items` oi

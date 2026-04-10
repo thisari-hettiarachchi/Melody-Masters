@@ -18,7 +18,6 @@ if (!$admin) {
     exit();
 }
 
-// Fetch all registered users (no image column in users table)
 $user_stmt = $conn->prepare('SELECT user_id, username, first_name, last_name, email, role FROM users ORDER BY user_id DESC');
 $user_stmt->execute();
 $users = $user_stmt->fetchAll(PDO::FETCH_ASSOC);

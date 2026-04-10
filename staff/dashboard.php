@@ -5,7 +5,6 @@
     error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
     ini_set('display_errors', '1');
 
-    // Use correct session variables and staff table
     if (!isset($_SESSION['staff_email']) || !isset($_SESSION['staff_role']) || $_SESSION['staff_role'] !== 'staff') {
         header('Location: ../auth/staff_login.php');
         exit();
@@ -24,7 +23,6 @@
     $staff_id = $staff['staff_id'];
     $staff_name = $staff['first_name'] . ' ' . $staff['last_name'];
 
-    // Get statistics
     $total_products = $conn->query("SELECT COUNT(*) FROM products WHERE status = 'active'")->fetchColumn();
     $total_orders = $conn->query("SELECT COUNT(*) FROM orders")->fetchColumn();
     $pending_orders = $conn->query("SELECT COUNT(*) FROM orders WHERE order_status = 'pending'")->fetchColumn();

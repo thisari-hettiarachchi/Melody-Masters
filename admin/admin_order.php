@@ -72,7 +72,6 @@ if (isset($_POST['delete_order'])) {
             </div>
             <div class="box-container">
                 <?php
-                // Filter by order status if provided
                 $query = "
                     SELECT o.*, u.first_name, u.last_name, u.username, u.email
                     FROM orders o
@@ -87,7 +86,6 @@ if (isset($_POST['delete_order'])) {
                 
                 $query .= " ORDER BY o.order_id DESC";
                 
-                // Select orders joined with users to get user info
                 $select_orders = $conn->prepare($query);
                 $select_orders->execute($params);
 

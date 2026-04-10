@@ -21,7 +21,6 @@ if (isset($_COOKIE['user_id'])) {
 include 'actions/add_to_wishlist.php';
 include 'actions/add_to_cart.php';
 
-// Get filter parameters
 $selected_category = isset($_GET['category']) ? $_GET['category'] : '';
 $min_price = isset($_GET['min_price']) && is_numeric($_GET['min_price']) ? (float)$_GET['min_price'] : 0;
 $max_price = isset($_GET['max_price']) && is_numeric($_GET['max_price']) ? (float)$_GET['max_price'] : 10000;
@@ -29,45 +28,37 @@ $selected_brand = isset($_GET['brand']) ? $_GET['brand'] : '';
 $sort_by = isset($_GET['sort']) ? $_GET['sort'] : 'newest';
 $product_type = isset($_GET['type']) ? $_GET['type'] : '';
 
-// Get all categories for filter
 $get_categories = $conn->query("SELECT * FROM categories WHERE parent_category_id IS NULL ORDER BY category_name");
 $all_categories = $get_categories->fetchAll(PDO::FETCH_ASSOC);
 
-// Get all brands for filter
 $get_brands = $conn->query("SELECT DISTINCT brand FROM products WHERE brand IS NOT NULL AND brand != '' ORDER BY brand");
 $all_brands = $get_brands->fetchAll(PDO::FETCH_COLUMN);
 
-// Build the product query with filters
 $sql = "SELECT p.*, c.category_name FROM products p 
         JOIN categories c ON p.category_id = c.category_id 
         WHERE p.status = 'active'";
 $params = [];
 
-// Category filter
 if (!empty($selected_category)) {
     $sql .= " AND (c.category_name = ? OR c.parent_category_id IN (SELECT category_id FROM categories WHERE category_name = ?))";
     $params[] = $selected_category;
     $params[] = $selected_category;
 }
 
-// Price filter
 $sql .= " AND p.price BETWEEN ? AND ?";
 $params[] = $min_price;
 $params[] = $max_price;
 
-// Brand filter
 if (!empty($selected_brand)) {
     $sql .= " AND p.brand = ?";
     $params[] = $selected_brand;
 }
 
-// Product type filter
 if (!empty($product_type)) {
     $sql .= " AND p.product_type = ?";
     $params[] = $product_type;
 }
 
-// Sorting
 switch ($sort_by) {
     case 'price_low':
         $sql .= " ORDER BY p.price ASC";

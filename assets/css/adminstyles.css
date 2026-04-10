@@ -1622,11 +1622,9 @@ header .right {
         display: block;
     }
 
-    /* ── Sidebar becomes a full-width dropdown below the header ── */
     .sidebar-container {
         position: fixed;
         top: 80px;
-        /* same as header height */
         left: 0;
         right: 0;
         z-index: 149;
@@ -1637,7 +1635,6 @@ header .right {
 
     .sidebar-container.active {
         max-height: 80vh;
-        /* enough to show all links */
         overflow-y: auto;
     }
 
@@ -1654,7 +1651,6 @@ header .right {
         border-radius: 0 0 16px 16px;
     }
 
-    /* Profile row inside becomes horizontal */
     .sidebar .profile {
         flex-direction: row;
         justify-content: flex-start;
@@ -1666,7 +1662,6 @@ header .right {
         font-size: 1rem;
     }
 
-    /* Nav links: horizontal pill row, wrapping */
     .sidebar .navbar ul {
         display: flex;
         flex-wrap: wrap;
@@ -1698,14 +1693,12 @@ header .right {
         color: white;
     }
 
-    /* Social links row */
     .sidebar .social-links {
         display: flex;
         gap: 0.5rem;
         margin-top: 1rem;
     }
 
-    /* Section heading */
     .sidebar h5 {
         margin-top: 1rem;
         margin-bottom: 0.3rem;
@@ -1748,7 +1741,6 @@ header .right {
     }
 }
 
-/* Stock Alert Styles */
 .alert-section {
     margin-bottom: 2rem;
 }
@@ -1820,7 +1812,6 @@ header .right {
     background: #d97706;
 }
 
-/* Highlight Box */
 .highlight-box {
     background: linear-gradient(135deg, var(--secondary), var(--primary)) !important;
     color: white !important;
@@ -1836,7 +1827,6 @@ header .right {
     color: var(--primary);
 }
 
-/* Pending Alert */
 .pending-alert {
     border: 2px solid var(--warning);
     animation: pulse-border 2s infinite;
@@ -1972,13 +1962,8 @@ header .right {
     }
 }
 
-/* =====================================================
-   ADMIN RESPONSIVE ADDITIONS
-   Sidebar collapses at ≤991px — reset all hard-coded
-   left offsets so content fills the full viewport.
-   ===================================================== */
 
-/* --- Sidebar collapse: full-width content area --- */
+
 @media screen and (max-width: 991px) {
     .dashboard {
         max-width: 100%;
@@ -1986,67 +1971,56 @@ header .right {
         margin-top: 90px;
     }
 
-    /* Seller / admin profile heading */
     .seller-profile .heading h1,
     .seller-profile .heading img {
         margin-left: 0;
         text-align: center;
     }
 
-    /* Seller profile details panel */
     .seller-profile .details {
         margin-left: 0;
         width: auto;
     }
 
-    /* Products grid */
     .show-post {
         margin-left: 0;
         margin-top: 1rem;
         padding: 1rem;
     }
 
-    /* Orders list */
     .order-container {
         margin-left: 0;
         margin-top: 1rem;
         padding: 1rem;
     }
 
-    /* Edit product form */
     .post-editor {
         margin-left: 0;
         padding: 1rem;
     }
 
-    /* View product form */
     .read-post {
         margin-left: 0;
         padding: 1rem;
     }
 
-    /* User accounts section */
     .accounts {
         margin: 5rem 1rem 2rem 1rem;
     }
 
-    /* Message container */
     .message-container {
         margin-top: 5.5rem;
         padding: 1rem;
     }
 
-    /* Add product section */
     .add-product {
         margin-top: 1rem;
         padding: 1rem;
     }
 }
 
-/* --- Tablet: two-column grids and forms → single column --- */
 @media (max-width: 768px) {
 
-    /* Seller profile stat boxes: allow wrapping */
     .seller-profile .details .flex {
         flex-wrap: wrap;
         gap: 1rem;
@@ -2056,23 +2030,19 @@ header .right {
         flex: 1 1 200px;
     }
 
-    /* Products grid: 2 columns */
     .show-post .box-container {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Add-product two-column inputs → single column */
     .add-product .form-box {
         flex-direction: column;
         gap: 0;
     }
 
-    /* Message boxes: full width */
     .message-container .box-container .box {
         width: 100%;
     }
 
-    /* Login / register forms: fluid width */
     .form-container .login,
     .form-container .register {
         width: 95vw;
@@ -2090,21 +2060,17 @@ header .right {
     }
 }
 
-/* --- Mobile: single-column everything --- */
 @media (max-width: 600px) {
 
-    /* Products grid: 1 column */
     .show-post .box-container {
         grid-template-columns: 1fr;
     }
 
-    /* Empty-state box: full width */
     .empty {
         width: 90vw;
         margin: 2rem auto;
     }
 
-    /* Login / register forms full width */
     .form-container .login,
     .form-container .register {
         width: 100%;
@@ -2121,22 +2087,18 @@ header .right {
         padding: 0.8rem 1rem;
     }
 
-    /* Heading sizes */
     .heading h1 {
         font-size: 1.8rem;
     }
 
-    /* Dashboard stat boxes: 1 column */
     .dashboard .box_container {
         grid-template-columns: 1fr;
     }
 
-    /* User accounts: 1 column */
     .accounts .box-container {
         grid-template-columns: 1fr;
     }
 
-    /* Read-post product view: stack vertically */
     .read-post form {
         flex-direction: column;
         align-items: center;
@@ -2164,7 +2126,6 @@ header .right {
     }
 }
 
-/* --- Extra-small phones --- */
 @media (max-width: 400px) {
     .dashboard {
         padding: 1rem 0.5rem;

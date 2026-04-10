@@ -1,7 +1,6 @@
 <?php 
     include 'config/connect.php';
 
-    // Initialize message arrays for alerts
     $success_msg = [];
     $warning_msg = [];
     $error_msg = [];
