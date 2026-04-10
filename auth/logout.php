@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Determine role and clear only relevant session/cookies
 if (isset($_SESSION['admin_email']) && isset($_SESSION['admin_role']) && $_SESSION['admin_role'] === 'admin') {
     // Admin logout
     $_SESSION = [];
@@ -24,6 +23,7 @@ if (isset($_SESSION['admin_email']) && isset($_SESSION['admin_role']) && $_SESSI
     session_unset();
     session_destroy();
     setcookie('user_email', '', time() - 3600, '/');
+    setcookie('email', '', time() - 3600, '/');
     header('Location: login.php');
     exit();
 } else {
@@ -32,6 +32,7 @@ if (isset($_SESSION['admin_email']) && isset($_SESSION['admin_role']) && $_SESSI
     session_unset();
     session_destroy();
     setcookie('user_email', '', time() - 3600, '/');
+    setcookie('email', '', time() - 3600, '/');
     setcookie('admin_email', '', time() - 3600, '/');
     setcookie('staff_email', '', time() - 3600, '/');
     header('Location: ../home.php');

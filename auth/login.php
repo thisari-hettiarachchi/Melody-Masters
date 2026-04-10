@@ -21,12 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch(PDO::FETCH_ASSOC);
-            // Check if password is hashed or plain text (for backward compatibility)
             if (password_verify($pass, $row['password_hash']) || $pass === $row['password_hash']) {
                 session_regenerate_id(true);
                 $_SESSION['email'] = $row['email'];
                 $_SESSION['user_id'] = $row['user_id'];
                 setcookie('user_email', $row['email'], time() + (86400 * 30), "/"); 
+                setcookie('email', $row['email'], time() + (86400 * 30), "/"); 
                 setcookie('user_id', $row['user_id'], time() + (86400 * 30), "/"); 
                 header("Location: ../home.php");
                 exit();

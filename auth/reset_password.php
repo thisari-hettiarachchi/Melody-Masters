@@ -11,12 +11,10 @@ $error_msg = [];
 $valid_token = false;
 $token = isset($_GET['token']) ? trim($_GET['token']) : '';
 
-// Handle form submission - check this BEFORE token validation to preserve token on POST
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $token = isset($_POST['token']) ? trim($_POST['token']) : $token;
 }
 
-// Validate token
 if (!empty($token)) {
     $stmt = $conn->prepare("SELECT * FROM password_resets WHERE token = ? AND expires_at > NOW()");
     $stmt->execute([$token]);
@@ -43,19 +41,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $valid_token) {
     } elseif ($new_password !== $confirm_password) {
         $error_msg[] = "Passwords do not match.";
     } else {
-        // Hash the new password
         $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
         
-        // Update user's password
         $update = $conn->prepare("UPDATE users SET password_hash = ? WHERE email = ?");
         $update->execute([$hashed_password, $reset_data['email']]);
         
-        // Delete the used token
         $delete = $conn->prepare("DELETE FROM password_resets WHERE email = ?");
         $delete->execute([$reset_data['email']]);
         
         $success_msg[] = "Your password has been reset successfully!";
-        $valid_token = false; // Hide the form
+        $valid_token = false; 
     }
 }
 ?>
