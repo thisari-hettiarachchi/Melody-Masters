@@ -82,7 +82,7 @@
 
         <div class="profile-detail" id="profile-detail">
             <?php if ($fetch_profile) { ?>
-                <img src="assets/images/default-user.png" class="logo-img" width="100">
+                <img src="assets/images/default-avatar.png" class="logo-img" width="100">
 
                 <p>
                     <?= htmlspecialchars($fetch_profile['first_name'] . ' ' . $fetch_profile['last_name']); ?>

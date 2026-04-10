@@ -247,8 +247,6 @@
             </div>
         </div>
 
-        <img src="assets/images/new.png" class="menu-banner">
-
         <div class="service">
             <div class="heading">
                 <h1>Our Services</h1>
