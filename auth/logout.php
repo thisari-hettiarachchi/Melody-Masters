@@ -24,7 +24,7 @@ if (isset($_SESSION['admin_email']) && isset($_SESSION['admin_role']) && $_SESSI
     session_destroy();
     setcookie('user_email', '', time() - 3600, '/');
     setcookie('email', '', time() - 3600, '/');
-    header('Location: login.php');
+    header('Location: ../home.php');
     exit();
 } else {
     // Fallback: clear all and go home
